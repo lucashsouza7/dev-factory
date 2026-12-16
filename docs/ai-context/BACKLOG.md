@@ -5,7 +5,6 @@
 | ID | Priority | Title & Value (Humanized) | Depends On | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | DF-001 | P1 | Add optional `hooks.json` guardrails to block commits containing leaked secrets locally before pushing | — | READY |
-| DF-002 | P2 | Add a custom square logo (`assets/logo.svg`) for the Antigravity plugin card | — | READY |
 
 ## Completed
 | ID | Release | Summary |
