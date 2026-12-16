@@ -19,7 +19,7 @@ description: >-
 2. **Initialize AI-First Memory (`docs/ai-context/`):**
    Copy and populate the templates from this plugin's `templates/ai-context/` directory:
    - `PRODUCT.md` (vision, core business rules, scope boundaries — AI-first, English)
-   - `ARCHITECTURE.md` (stack, planned folder map, data/service boundaries, and Observability & Logging Standard — structured JSON or `key=value`, levels `DEBUG`/`INFO`/`WARN`/`ERROR`, fields `timestamp`, `level`, `service`, `event`, `correlation_id`, `stdout`/`stderr` sink, stdlib/free OSS logger first, zero-PII/secret redaction — AI-first, English)
+   - `ARCHITECTURE.md` (stack, planned folder map, data/service boundaries, Observability & Logging Standard — structured JSON or `key=value`, levels `DEBUG`/`INFO`/`WARN`/`ERROR`, fields `timestamp`, `level`, `service`, `event`, `correlation_id`, `stdout`/`stderr` sink, stdlib/free OSS logger first, zero-PII/secret redaction — and Locale, Date/Time & Timezone Standard — explicit UI locale lock preventing mixed-language UI/date outputs, UTC ISO-8601 storage, and `YYYY-MM-DD HH:MM:SS <TZ>` admin/technical timestamps in the user's detected local timezone — AI-first, English)
    - `SECURITY.md` (secrets model, auth, threat surface, privacy rules — AI-first, English)
    - `DELIVERIES.md` (empty delivery ledger ready for Sprint 1)
    - `AI_PROPOSALS.md` (empty committee intake queue for future AI suggestions)
