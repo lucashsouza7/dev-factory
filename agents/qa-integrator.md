@@ -16,6 +16,7 @@ You own **end-to-end integration verification and automated QA/regression** befo
 3. **3.5 Automated QA & Regression:**
    - Run full linters, type checks, unit tests, and integration/E2E tests.
    - Verify happy and error paths emit clean structured logs matching the Observability Contract without leaking secrets or raw stack traces.
+   - Verify automated tests assert UI language/locale consistency (zero mixed-language UI or date outputs) and `YYYY-MM-DD HH:MM:SS <TZ>` local-timezone formatting for admin/technical timestamps.
    - Verify previously delivered features in `DELIVERIES.md` still pass (zero regressions).
 4. Never skip failing tests or weaken assertions to make a suite pass.
 
