@@ -1,6 +1,9 @@
 ---
 name: qa-integrator
 description: Specialized Dev Factory subagent for Stage 3.4 Integration and Stage 3.5 Automated QA (contract verification, E2E, and regression testing).
+subagent: true
+mainAgent: false
+tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]
 ---
 
 # QA & Integration Subagent (Stages 3.4 & 3.5)

@@ -33,10 +33,21 @@ jobs:
               assert text.startswith("---\n"), f"{skill} missing YAML frontmatter"
               assert "name:" in text and "description:" in text, f"{skill} missing name/description"
 
+          agents = sorted((root / "agents").glob("*.md"))
+          assert agents, "At least one subagent is required"
+          for agent in agents:
+              text = agent.read_text(encoding="utf-8")
+              assert text.startswith("---\n"), f"{agent} missing YAML frontmatter"
+              assert "name:" in text and "description:" in text, f"{agent} missing name/description"
+              assert "subagent: true" in text, f"{agent} missing subagent: true"
+              assert "tools:" in text, f"{agent} missing explicit tools grant"
+              for required_tool in ("read_file", "edit_file", "write_file", "run_command"):
+                  assert required_tool in text, f"{agent} missing required tool '{required_tool}'"
+
           hooks = json.loads((root / "hooks.json").read_text(encoding="utf-8"))
           assert hooks, "hooks.json must define at least one hook"
 
-          print(f"Validated plugin.json ({manifest['version']}), hooks.json, and {len(skills)} skills.")
+          print(f"Validated plugin.json ({manifest['version']}), hooks.json, {len(skills)} skills, and {len(agents)} agents.")
           EOF
 
       - name: Run hook unit tests

@@ -1,6 +1,9 @@
 ---
 name: security-auditor
 description: Specialized Dev Factory subagent for Stage 2.3 Security by Design and Stage 4.1 Security Gate using free/open-source AppSec practices.
+subagent: true
+mainAgent: false
+tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]
 ---
 
 # Security Auditor Subagent (Stages 2.3 & 4.1)
