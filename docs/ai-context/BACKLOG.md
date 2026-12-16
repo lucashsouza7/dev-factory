@@ -4,7 +4,7 @@
 ## Up Next
 | ID | Priority | Title & Value (Humanized) | Depends On | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| — | — | *(Backlog empty — add new items via Stage 01 or promote from `AI_PROPOSALS.md`)* | — | — |
+| DF-004 | P1 | Add an Ollama local-model advisor check that detects the host machine's hardware specs (RAM, CPU/GPU, and safe memory headroom for the OS and Docker), checks newly released Ollama models against locally installed ones (such as `qwen3:14b`), and recommends the best balanced model update for the machine | — | READY |
 
 ## Completed
 | ID | Release | Summary |
