@@ -1,7 +1,7 @@
 {
   "name": "dev-factory",
   "displayName": "Dev Factory",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "AI-first living-product development system with 8 gated stages (00-07), multi-agent contracts, free/open-source CI & AppSec, guided HITL validation, humanized user copy, and strict human-only PR merge control.",
   "suggestedPrompts": [
     "Run Stage 00 (Bootstrap) for this project using the attached specification",

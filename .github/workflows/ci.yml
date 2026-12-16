@@ -33,8 +33,14 @@ jobs:
               assert text.startswith("---\n"), f"{skill} missing YAML frontmatter"
               assert "name:" in text and "description:" in text, f"{skill} missing name/description"
 
-          print(f"Validated plugin.json ({manifest['version']}) and {len(skills)} skills.")
+          hooks = json.loads((root / "hooks.json").read_text(encoding="utf-8"))
+          assert hooks, "hooks.json must define at least one hook"
+
+          print(f"Validated plugin.json ({manifest['version']}), hooks.json, and {len(skills)} skills.")
           EOF
+
+      - name: Run hook unit tests
+        run: python3 -m unittest discover -s tests -v
 
   secret-scan:
     runs-on: ubuntu-latest
