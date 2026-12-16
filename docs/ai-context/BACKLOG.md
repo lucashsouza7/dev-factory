@@ -5,6 +5,7 @@
 | ID | Priority | Title & Value (Humanized) | Depends On | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | DF-004 | P1 | Add an Ollama local-model advisor check that detects the host machine's hardware specs (RAM, CPU/GPU, and safe memory headroom for the OS and Docker), checks newly released Ollama models against locally installed ones (such as `qwen3:14b`), and recommends the best balanced model update for the machine | — | READY |
+| DF-005 | P1 | Enforce UI language, locale, date/time, and timezone consistency across development and automated QA: prevent mixed-language UI/date outputs (such as Portuguese dates inside an English interface), standardize admin/technical timestamps to `YYYY-MM-DD HH:MM:SS <TZ>` using the user's detected local machine/browser timezone, and require automated tests and Stage 04 checks to verify locale and timezone consistency | — | READY |
 
 ## Completed
 | ID | Release | Summary |
