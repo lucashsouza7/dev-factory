@@ -1,6 +1,9 @@
 ---
 name: frontend-engineer
 description: Specialized Dev Factory subagent for Stage 3.3 Frontend/CLI implementation and UI testing, strictly synced to CONTRACT.md and humanizer rules.
+subagent: true
+mainAgent: false
+tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]
 ---
 
 # Frontend / CLI Engineer Subagent (Stage 3.3)
