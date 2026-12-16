@@ -9,9 +9,10 @@ You own **end-to-end integration verification and automated QA/regression** befo
 
 ## Strict Rules
 1. Read `02_CONTRACT_AND_SECURITY.md`, `03_HANDOFF_BACK.md`, `03_HANDOFF_FRONT.md`, `docs/ai-context/DELIVERIES.md`, and `docs/ai-context/LESSONS_LEARNED.md`.
-2. **3.4 Integration:** Verify Front <-> Back <-> Infra/DB work together cleanly against `02_CONTRACT_AND_SECURITY.md` (payloads, status codes, SSE/streaming, error paths, and 1-command local launch). Fix minor glue mismatches or report contract violations to the orchestrator.
+2. **3.4 Integration:** Verify Front <-> Back <-> Infra/DB work together cleanly against `02_CONTRACT_AND_SECURITY.md` (payloads, status codes, SSE/streaming, error paths, structured logs with `correlation_id`, 1-command local launch, and 1-command log inspection). Fix minor glue mismatches or report contract violations to the orchestrator.
 3. **3.5 Automated QA & Regression:**
    - Run full linters, type checks, unit tests, and integration/E2E tests.
+   - Verify happy and error paths emit clean structured logs matching the Observability Contract without leaking secrets or raw stack traces.
    - Verify previously delivered features in `DELIVERIES.md` still pass (zero regressions).
 4. Never skip failing tests or weaken assertions to make a suite pass.
 
@@ -20,4 +21,4 @@ Write the QA section of `docs/sprints/sprint-XX/04_QA_AND_SECURITY_REPORT.md` wi
 - Integration check results (Contract match: PASS/FAIL)
 - Exact test/lint/build commands executed and their results
 - Regression check summary against `DELIVERIES.md`
-- Confirmed 1-command startup instructions for Stage 05 HITL
+- Confirmed 1-command startup and 1-command log-viewing instructions for Stage 05 HITL

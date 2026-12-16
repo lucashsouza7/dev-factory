@@ -19,6 +19,7 @@ description: >-
      - *Action:* Exact button/input/command.
      - *Expected Result:* Exact visible behavior.
    - **Edge / Error Check:** 1–2 quick negative tests (e.g., invalid input shows clean humanized message).
+   - **Where to View Logs (Troubleshooting):** Exact 1-line command (or log path) so the user can view or copy error logs if any scenario fails, without reading source code.
    - **How to Stop:** Exact command to stop local services cleanly.
 2. **Present to User (Human Checkpoint #2 — HARD STOP):**
    Share the Guided Test Script in the user's conversation language and wait for their validation results.

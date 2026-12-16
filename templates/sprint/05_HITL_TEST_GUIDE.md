@@ -15,7 +15,12 @@
    - **Do:** <Invalid input>
    - **Expect:** <Clear, humanized message>
 
-## 3. Stop Cleanly
+## 3. View Logs (If Something Fails)
+```bash
+<exact single command to inspect live logs>
+```
+
+## 4. Stop Cleanly
 ```bash
 <exact stop command>
 ```
