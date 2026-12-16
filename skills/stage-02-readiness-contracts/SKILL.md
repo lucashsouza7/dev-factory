@@ -32,7 +32,8 @@ Review **every layer** touched by this sprint (Infra, Data, Backend, Frontend/CL
 Write `docs/sprints/sprint-XX/02_CONTRACT_AND_SECURITY.md` (English, AI-first, ultra-precise):
 - **API / Interface Contracts:** Exact endpoints, HTTP methods, request/response JSON schemas, SSE events, error codes, and CLI flags.
 - **Data / Schema Contracts:** Tables, columns, migrations, rollback strategy, and seed/test data for HITL.
-- **Security by Design Checklist (AppSec):** Secrets handling, auth/authz checks, input validation, injection/XSS/SSRF risks, privacy/PII redaction in logs.
+- **Observability & Logging Contract:** Key business/error events to log, log levels (`DEBUG`/`INFO`/`WARN`/`ERROR`), `correlation_id`/`request_id` propagation across layers, health/readiness check (if applicable), and exact command to view local logs during HITL.
+- **Security by Design Checklist (AppSec):** Secrets handling, auth/authz checks, input validation, injection/XSS/SSRF risks, privacy/PII/secret redaction in structured logs.
 - **Files Touched Map:** Exact files to create or modify (prevents scope creep).
 
 ## Exit Gate

@@ -21,10 +21,10 @@ description: >-
 ## Sub-Stages (Run Only Those Declared in Stage 02.1)
 
 - **3.1 Infra & Data:** Docker, DB schema/migrations (with safe rollback), seed data for 1-command HITL, and any GitHub Actions / `.gitignore` updates from Stage 02.1.
-- **3.2 Backend (`backend-engineer`):** Implement business logic, APIs, agents, and unit tests strictly matching `02_CONTRACT_AND_SECURITY.md`. Write `docs/sprints/sprint-XX/03_HANDOFF_BACK.md`.
+- **3.2 Backend (`backend-engineer`):** Implement business logic, APIs, agents, structured logging (matching the Observability Contract; zero raw debug `print`/`console.log`), and unit tests strictly matching `02_CONTRACT_AND_SECURITY.md`. Write `docs/sprints/sprint-XX/03_HANDOFF_BACK.md`.
 - **3.3 Frontend / CLI (`frontend-engineer`):** Implement UI/CLI flows, states, and component/UI tests strictly matching `02_CONTRACT_AND_SECURITY.md`. May run in parallel with 3.2. Write `docs/sprints/sprint-XX/03_HANDOFF_FRONT.md`.
-- **3.4 Integration (`qa-integrator`):** Read both handoffs + `02_CONTRACT_AND_SECURITY.md`, wire Front <-> Back <-> Infra end-to-end, and verify zero contract drift (payloads, SSE, error handling, 1-command startup).
-- **3.5 Automated QA (`qa-integrator`):** Run unit tests, integration/E2E tests, linters, AND regression tests for previously shipped features (`DELIVERIES.md`). Record command outputs in `docs/sprints/sprint-XX/04_QA_AND_SECURITY_REPORT.md` (QA section).
+- **3.4 Integration (`qa-integrator`):** Read both handoffs + `02_CONTRACT_AND_SECURITY.md`, wire Front <-> Back <-> Infra end-to-end, and verify zero contract drift (payloads, SSE, error handling, structured logs with `correlation_id`, 1-command startup, and 1-command log inspection).
+- **3.5 Automated QA (`qa-integrator`):** Run unit tests, integration/E2E tests, linters, AND regression tests for previously shipped features (`DELIVERIES.md`), confirming happy and error paths emit clean structured logs. Record command outputs in `docs/sprints/sprint-XX/04_QA_AND_SECURITY_REPORT.md` (QA section).
 
 ## Subagent Synchronization Rule
 - Pass each subagent ONLY: `02_CONTRACT_AND_SECURITY.md`, `LESSONS_LEARNED.md`, and the exact file paths it owns. Do not dump the whole repo.
