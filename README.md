@@ -10,16 +10,16 @@ A reusable Antigravity plugin for building and evolving software through an 8-st
 - **On-demand stage skills (`skills/`):** Stages `00` through `07`, a `fast-track-hotfix` path, `humanizer` for natural user-facing writing, and `ponytail-minimalism` to prevent code bloat.
 - **Specialized subagents (`agents/`):** Backend, Frontend, QA/Integration, and Security Auditor definitions synced through shared sprint contracts.
 - **Lifecycle guardrails (`hooks.json`):** Automatic local `PreToolUse` check that blocks accidental `gh pr merge` / `gh pr review --approve` calls and stops `git commit` / `git push` if staged files contain `.env` files, private keys, or API tokens.
-- **Templates (`templates/`):** Ready-to-copy `docs/ai-context/` memory files (including `BACKLOG.md` and `AI_PROPOSALS.md`) and per-sprint handoff artifacts.
+- **Templates (`templates/`):** Ready-to-copy `docs/ai-context/` memory files (including `BACKLOG.md`, `AI_PROPOSALS.md`, and the structured Observability & Logging Standard in `ARCHITECTURE.md`) and per-sprint handoff and HITL artifacts.
 
 ## Workflow Overview
 
-1. **Stage 00 — Bootstrap:** Set up `docs/ai-context/`, free GitHub Actions, `.gitignore`, and the initial backlog.
+1. **Stage 00 — Bootstrap:** Set up `docs/ai-context/` (including the project's structured logging standard), free GitHub Actions, `.gitignore`, and the initial backlog.
 2. **Stage 01 — Intake & Backlog (Checkpoint #1):** Triage new requests alongside `AI_PROPOSALS.md`, check for conflicts with shipped features, and get PO approval on priority and sprint scope.
-3. **Stage 02 — Readiness, Contracts & Security:** Audit needed skills, tools, and CI checks; write `CONTRACT.md` and the sprint security checklist.
-4. **Stage 03 — Multi-Agent Build:** Create a separate branch and run only the needed sub-stages (Infra/Data, Backend, Frontend, Integration, Automated QA) against `CONTRACT.md`.
-5. **Stage 04 — Quality Gates:** Run the Security Gate and pass all user-facing text through `humanizer`.
-6. **Stage 05 — Guided HITL & Retro (Checkpoint #2):** Provide a one-command setup and a plain-language test script; fix issues and feed root causes back into `LESSONS_LEARNED.md`.
+3. **Stage 02 — Readiness, Contracts & Security:** Audit needed skills, tools, and CI checks; write `CONTRACT.md`, the observability/logging contract, and the sprint security checklist.
+4. **Stage 03 — Multi-Agent Build:** Create a separate branch and run only the needed sub-stages (Infra/Data, Backend, Frontend, Integration, Automated QA) against `CONTRACT.md`, verifying structured logs and `correlation_id` propagation.
+5. **Stage 04 — Quality Gates:** Run the Security Gate (including log and error redaction checks) and pass all user-facing text through `humanizer`.
+6. **Stage 05 — Guided HITL & Retro (Checkpoint #2):** Provide a one-command setup, a one-command log-viewing tip for troubleshooting, and a plain-language test script; fix issues and feed root causes back into `LESSONS_LEARNED.md`.
 7. **Stage 06 — Context Engineering:** Refresh the lean AI-first memory files, delivery history, and bilingual READMEs.
 8. **Stage 07 — Git, PR & CI (Checkpoint #3):** Create clean commits, resolve conflicts with `main`, open the PR, confirm GitHub Actions are green, and stop for your manual merge.
 
@@ -30,12 +30,13 @@ A reusable Antigravity plugin for building and evolving software through an 8-st
 1. **Capture global lessons:** When a bug or gap found during Stage 05 (HITL) in any project applies to all future software, the agent logs it in `docs/ai-context/AI_PROPOSALS.md` inside this plugin.
 2. **Review and prioritize:** Whenever you want to evolve `dev-factory`, review `docs/ai-context/AI_PROPOSALS.md` and `docs/ai-context/BACKLOG.md` here and approve what should enter the next update.
 3. **Ship safely via PR:** Every change to `dev-factory` happens on its own branch (`feat/...`, `fix/...`, `chore/...`), bumps `version` in `plugin.json`, passes `Dev Factory CI` (manifest validation, hook unit tests, and Gitleaks), and waits for your manual merge on GitHub.
-4. **Pull on other machines:** After merging, run `git -C ~/.gemini/config/plugins/dev-factory pull` on any other machine.
+4. **Pull on other machines:** After merging, run `git -C /Users/lucashsouza7/Documents/DevFactory pull` (or `git -C ~/.gemini/config/plugins/dev-factory pull` via the symlink) on any other machine.
 
-## Syncing Across Machines
+## Local Workspace & Syncing Across Machines
 
-This plugin directory is a Git repository. Push updates to your own GitHub repo and restore everything on a new machine with one command:
+Keep the canonical Git repository at `/Users/lucashsouza7/Documents/DevFactory` and link it into Antigravity's global plugins folder (`~/.gemini/config/plugins/dev-factory`). On a new machine, clone and symlink it with:
 
 ```bash
-git clone https://github.com/<your-user>/dev-factory.git ~/.gemini/config/plugins/dev-factory
+git clone https://github.com/<your-user>/dev-factory.git /Users/lucashsouza7/Documents/DevFactory
+ln -s /Users/lucashsouza7/Documents/DevFactory ~/.gemini/config/plugins/dev-factory
 ```

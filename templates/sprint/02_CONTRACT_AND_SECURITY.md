@@ -13,10 +13,11 @@
 ## 2.3 Interface & Data Contracts
 - **Endpoints / CLI / Events:** `<Exact schemas, status codes, error shapes>`
 - **Data / Migrations / Rollback:** `<Schema changes + safe rollback + HITL seed data>`
+- **Observability & Logging:** `<Key events, log levels, correlation_id propagation, healthcheck (if any), and 1-command local log view>`
 - **Files to Create / Modify:** `<Exact file paths>`
 
 ## 2.4 Security by Design Checklist
 - [ ] Secrets handling verified (no hardcoded keys / `.env` leaks)
 - [ ] Input validation & injection defenses specified
 - [ ] Auth / access control boundaries specified
-- [ ] Log / error redaction verified
+- [ ] Structured log & error redaction verified (no secrets, PII, tokens, or raw stack traces)

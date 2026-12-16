@@ -9,5 +9,6 @@
 ## Completed
 | ID | Release | Summary |
 | :--- | :--- | :--- |
+| DF-002 | v1.2.0 | Added a structured observability and logging standard across Stages 00, 02, 03, 04, and 05, the backend and QA subagents, and the architecture, contract, and HITL templates. |
 | DF-001 | v1.1.0 | Added local `hooks.json` secret-and-merge guardrail with unit tests, CI validation, and documented how to evolve `dev-factory` in `AGENTS.md` and bilingual READMEs. |
 | DF-000 | v1.0.0 | Initial release of `dev-factory` global plugin (rules, Stages 00-07, Fast-Track, humanizer, ponytail-minimalism, 4 subagents, AI-first templates, and free CI). |
