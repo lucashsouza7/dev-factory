@@ -35,4 +35,4 @@ description: >-
 ## Exit Gate
 - [ ] User explicitly confirms **Approved** on all HITL scenarios.
 - [ ] Any bugs fixed, re-tested, and root causes recorded in `LESSONS_LEARNED.md`.
-- [ ] Proceed to **Stage 06**.
+- [ ] Proceed to **Stage 06** to reconcile the full conversation fix history and final branch git diff across all project docs before opening the PR.

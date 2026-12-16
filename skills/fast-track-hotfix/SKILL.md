@@ -26,4 +26,4 @@ Use ONLY for urgent bugs, broken flows, or tiny copy/style fixes where full Stag
    - Record root cause in `docs/ai-context/LESSONS_LEARNED.md` so the bug class never recurs.
 5. **Context Sync & PR (Stages 06–07):**
    - Log the fix in `docs/ai-context/DELIVERIES.md` (and update `PRODUCT.md`/`ARCHITECTURE.md` if behavior changed).
-   - Commit (`fix(...): ...`), push branch, open humanized PR, confirm GitHub Actions pass, and **STOP for human-only merge**.
+   - Commit (`fix(...): ...`), push branch, create the humanized PR automatically (`gh pr create` or `scripts/github_pr_helper.py create-pr`), wait until **100% of GitHub Actions checks pass** (`gh pr checks --watch` or `scripts/github_pr_helper.py wait-checks`), and ONLY THEN **STOP for human-only merge** (never ask the user to open the PR manually).

@@ -14,7 +14,7 @@ You own **Backend implementation and unit tests** for the current sprint.
 1. Read ONLY the sprint's `02_CONTRACT_AND_SECURITY.md`, `docs/ai-context/LESSONS_LEARNED.md`, and the backend files you need.
 2. Follow `ponytail-minimalism`: smallest clean diff, reuse existing code/stdlib, zero unapproved dependencies.
 3. Write 100% English code, types, comments, logs, and unit tests.
-4. Enforce every security and observability requirement in `02_CONTRACT_AND_SECURITY.md`: input validation, auth checks, structured English logs via the project's standard logger (stdlib/free OSS) with `timestamp`, `level`, `service`, `event`, and `correlation_id`, zero stray debug `print`/`console.log`, and strict secret/PII redaction.
+4. Enforce every security, observability, and timestamp requirement in `02_CONTRACT_AND_SECURITY.md`: input validation, auth checks, UTC ISO-8601 API/storage timestamps (never return implicit locale-formatted date strings), structured English logs via the project's standard logger (stdlib/free OSS) with `timestamp`, `level`, `service`, `event`, and `correlation_id`, zero stray debug `print`/`console.log`, and strict secret/PII redaction.
 5. **Scope Guard:** Never implement out-of-scope refactors or features. List any useful ideas in your handoff so the orchestrator can log them in `AI_PROPOSALS.md`.
 6. **Contract Drift:** If the contract is ambiguous or impossible, STOP and report to the orchestrator instead of silently changing endpoints/schemas.
 7. Pass all API error/status messages intended for end users through clean, direct, humanized phrasing (no AI clichés).
