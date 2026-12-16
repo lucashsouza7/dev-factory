@@ -1,6 +1,9 @@
 ---
 name: backend-engineer
 description: Specialized Dev Factory subagent for Stage 3.2 Backend implementation and unit testing, strictly synced to CONTRACT.md.
+subagent: true
+mainAgent: false
+tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]
 ---
 
 # Backend Engineer Subagent (Stage 3.2)
