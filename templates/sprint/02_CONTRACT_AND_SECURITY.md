@@ -14,6 +14,8 @@
 - **Endpoints / CLI / Events:** `<Exact schemas, status codes, error shapes>`
 - **Data / Migrations / Rollback:** `<Schema changes + safe rollback + HITL seed data>`
 - **Observability & Logging:** `<Key events, log levels, correlation_id propagation, healthcheck (if any), and 1-command local log view>`
+- **Locale, Date/Time & Timezone:** `<Active UI locale lock (zero mixed-language UI/dates), UTC ISO-8601 API timestamps, admin/technical format YYYY-MM-DD HH:MM:SS <TZ> in detected local timezone>`
+- **Local LLM / Ollama Model (if applicable):** `<Host safe memory budget after OS+Docker headroom + recommended balanced model>`
 - **Files to Create / Modify:** `<Exact file paths>`
 
 ## 2.4 Security by Design Checklist

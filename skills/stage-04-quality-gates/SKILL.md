@@ -22,7 +22,7 @@ Verify against `02_CONTRACT_AND_SECURITY.md` and `docs/ai-context/SECURITY.md`:
 
 *If FAIL:* Return immediately to Stage 03 to fix before continuing.
 
-## 4.2 Mandatory Humanizer Gate
+## 4.2 Mandatory Humanizer & Locale/Timezone Consistency Gate
 Load and apply the **`humanizer`** skill to **every** human-facing text created or modified in this sprint:
 - Frontend UI labels, headings, empty states, tooltips, onboarding copy.
 - Terminal / CLI output messages and help text.
@@ -30,9 +30,13 @@ Load and apply the **`humanizer`** skill to **every** human-facing text created 
 - `README.md` (English) and `README.pt-BR.md` (Portuguese) updates.
 - `docs/ai-context/BACKLOG.md` updates.
 
-Verify zero AI clichés, natural tone, and intact technical accuracy/links/code.
+Verify:
+1. **Humanized Copy:** Zero AI clichés, natural tone, and intact technical accuracy/links/code.
+2. **UI Language & Locale Consistency:** Zero mixed-language UI or date/number outputs (for example, no Portuguese dates inside an English interface); all formatters receive an explicit locale matching the active UI language.
+3. **Timestamp & Timezone Standard:** Admin/technical timestamps render as `YYYY-MM-DD HH:MM:SS <TZ>` in the user's detected local machine/browser timezone, backed by automated tests from Stage 3.5.
 
 ## Exit Gate
 - [ ] Security Gate = **PASS** recorded in `04_QA_AND_SECURITY_REPORT.md`.
 - [ ] Humanizer Gate = **PASS** on all user-facing strings and docs.
+- [ ] Locale, Date/Time & Timezone Consistency = **PASS** recorded in `04_QA_AND_SECURITY_REPORT.md`.
 - [ ] Proceed to **Stage 05 (HITL)**.
