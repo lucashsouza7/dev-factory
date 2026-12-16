@@ -1,0 +1,50 @@
+name: Dev Factory CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate plugin.json and SKILL.md frontmatter
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib, sys
+
+          root = pathlib.Path(".")
+          manifest = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
+          assert manifest.get("name") == "dev-factory", "plugin.json name must be 'dev-factory'"
+          assert manifest.get("version"), "plugin.json must declare a version"
+          assert (root / "rules/AGENTS.md").is_file(), "rules/AGENTS.md is required"
+          assert (root / "README.md").is_file(), "README.md is required"
+          assert (root / "README.pt-BR.md").is_file(), "README.pt-BR.md is required"
+
+          skills = sorted((root / "skills").glob("*/SKILL.md"))
+          assert skills, "At least one skill is required"
+          for skill in skills:
+              text = skill.read_text(encoding="utf-8")
+              assert text.startswith("---\n"), f"{skill} missing YAML frontmatter"
+              assert "name:" in text and "description:" in text, f"{skill} missing name/description"
+
+          print(f"Validated plugin.json ({manifest['version']}) and {len(skills)} skills.")
+          EOF
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks (free/open-source secret scan)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

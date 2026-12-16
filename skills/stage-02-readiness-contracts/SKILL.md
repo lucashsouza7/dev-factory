@@ -1,0 +1,41 @@
+---
+name: stage-02-readiness-contracts
+description: >-
+  Dev Factory Stage 02 (Readiness Audit, Contracts, UX Sketch & Security by
+  Design). Audits skills, tools, and free GitHub Actions across all affected
+  layers, then produces CONTRACT.md and the sprint AppSec checklist before any
+  code is written.
+---
+
+# Stage 02 — Readiness Audit, Contracts & Security by Design
+
+**Role:** Tech Lead / Architect + AppSec + GitHub/DevOps Specialist.
+
+## Inputs
+- Approved `docs/sprints/sprint-XX/01_SCOPE.md`
+- `docs/ai-context/ARCHITECTURE.md`, `SECURITY.md`, `LESSONS_LEARNED.md`
+
+## Mandatory Sub-Stages
+
+### 2.1 Layer, Skills & DevOps Readiness Audit
+Review **every layer** touched by this sprint (Infra, Data, Backend, Frontend/CLI, AI/Agents, Security, Docs):
+1. **Skills & Rules Check:** Do we have all needed global + project-local skills (`.agents/skills/`) for this sprint's stack? If a gap exists, propose/add a free/open-source skill or local rule before coding.
+2. **Zero-Cost Dependency Check:** Any new library/tool must be free/open-source and justified by the `ponytail-minimalism` ladder (do not add a library if stdlib or existing code solves it).
+3. **GitHub / CI Evolution Check:** Did this sprint introduce a new language, framework, container, or security requirement? If YES, include updating `.github/workflows/ci.yml`, `.gitignore`, or branch protection recommendations in this sprint's Infra/DevOps scope.
+4. **Sub-Stage Activation Plan:** Explicitly declare which Stage 03 sub-stages are needed (`3.1 Infra/Data`, `3.2 Backend`, `3.3 Frontend/CLI`, `3.4 Integration`, `3.5 Automated QA`). Skip sub-stages not touched by this sprint.
+
+### 2.2 UX Mini-Sketch (only if sprint adds/changes UI)
+- Provide a concise ASCII/text layout + user flow of new or changed screens in `02_CONTRACT_AND_SECURITY.md`.
+- If the visual change is major/ambiguous, briefly confirm the layout with the user before Stage 03 to avoid HITL rework.
+
+### 2.3 Sprint Contracts & Security by Design
+Write `docs/sprints/sprint-XX/02_CONTRACT_AND_SECURITY.md` (English, AI-first, ultra-precise):
+- **API / Interface Contracts:** Exact endpoints, HTTP methods, request/response JSON schemas, SSE events, error codes, and CLI flags.
+- **Data / Schema Contracts:** Tables, columns, migrations, rollback strategy, and seed/test data for HITL.
+- **Security by Design Checklist (AppSec):** Secrets handling, auth/authz checks, input validation, injection/XSS/SSRF risks, privacy/PII redaction in logs.
+- **Files Touched Map:** Exact files to create or modify (prevents scope creep).
+
+## Exit Gate
+- [ ] `docs/sprints/sprint-XX/02_CONTRACT_AND_SECURITY.md` exists and is complete.
+- [ ] Readiness Audit completed (skills, free tools, GitHub Actions updates accounted for).
+- [ ] Proceed to **Stage 03**.
