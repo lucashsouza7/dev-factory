@@ -7,20 +7,20 @@ Um plugin reutilizável para o Antigravity feito para construir e evoluir softwa
 ## O que vem no plugin
 
 - **Regras globais (`rules/AGENTS.md`):** código e documentação técnica 100% em inglês, ferramentas gratuitas/open-source, merge de PR exclusivo do humano, trava contra *scope creep* e escrita em duas trilhas (docs internos enxutos para IA vs. textos humanizados para usuários).
-- **Skills sob demanda (`skills/`):** Etapas `00` a `07`, fluxo rápido `fast-track-hotfix`, `humanizer` para textos voltados a humanos e `ponytail-minimalism` para evitar código inchado.
+- **Skills sob demanda (`skills/`):** Etapas `00` a `07`, `fast-track-hotfix`, `ollama-model-advisor` (analisa hardware e folga de memória para SO e Docker para recomendar modelos locais no Ollama), `humanizer` para textos voltados a humanos e `ponytail-minimalism` para evitar código inchado.
 - **Subagentes especializados (`agents/`):** Backend, Frontend, QA/Integração e Auditor de Segurança sincronizados por contratos de sprint.
 - **Travas automáticas (`hooks.json`):** Checagem local (`PreToolUse`) que bloqueia comandos de `gh pr merge` / `gh pr review --approve` e impede `git commit` / `git push` se houver arquivos `.env`, chaves privadas ou tokens de API no stage.
-- **Templates (`templates/`):** Arquivos prontos de memória em `docs/ai-context/` (incluindo `BACKLOG.md`, `AI_PROPOSALS.md` e o padrão de Observabilidade e Logs estruturados em `ARCHITECTURE.md`) e artefatos de passagem e HITL por sprint.
+- **Templates (`templates/`):** Arquivos prontos de memória em `docs/ai-context/` (incluindo `BACKLOG.md`, `AI_PROPOSALS.md`, o padrão de Observabilidade e Logs estruturados e o padrão de Idioma, Locale, Data/Hora e Fuso Horário em `ARCHITECTURE.md`) e artefatos de passagem e HITL por sprint.
 
 ## Resumo do Fluxo
 
-1. **Etapa 00 — Bootstrap:** Cria `docs/ai-context/` (já com o padrão de logs estruturados do projeto), configura GitHub Actions gratuitos, `.gitignore` e o backlog inicial.
+1. **Etapa 00 — Bootstrap:** Cria `docs/ai-context/` (já com os padrões de logs estruturados e de idioma/locale/fuso horário), configura GitHub Actions gratuitos, `.gitignore` e o backlog inicial.
 2. **Etapa 01 — Intake & Backlog (Checkpoint #1):** Revisa novas demandas junto com `AI_PROPOSALS.md`, verifica conflitos com o que já existe e pede sua aprovação na prioridade e no escopo da sprint.
-3. **Etapa 02 — Readiness, Contratos & Segurança:** Audita skills, ferramentas e CI necessários; escreve o `CONTRACT.md`, o contrato de observabilidade/logs e o checklist de segurança da sprint.
-4. **Etapa 03 — Engenharia Multiagente:** Abre uma branch apartada e executa apenas as subetapas necessárias (Infra/Dados, Backend, Frontend, Integração, QA Automatizado) seguindo o `CONTRACT.md`, validando logs estruturados e propagação de `correlation_id`.
-5. **Etapa 04 — Quality Gates:** Executa o Security Gate (incluindo checagem de redação de segredos e PII nos logs) e passa todos os textos exibidos a humanos pelo `humanizer`.
+3. **Etapa 02 — Readiness, Contratos & Segurança:** Audita skills, ferramentas e CI necessários; roda o `ollama-model-advisor` quando o projeto usa LLMs locais; escreve o `CONTRACT.md` (com contratos de observabilidade e locale/fuso horário) e o checklist de segurança da sprint.
+4. **Etapa 03 — Engenharia Multiagente:** Abre uma branch apartada e executa apenas as subetapas necessárias (Infra/Dados, Backend, Frontend, Integração, QA Automatizado) seguindo o `CONTRACT.md`, validando logs estruturados, `correlation_id` e testes de consistência de idioma e fuso horário.
+5. **Etapa 04 — Quality Gates:** Executa o Security Gate (incluindo checagem de redação de segredos e PII nos logs), passa todos os textos exibidos a humanos pelo `humanizer` e confirma ausência de mistura de idiomas em telas/datas e formato `YYYY-MM-DD HH:MM:SS <TZ>` no fuso local detectado.
 6. **Etapa 05 — HITL Guiado & Retrospectiva (Checkpoint #2):** Entrega um comando único para subir a aplicação, um comando para ver os logs em caso de erro e um roteiro simples de teste; corrige falhas e registra lições aprendidas em `LESSONS_LEARNED.md`.
-7. **Etapa 06 — Engenharia de Contexto:** Atualiza a memória AI-first, o histórico de entregas e os READMEs bilíngues.
+7. **Etapa 06 — Engenharia de Contexto:** Após a aprovação do HITL, revisa todo o histórico de correções da conversa e o diff final da branch, atualizando todos os arquivos afetados em `docs/ai-context/` e os READMEs bilíngues antes da Etapa 07.
 8. **Etapa 07 — Git, PR & CI (Checkpoint #3):** Organiza os commits, resolve conflitos com a `main`, abre o PR, acompanha o GitHub Actions até ficar verde e aguarda o seu merge manual.
 
 ## Como evoluir o Dev Factory (Produto Vivo)
