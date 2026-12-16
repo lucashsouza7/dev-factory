@@ -4,7 +4,8 @@
 ## Up Next
 | ID | Priority | Title & Value (Humanized) | Depends On | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| — | — | *(No pending backlog items — add new approved improvements during Stage 01)* | — | — |
+| DF-007 | P1 | Add a Legal & Compliance Specialist role to the Stage 01 committee (alongside Product, Engineering, Security, and UX/UI) and lightweight compliance checks in Stages 02 and 04 to catch open-source license conflicts, copyright/IP risks, LGPD/GDPR privacy and consent obligations, third-party API/scraping Terms of Service, and required legal notices before building or shipping | — | READY |
+| DF-008 | P1 | Add a UX/UI Design Specialist role/subagent across Stage 01 (committee review), Stage 02 (creating and maintaining `docs/ai-context/DESIGN.md` as the visual source of truth using curated style references from `https://styles.refero.design/` and the `DESIGN.md` design-system method from `https://fronteira.ai/sites-com-cara-de-ia` to avoid generic AI-looking interfaces), Stage 03 (working with `frontend-engineer` to enforce typography, color tokens, spacing, grid, and component patterns), and Stage 04 (pre-HITL visual compliance check) | — | READY |
 
 ## Completed
 | ID | Release | Summary |
