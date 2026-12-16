@@ -9,6 +9,7 @@ A reusable Antigravity plugin for building and evolving software through an 8-st
 - **Global rules (`rules/AGENTS.md`):** English-only engineering, zero-cost open-source tooling, strict human-only PR merges, scope guard, and dual-track writing (compact AI-first internal docs vs. humanized user-facing copy).
 - **On-demand stage skills (`skills/`):** Stages `00` through `07`, a `fast-track-hotfix` path, `humanizer` for natural user-facing writing, and `ponytail-minimalism` to prevent code bloat.
 - **Specialized subagents (`agents/`):** Backend, Frontend, QA/Integration, and Security Auditor definitions synced through shared sprint contracts.
+- **Lifecycle guardrails (`hooks.json`):** Automatic local `PreToolUse` check that blocks accidental `gh pr merge` / `gh pr review --approve` calls and stops `git commit` / `git push` if staged files contain `.env` files, private keys, or API tokens.
 - **Templates (`templates/`):** Ready-to-copy `docs/ai-context/` memory files (including `BACKLOG.md` and `AI_PROPOSALS.md`) and per-sprint handoff artifacts.
 
 ## Workflow Overview
@@ -21,6 +22,15 @@ A reusable Antigravity plugin for building and evolving software through an 8-st
 6. **Stage 05 — Guided HITL & Retro (Checkpoint #2):** Provide a one-command setup and a plain-language test script; fix issues and feed root causes back into `LESSONS_LEARNED.md`.
 7. **Stage 06 — Context Engineering:** Refresh the lean AI-first memory files, delivery history, and bilingual READMEs.
 8. **Stage 07 — Git, PR & CI (Checkpoint #3):** Create clean commits, resolve conflicts with `main`, open the PR, confirm GitHub Actions are green, and stop for your manual merge.
+
+## Evolving Dev Factory (Living Product)
+
+`dev-factory` follows its own lifecycle so your workflow improves over time without breaking active projects:
+
+1. **Capture global lessons:** When a bug or gap found during Stage 05 (HITL) in any project applies to all future software, the agent logs it in `docs/ai-context/AI_PROPOSALS.md` inside this plugin.
+2. **Review and prioritize:** Whenever you want to evolve `dev-factory`, review `docs/ai-context/AI_PROPOSALS.md` and `docs/ai-context/BACKLOG.md` here and approve what should enter the next update.
+3. **Ship safely via PR:** Every change to `dev-factory` happens on its own branch (`feat/...`, `fix/...`, `chore/...`), bumps `version` in `plugin.json`, passes `Dev Factory CI` (manifest validation, hook unit tests, and Gitleaks), and waits for your manual merge on GitHub.
+4. **Pull on other machines:** After merging, run `git -C ~/.gemini/config/plugins/dev-factory pull` on any other machine.
 
 ## Syncing Across Machines
 

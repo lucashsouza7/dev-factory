@@ -29,3 +29,8 @@ Execute stages in order. Never enter Stage N+1 until Stage N's required artifact
 
 ## 3. Session Hygiene
 - Prefer starting a fresh conversation per sprint (or `/compact` on long runs) and hydrating context solely from `docs/ai-context/` to keep token usage minimal.
+
+## 4. Evolving Dev Factory Itself
+- Treat `~/.gemini/config/plugins/dev-factory/` as a living product governed by these same rules.
+- Log universal workflow/checklist improvements in `~/.gemini/config/plugins/dev-factory/docs/ai-context/AI_PROPOSALS.md`.
+- Never push changes directly to `dev-factory`'s `main`; apply approved updates on a dedicated branch, bump `plugin.json` `version`, verify `Dev Factory CI` is green, and stop for human-only PR merge.
