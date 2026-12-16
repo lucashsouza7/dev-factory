@@ -19,7 +19,7 @@ description: >-
 2. **Initialize AI-First Memory (`docs/ai-context/`):**
    Copy and populate the templates from this plugin's `templates/ai-context/` directory:
    - `PRODUCT.md` (vision, core business rules, scope boundaries — AI-first, English)
-   - `ARCHITECTURE.md` (stack, planned folder map, data/service boundaries — AI-first, English)
+   - `ARCHITECTURE.md` (stack, planned folder map, data/service boundaries, and Observability & Logging Standard — structured JSON or `key=value`, levels `DEBUG`/`INFO`/`WARN`/`ERROR`, fields `timestamp`, `level`, `service`, `event`, `correlation_id`, `stdout`/`stderr` sink, stdlib/free OSS logger first, zero-PII/secret redaction — AI-first, English)
    - `SECURITY.md` (secrets model, auth, threat surface, privacy rules — AI-first, English)
    - `DELIVERIES.md` (empty delivery ledger ready for Sprint 1)
    - `AI_PROPOSALS.md` (empty committee intake queue for future AI suggestions)
@@ -27,7 +27,7 @@ description: >-
    - `BACKLOG.md` (initial vertical slices ordered by dependency + value; MUST pass `humanizer` skill!)
 3. **GitHub & Zero-Cost CI/CD Setup (GitHub Specialist):**
    Evaluate the project stack and configure only free/open-source tooling:
-   - `.gitignore` & `.gitattributes` (enforce LF line endings for cross-platform safety).
+   - `.gitignore` & `.gitattributes` (enforce LF line endings for cross-platform safety, and ignore local log artifacts such as `*.log` and `logs/`).
    - `.github/PULL_REQUEST_TEMPLATE.md` (checklist: tests, security, humanizer, human merge).
    - `.github/workflows/ci.yml` (if applicable: lint, unit tests, free secret scanning like `gitleaks`, free dependency audit like `pip-audit`/`npm audit`/`trivy`).
    - Recommend free GitHub Branch Protection settings on `main` (require PR + passing CI checks) for the user to enable on GitHub.
@@ -37,7 +37,7 @@ description: >-
    - Check if stack-specific skills or rules should live in `<repo>/.agents/skills/` or `.agents/rules/`.
 
 ## Exit Gate
-- [ ] All 7 files in `docs/ai-context/` exist in English (`BACKLOG.md` humanized).
+- [ ] All 7 files in `docs/ai-context/` exist in English (`BACKLOG.md` humanized; `ARCHITECTURE.md` includes the Observability & Logging Standard).
 - [ ] `.gitignore`, `.gitattributes`, PR template, and initial free CI workflow (if needed) are in place.
 - [ ] `README.md` and `README.pt-BR.md` exist with cross-links and humanized prose.
 - [ ] Present the initial `BACKLOG.md` to the user and invite them to proceed to **Stage 01** to approve Sprint 1.

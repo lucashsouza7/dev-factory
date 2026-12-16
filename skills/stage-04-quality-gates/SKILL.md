@@ -16,7 +16,7 @@ Verify against `02_CONTRACT_AND_SECURITY.md` and `docs/ai-context/SECURITY.md`:
 1. **Zero Exposed Secrets:** Scan diff and repo for API keys, tokens, passwords, private keys, or committed `.env` files.
 2. **Input Validation & Injection Safety:** Check SQL/NoSQL injection, XSS, command injection, path traversal, and SSRF on all new/modified entry points.
 3. **Auth & Permissions:** Confirm access controls and least-privilege checks cannot be bypassed.
-4. **Log & Error Hygiene:** Ensure stack traces, PII, and secrets are never leaked in logs or API responses.
+4. **Log & Error Hygiene:** Confirm structured logs match the Observability Contract in `02_CONTRACT_AND_SECURITY.md` (no stray debug `print`/`console.log`, required fields present) and that stack traces, PII, tokens, and secrets are never leaked in logs or API responses.
 5. **Dependencies & Config:** Run free/OSS dependency/vulnerability checks (e.g., `pip-audit`, `npm audit`, `gitleaks` if installed) and review container/runtime permissions.
 6. Append findings and PASS/FAIL status to `docs/sprints/sprint-XX/04_QA_AND_SECURITY_REPORT.md`.
 
