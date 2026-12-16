@@ -9,6 +9,7 @@ Um plugin reutilizável para o Antigravity feito para construir e evoluir softwa
 - **Regras globais (`rules/AGENTS.md`):** código e documentação técnica 100% em inglês, ferramentas gratuitas/open-source, merge de PR exclusivo do humano, trava contra *scope creep* e escrita em duas trilhas (docs internos enxutos para IA vs. textos humanizados para usuários).
 - **Skills sob demanda (`skills/`):** Etapas `00` a `07`, fluxo rápido `fast-track-hotfix`, `humanizer` para textos voltados a humanos e `ponytail-minimalism` para evitar código inchado.
 - **Subagentes especializados (`agents/`):** Backend, Frontend, QA/Integração e Auditor de Segurança sincronizados por contratos de sprint.
+- **Travas automáticas (`hooks.json`):** Checagem local (`PreToolUse`) que bloqueia comandos de `gh pr merge` / `gh pr review --approve` e impede `git commit` / `git push` se houver arquivos `.env`, chaves privadas ou tokens de API no stage.
 - **Templates (`templates/`):** Arquivos prontos de memória em `docs/ai-context/` (incluindo `BACKLOG.md` e `AI_PROPOSALS.md`) e artefatos de passagem por sprint.
 
 ## Resumo do Fluxo
@@ -21,6 +22,15 @@ Um plugin reutilizável para o Antigravity feito para construir e evoluir softwa
 6. **Etapa 05 — HITL Guiado & Retrospectiva (Checkpoint #2):** Entrega um comando único para subir a aplicação e um roteiro simples de teste; corrige falhas e registra lições aprendidas em `LESSONS_LEARNED.md`.
 7. **Etapa 06 — Engenharia de Contexto:** Atualiza a memória AI-first, o histórico de entregas e os READMEs bilíngues.
 8. **Etapa 07 — Git, PR & CI (Checkpoint #3):** Organiza os commits, resolve conflitos com a `main`, abre o PR, acompanha o GitHub Actions até ficar verde e aguarda o seu merge manual.
+
+## Como evoluir o Dev Factory (Produto Vivo)
+
+O próprio `dev-factory` segue o mesmo fluxo de produto vivo para evoluir com segurança sem quebrar seus outros projetos:
+
+1. **Capturar lições globais:** Quando algum erro ou melhoria descoberta na Etapa 05 (HITL) de qualquer projeto valer para todos os softwares futuros, o agente registra a sugestão em `docs/ai-context/AI_PROPOSALS.md` dentro deste plugin.
+2. **Revisar e priorizar:** Quando quiser evoluir o método, revise `docs/ai-context/AI_PROPOSALS.md` e `docs/ai-context/BACKLOG.md` aqui no plugin e aprove o que entra na próxima melhoria.
+3. **Publicar via PR seguro:** Toda alteração no `dev-factory` é feita em branch apartada (`feat/...`, `fix/...`, `chore/...`), atualiza a `version` no `plugin.json`, passa pelo `Dev Factory CI` (validação do manifesto, testes unitários dos hooks e Gitleaks) e aguarda o seu merge manual no GitHub.
+4. **Atualizar outros computadores:** Após aprovar o merge, rode `git -C ~/.gemini/config/plugins/dev-factory pull` nas outras máquinas.
 
 ## Sincronizando entre computadores
 

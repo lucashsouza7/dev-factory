@@ -4,9 +4,10 @@
 ## Up Next
 | ID | Priority | Title & Value (Humanized) | Depends On | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| DF-001 | P1 | Add optional `hooks.json` guardrails to block commits containing leaked secrets locally before pushing | — | READY |
+| — | — | *(Backlog empty — add new items via Stage 01 or promote from `AI_PROPOSALS.md`)* | — | — |
 
 ## Completed
 | ID | Release | Summary |
 | :--- | :--- | :--- |
+| DF-001 | v1.1.0 | Added local `hooks.json` secret-and-merge guardrail with unit tests, CI validation, and documented how to evolve `dev-factory` in `AGENTS.md` and bilingual READMEs. |
 | DF-000 | v1.0.0 | Initial release of `dev-factory` global plugin (rules, Stages 00-07, Fast-Track, humanizer, ponytail-minimalism, 4 subagents, AI-first templates, and free CI). |
