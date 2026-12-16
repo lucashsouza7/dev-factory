@@ -21,7 +21,7 @@ Um plugin reutilizável para o Antigravity feito para construir e evoluir softwa
 5. **Etapa 04 — Quality Gates:** Executa o Security Gate (incluindo checagem de redação de segredos e PII nos logs), passa todos os textos exibidos a humanos pelo `humanizer` e confirma ausência de mistura de idiomas em telas/datas e formato `YYYY-MM-DD HH:MM:SS <TZ>` no fuso local detectado.
 6. **Etapa 05 — HITL Guiado & Retrospectiva (Checkpoint #2):** Entrega um comando único para subir a aplicação, um comando para ver os logs em caso de erro e um roteiro simples de teste; corrige falhas e registra lições aprendidas em `LESSONS_LEARNED.md`.
 7. **Etapa 06 — Engenharia de Contexto:** Após a aprovação do HITL, revisa todo o histórico de correções da conversa e o diff final da branch, atualizando todos os arquivos afetados em `docs/ai-context/` e os READMEs bilíngues antes da Etapa 07.
-8. **Etapa 07 — Git, PR & CI (Checkpoint #3):** Organiza os commits, resolve conflitos com a `main`, abre o PR, acompanha o GitHub Actions até ficar verde e aguarda o seu merge manual.
+8. **Etapa 07 — Git, PR & CI (Checkpoint #3):** Organiza os commits, resolve conflitos com a `main`, abre o PR automaticamente (`gh` ou `scripts/github_pr_helper.py`), valida que todos os checks do GitHub Actions ficaram 100% verdes e só então avisa você para o merge manual.
 
 ## Como evoluir o Dev Factory (Produto Vivo)
 

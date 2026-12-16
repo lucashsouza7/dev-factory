@@ -21,7 +21,7 @@ A reusable Antigravity plugin for building and evolving software through an 8-st
 5. **Stage 04 — Quality Gates:** Run the Security Gate (including log and error redaction checks), pass all user-facing text through `humanizer`, and verify zero mixed-language UI/date outputs and `YYYY-MM-DD HH:MM:SS <TZ>` local-timezone timestamps.
 6. **Stage 05 — Guided HITL & Retro (Checkpoint #2):** Provide a one-command setup, a one-command log-viewing tip for troubleshooting, and a plain-language test script; fix issues and feed root causes back into `LESSONS_LEARNED.md`.
 7. **Stage 06 — Context Engineering:** After HITL approval, review the full conversation fix history and final branch git diff, reconciling every affected doc in `docs/ai-context/` and both bilingual READMEs before Stage 07.
-8. **Stage 07 — Git, PR & CI (Checkpoint #3):** Create clean commits, resolve conflicts with `main`, open the PR, confirm GitHub Actions are green, and stop for your manual merge.
+8. **Stage 07 — Git, PR & CI (Checkpoint #3):** Create clean commits, resolve conflicts with `main`, open the PR automatically (`gh` or built-in `scripts/github_pr_helper.py`), verify all GitHub Actions checks are 100% green, and only then stop for your manual merge.
 
 ## Evolving Dev Factory (Living Product)
 

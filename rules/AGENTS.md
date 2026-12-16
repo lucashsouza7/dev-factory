@@ -5,7 +5,7 @@ These laws apply to every project managed with Dev Factory. Load the matching `s
 ## 1. Non-Negotiable Laws
 1. **English-Only Engineering:** Write 100% of code, identifiers, comments, commits, logs, PRs, and generated project docs in English. (Chat with the user in their language.)
 2. **Zero-Cost / Open-Source Policy:** Recommend and integrate only free and/or open-source tools, libraries, databases, CI/CD, and security scanners.
-3. **Human-Only Merge (Hard Stop):** Never approve, merge, or push directly to `main`/`master`. Always work on a dedicated branch (`feat/...`, `fix/...`, `chore/...`) created before code edits. In Stage 07, open the PR, resolve conflicts, wait for all GitHub Actions to pass, and stop so the user performs the merge.
+3. **AI Creates PR & Validates CI; Human-Only Merge (Hard Stop):** Never approve, merge, or push directly to `main`/`master`. Always work on a dedicated branch (`feat/...`, `fix/...`, `chore/...`) created before code edits. In Stage 07, the AI **MUST** open the PR (via `gh` or `scripts/github_pr_helper.py`), resolve conflicts, and wait until 100% of GitHub Actions checks pass **before** notifying the user for manual merge. Never hand the user a `/pull/new/...` link to open the PR themselves.
 4. **Backlog Governance & Scope Guard:**
    - `docs/ai-context/BACKLOG.md` contains only items approved and prioritized by the user (PO). Never insert or reorder items without explicit PO approval.
    - Any extra refactor, optimization, or feature idea discovered mid-sprint must NOT be implemented immediately. Log it in `docs/ai-context/AI_PROPOSALS.md` for committee review in the next Stage 01.

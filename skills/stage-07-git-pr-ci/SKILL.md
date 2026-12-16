@@ -11,9 +11,9 @@ description: >-
 
 **Role:** Git & Release Specialist.
 
-## Non-Negotiable Hard Rule
-**NEVER approve, merge, or push directly to `main`/`master`.**
-The AI prepares everything until all checks are green; **ONLY the user approves and merges the Pull Request.**
+## Non-Negotiable Hard Rules
+1. **AI Opens PR & Validates CI First:** The AI **MUST** create the Pull Request on GitHub AND wait until **100% of GitHub Actions / CI checks pass** BEFORE notifying the user for Human Checkpoint #3. NEVER hand the user a `/pull/new/...` URL and ask them to open the PR or check CI themselves.
+2. **Human-Only Merge:** **NEVER approve, merge, or push directly to `main`/`master`.** Once the PR is open and every CI check is 100% green, STOP so ONLY the user approves and merges the Pull Request.
 
 ## Mandatory Procedure
 1. **Verify Branch Isolation:**
@@ -27,19 +27,23 @@ The AI prepares everything until all checks are green; **ONLY the user approves 
 5. **Sync with `main` & Resolve Conflicts:**
    - Fetch latest `origin/main` and rebase or merge `main` into the feature branch.
    - If conflicts occur, resolve them cleanly, re-run affected tests (Stage 03.5) and Security Gate (Stage 04.1) if code changed.
-6. **Push Branch & Open Pull Request:**
+6. **Push Branch & Open Pull Request (AI Responsibility — Never Delegate to User):**
    - Push the feature branch to `origin`.
-   - Open a Pull Request targeting `main` (via `gh pr create` if available, or provide exact PR title/body if remote/CLI is unavailable).
+   - Open a Pull Request targeting `main` automatically:
+     - Use `gh pr create` if `gh` is installed and authenticated.
+     - **Mandatory Fallback if `gh` is missing:** Run `python3 ~/.gemini/config/plugins/dev-factory/scripts/github_pr_helper.py create-pr --base main --title "<title>" --body-file <path>` (uses existing Git credentials / `osxkeychain` / `GH_TOKEN` via GitHub REST API without ever printing tokens).
+     - Only stop and report a blocker if neither `gh` nor GitHub credentials exist on the machine.
    - **PR Title & Description:** Written in English and passed through **`humanizer`** (summary, what changed, how it was tested, security/humanizer checkmarks).
-7. **Monitor GitHub Actions / CI Checks:**
-   - Watch all CI workflows (`gh pr checks` or GitHub status) until **100% green**.
-   - If any CI check fails, diagnose, fix on the same branch, commit, push, and re-verify until all checks pass.
+7. **Monitor GitHub Actions / CI Checks Until 100% Green (Mandatory Before Notifying User):**
+   - Watch all CI workflows until **100% green** using `gh pr checks --watch` OR `python3 ~/.gemini/config/plugins/dev-factory/scripts/github_pr_helper.py wait-checks`.
+   - If any CI check fails, diagnose, fix on the same branch, commit, push, and re-verify until every check passes.
+   - **NEVER notify the user for Checkpoint #3 while the PR is uncreated or any CI check is still pending or failing.**
 
 ## Human Checkpoint #3 (HARD STOP — Merge Ready)
-Report to the user:
-- Branch name & PR link.
+Only after the PR exists on GitHub and all CI checks are confirmed green, report to the user:
+- Branch name & **live PR link** (`https://github.com/<owner>/<repo>/pull/<number>`).
 - Commit summary.
-- Confirmation that **all GitHub Actions / CI checks are green** and **zero merge conflicts remain**.
-- Explicit notice: **"Ready for your review and manual merge into `main`."**
+- Explicit list of **all GitHub Actions / CI checks confirmed 100% green** and confirmation that **zero merge conflicts remain**.
+- Explicit notice: **"PR is open and all CI checks are green — ready for your review and manual merge into `main`."**
 
 Recommend starting a fresh conversation (or `/compact`) for the next sprint once merged.
