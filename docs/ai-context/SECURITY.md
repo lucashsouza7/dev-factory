@@ -1,0 +1,27 @@
+# Dev Factory — Security & Legal Compliance Baseline (AI-First)
+> Internal AI-first baseline for evolving Dev Factory safely as a public open-source repository.
+
+## Secrets & Credentials Model
+- **Credentials Handling:** `scripts/github_pr_helper.py` reads `GH_TOKEN`/`GITHUB_TOKEN` or `git credential fill` in memory only, communicates exclusively with `https://api.github.com`, and never prints, writes, or logs credentials.
+- **Local PreToolUse Guardrail:** `hooks.json` executes `scripts/secret_and_merge_guard.py` before shell commands to block `gh pr merge`, `gh pr review --approve`, direct `git push` to `main`/`master`, unsafe `--force`/`-f`/`--mirror`, staged `.env`/private keys, and 9 secret patterns.
+
+## Threat Surface & Controls
+| Surface | Risk | Mitigation |
+| :--- | :--- | :--- |
+| GitHub API / Ollama library HTTP calls | Credential leakage or SSRF | Hardcoded official base URLs (`api.github.com`, `ollama.com/library`), stdlib `urllib`, zero token logging. |
+| Shell command execution in hooks/scripts | Command injection | List-based `subprocess.run([...])` with `shell=False` everywhere; `shlex` tokenization in hook parser. |
+| Static SVG assets in `docs/assets/` | Stored XSS via embedded scripts | CI XML check verifies zero `<script>` tags or `javascript:` handlers in every SVG. |
+| Public repository leak | Personal local paths or secrets | CI anti-leak check blocks `/Users/<name>`, `/home/<name>`, `C:\Users\<name>`, and banned refs; Gitleaks scans full history. |
+
+## Legal & Compliance Baseline (`DF-007`)
+- **Project License:** Official verbatim MIT License (`LICENSE`, `Copyright (c) 2026 Lucas Souza`).
+- **Disclaimers & Privacy (Brazil / LGPD / GDPR):** Bilingual `LEGAL_NOTICE.md` + `LEGAL_NOTICE.pt-BR.md` clarify free volunteer distribution (no SLA/commercial consumer supply), zero telemetry/data collection, sole user responsibility for AI-assisted actions, and non-legal-advice scope of `legal-compliance`.
+- **Governance:** Maintainer-Driven Open Source (`CONTRIBUTING.md`) — free use/fork under MIT; upstream `main` merges restricted to repository owner.
+- **Attributions:** All open-source inspirations and free web references credited in `THIRD_PARTY_NOTICES.md`.
+
+## Active Free Security & Compliance Checks (CI / Local)
+- [x] Gitleaks secret scan (`.github/workflows/ci.yml` -> `secret-scan`)
+- [x] Local PreToolUse secret & merge guardrail (`tests/test_secret_and_merge_guard.py`)
+- [x] Anti-leak personal-path check + SVG zero-script XML check + Markdown link integrity check (`.github/workflows/ci.yml`)
+- [x] Deterministic Humanizer lint gate (`scripts/humanizer_lint.py` in CI & Stages 04/06/07)
+- [x] Human-only merge enforced via GitHub Branch Protection + local hook

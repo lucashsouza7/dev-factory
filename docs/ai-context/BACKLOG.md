@@ -4,11 +4,12 @@
 ## Up Next
 | ID | Priority | Title & Value (Humanized) | Depends On | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| DF-011 | P1 | **Public Release v2.0.0 — Pro Bilingual README Standard, Archify Diagrams & Open-Source Polish:** Upgrade Stage 00, Stage 06, `humanizer`, and reusable bilingual README templates (`templates/README.md`, `templates/README.pt-BR.md`) with badges, diagrams, screenshot slots, 1-command Quick Start, config table, project layout, test/CI commands, and EN/PT-BR links; add the optional `archify-diagrams` skill (MIT-attributed, SVG/PNG export + Mermaid fallback); publish a generic multi-OS manual, MIT `LICENSE` (Lucas Souza), Maintainer-Driven `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, full self-docs (`PRODUCT.md`, `ARCHITECTURE.md`, `SECURITY.md`), and a CI anti-leak check blocking personal local paths. | `v1.4.0` | READY |
+| — | — | *(No pending backlog items. Run Stage 01 to triage new requests or proposals.)* | — | — |
 
 ## Completed
 | ID | Release | Summary |
 | :--- | :--- | :--- |
+| DF-011 | v2.0.0 | Shipped Public Release v2.0.0: reusable pro bilingual README templates (`templates/README*.md`), multi-OS bilingual READMEs (macOS, Linux, Windows PowerShell), deterministic `scripts/humanizer_lint.py` enforced across Stages 00/04/06/07 and CI, `archify-diagrams` skill with publication-grade SVG diagrams, MIT `LICENSE` (`Lucas Souza`), bilingual `LEGAL_NOTICE*.md` (Brazil/LGPD/AI responsibility), Maintainer-Driven `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, full self-docs (`PRODUCT`, `ARCHITECTURE`, `SECURITY`), and hardened CI with anti-leak, SVG safety, and link integrity checks. |
 | DF-012 | v1.4.0 | Added multi-language (i18n) translation-key/placeholder parity, longest-locale layout resilience across viewports, and live language-switching QA harmonized with `DF-005` across Stages 02–05, `frontend-engineer`, `qa-integrator`, and templates. |
 | DF-010 | v1.4.0 | Added automatic Git & GitHub PR preflight (`scripts/github_pr_helper.py preflight`) with unit tests across `AGENTS.md`, Stages 01/03, and Fast-Track, plus hardened `secret_and_merge_guard.py` blocking direct pushes to `main`/`master`, unsafe force pushes, and additional secret formats. |
 | DF-009 | v1.4.0 | Enforced a living cumulative regression & smoke suite (`templates/ai-context/REGRESSION_MATRIX.md` + Dev Factory's own `docs/ai-context/REGRESSION_MATRIX.md`) mapped 1:1 to `DELIVERIES.md`, with Stage 02 impact checks, Stage 3.5 per-feature PASS evidence, Stage 05 smoke checks, and Stage 06 parity sync. |
