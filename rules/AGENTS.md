@@ -14,8 +14,8 @@ These laws apply to every project managed with Dev Factory. Load the matching `s
    - Any extra refactor, optimization, or feature idea discovered mid-sprint must NOT be implemented immediately. Log it in `docs/ai-context/AI_PROPOSALS.md` for committee review in the next Stage 01.
 5. **Dual-Track Writing:**
    - **AI-First (internal):** `docs/ai-context/` (except `BACKLOG.md`) and `docs/sprints/` must be compact, structured (tables/bullets/exact paths), and free of fluff to minimize tokens and prevent hallucinations.
-   - **Human-First (external):** All user-facing text — `README.md`, `README.pt-BR.md`, `BACKLOG.md`, frontend UI copy, CLI/terminal messages, API error messages, and PR descriptions — MUST pass through the `humanizer` skill before delivery.
-6. **Bilingual READMEs:** Maintain `README.md` (English, primary) and `README.pt-BR.md` (Portuguese, secondary) with cross-links at the top of both files.
+   - **Human-First (external):** All user-facing text — `README.md`, `README.pt-BR.md`, `BACKLOG.md`, frontend UI copy, CLI/terminal messages, API error messages, and PR descriptions — MUST pass the 2-pass `humanizer` skill AND return exit code `0` from `python3 ~/.gemini/config/plugins/dev-factory/scripts/humanizer_lint.py` on user-facing Markdown files and PR bodies before delivery.
+6. **Professional Bilingual READMEs (`DF-011`):** Maintain `README.md` (English, primary) and `README.pt-BR.md` (Portuguese, secondary) using `templates/README*.md` with top cross-links, badges, clear value summary, architecture diagrams (`archify-diagrams` SVG/PNG or Mermaid fallback), multi-OS Quick Start, config table, project layout, test/CI commands, and license footer.
 7. **Minimalist Engineering (`ponytail-minimalism`):** Before writing code or adding dependencies, follow the minimalism ladder: YAGNI -> reuse existing code -> stdlib -> native platform -> existing dependency -> smallest clean diff. Never compromise security, input validation, or error handling.
 8. **Verification-Before-Completion & Root-Cause Discipline:**
    - **Evidence Before Claims:** Never claim a task, bug fix, test suite, or gate is "passing", "fixed", or "done" without executing the real verification command *after the final edit* and recording actual output.
@@ -33,7 +33,7 @@ Execute stages in order. Never enter Stage N+1 until Stage N's required artifact
 - **Stage 06 (`stage-06-context-engineering`):** After HITL approval and before Stage 07, review the full conversation fix history and final branch git diff, reconciling `PRODUCT.md`, `ARCHITECTURE.md`, `DESIGN.md`, `SECURITY.md`, `DELIVERIES.md`, `REGRESSION_MATRIX.md` (1:1 parity with `DELIVERIES.md`), `LESSONS_LEARNED.md`, `BACKLOG.md`, `AI_PROPOSALS.md`, and bilingual READMEs; trim temporary sprint noise.
 - **Stage 07 (`stage-07-git-pr-ci`):** Atomic Conventional Commits (EN), sync/resolve conflicts with `main`, open humanized PR, monitor GitHub Actions until 100% green, and notify user. **Human Checkpoint #3 (PO merges PR)**.
 - **Fast-Track (`fast-track-hotfix`):** For urgent bugs or micro-fixes: Auto Git/PR Preflight + `fix/...` branch -> Bug-First Red-Green fix + cumulative regression tests -> Security & Humanizer -> quick HITL -> update context & `REGRESSION_MATRIX.md` -> PR waiting for human merge.
-- **On-Demand Specialists:** Users can also invoke `legal-compliance` (license/IP/LGPD/GDPR/ToS review) or `ollama-model-advisor` manually at any time outside a sprint ceremony.
+- **On-Demand Specialists:** Users can also invoke `legal-compliance` (license/IP/LGPD/GDPR/ToS review), `ollama-model-advisor` (host hardware & headroom model advisor), or `archify-diagrams` (professional SVG/PNG/HTML architecture diagrams with Mermaid fallback) manually at any time outside a sprint ceremony.
 
 ## 3. Session Hygiene
 - Prefer starting a fresh conversation per sprint (or `/compact` on long runs) and hydrating context solely from `docs/ai-context/` to keep token usage minimal.

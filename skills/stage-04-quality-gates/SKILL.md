@@ -26,15 +26,20 @@ Verify against `02_CONTRACT_AND_SECURITY.md` and `docs/ai-context/SECURITY.md`:
 *If FAIL:* Return immediately to Stage 03 to fix before continuing.
 
 ## 4.2 Mandatory Humanizer, Locale/Timezone & Multi-Language (i18n) Gate
-Load and apply the **`humanizer`** skill to **every** human-facing text created or modified in this sprint:
+Load and apply the **`humanizer`** skill (2-pass anti-slop audit) to **every** human-facing text created or modified in this sprint:
 - Frontend UI labels, headings, empty states, tooltips, onboarding copy.
 - Terminal / CLI output messages and help text.
 - API error and status messages shown to users.
 - `README.md` (English) and `README.pt-BR.md` (Portuguese) updates.
 - `docs/ai-context/BACKLOG.md` updates.
 
+Run the deterministic Humanizer CLI gate on all user-facing Markdown files before claiming PASS:
+```bash
+python3 ~/.gemini/config/plugins/dev-factory/scripts/humanizer_lint.py README.md README.pt-BR.md docs/ai-context/BACKLOG.md
+```
+
 Verify with real test/code evidence:
-1. **Humanized Copy:** Zero AI clichés, natural tone, intact technical accuracy/links/code.
+1. **Humanized Copy (Automated + Manual):** `scripts/humanizer_lint.py` exits with code `0` (zero banned AI clichés, artificial contrasts, em-dash overuse, mechanical bold-lead lists, or emoji spam), and UI/CLI/API strings read naturally with intact technical accuracy.
 2. **UI Language & Locale Consistency (`DF-005`):** Zero mixed-language UI or date/number outputs; all formatters receive an explicit locale matching the active UI language.
 3. **Timestamp & Timezone Standard (`DF-005`):** Admin/technical timestamps render as `YYYY-MM-DD HH:MM:SS <TZ>` in the user's detected local machine/browser timezone, backed by passing tests from Stage 3.5.
 4. **Multi-Language (i18n) Parity (`DF-012` — when project supports >= 2 locales):**
