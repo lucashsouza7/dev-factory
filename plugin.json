@@ -1,11 +1,12 @@
 {
   "name": "dev-factory",
   "displayName": "Dev Factory",
-  "version": "1.3.0",
-  "description": "AI-first living-product development system with 8 gated stages (00-07), multi-agent contracts, free/open-source CI & AppSec, guided HITL validation, humanized user copy, and strict human-only PR merge control.",
+  "version": "1.4.0",
+  "description": "AI-first living-product development system with 8 gated stages (00-07), multi-agent contracts (Backend, Frontend, UX/UI, QA, Security, Legal), automatic Git/PR preflight, living cumulative regression, multi-platform DESIGN.md, i18n parity QA, free/open-source CI & AppSec, guided HITL validation, humanized copy, and strict human-only PR merge control.",
   "suggestedPrompts": [
     "Run Stage 00 (Bootstrap) for this project using the attached specification",
     "Run Stage 01 (Intake & Backlog) to triage new requests and AI proposals",
-    "Start the next approved sprint from BACKLOG.md following Dev Factory stages"
+    "Start the next approved sprint from BACKLOG.md following Dev Factory stages",
+    "Run a Legal & Compliance review on this feature, dependency, or repository"
   ]
 }
