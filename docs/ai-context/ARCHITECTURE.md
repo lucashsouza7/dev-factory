@@ -14,8 +14,8 @@ dev-factory/
 ├── plugin.json                  # Plugin manifest & suggested prompts
 ├── hooks.json                   # PreToolUse hook binding -> scripts/secret_and_merge_guard.py
 ├── rules/AGENTS.md              # Global operating laws
-├── skills/                      # 14 on-demand SKILL.md modules
-├── agents/                      # 6 subagent definitions with explicit tool grants
+├── skills/                      # 15 on-demand SKILL.md modules
+├── agents/                      # 7 subagent definitions with explicit tool grants
 ├── scripts/                     # github_pr_helper.py, humanizer_lint.py, ollama_model_advisor.py, secret_and_merge_guard.py
 ├── tests/                       # Cumulative unittest suite (1:1 coverage for scripts/)
 ├── templates/                   # Reusable ai-context/, sprint/, and bilingual README templates
@@ -41,3 +41,4 @@ dev-factory/
 | 2026-12-18 | Hybrid Legal & Compliance (`SKILL.md` + on-demand subagent) | Zero token waste when no legal triggers fire; deep isolated audit when triggered automatically or manually. |
 | 2026-12-18 | Option A for `tt-a1i/archify` (wrapper skill + Mermaid fallback) | Preserves zero-dependency plugin core while supporting Archify SVG/HTML output when Node 18+ is available. |
 | 2026-12-18 | Deterministic `scripts/humanizer_lint.py` enforced in CI & Stages 04/06/07 | Mechanical guarantee that AI clichés, em-dash overuse, and bold-list spam never regress in user-facing docs. |
+| 2026-12-18 | Interactive `ui-prototyper` (`Stage 2.2b` HARD STOP) + `docs/ai-context/prototypes/` on-demand archive | Validates real UX ergonomics, performance budgets, and multi-platform layouts in zero-build HTML before coding, keeping only the winning prototype indexed in `DESIGN.md` with zero default token bloat. |

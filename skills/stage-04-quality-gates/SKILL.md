@@ -47,13 +47,14 @@ Verify with real test/code evidence:
    - **Layout Resilience:** Longest supported language renders cleanly across mobile (`375px`), tablet (`768px`), and desktop (`1280px+`) with zero broken wrapping, clipping, or overflow on buttons, navbars, cards, or forms.
    - **Functional & Live-Switch Parity:** Core interactive flows and live language switching work identically across every supported locale.
 
-## 4.3 UX/UI Visual Compliance Gate (`ux-ui-designer`, `DF-008` — skip if sprint has no UI)
-Verify built screens against `docs/ai-context/DESIGN.md`:
+## 4.3 UX/UI Visual Compliance Gate (`ux-ui-designer`, `DF-008` + `DF-013` — skip if sprint has no UI)
+Verify built screens against `docs/ai-context/DESIGN.md` AND the PO-approved prototype in `02_PROTOTYPE_REVIEW.md` (when Stage `2.2b` ran):
 1. **Token Adherence:** 100% of colors, typography, spacing, grid rhythm, and border radii come from `DESIGN.md` (zero off-palette values).
-2. **Zero Generic AI Look:** No anti-AI-slop violations (gratuitous purple/blue gradients, low-contrast grey cards, emoji icons, missing hierarchy).
-3. **State & Accessibility Completeness:** `default`, `hover`, `focus-visible`, `disabled`, `loading`, `empty`, and `error` states exist; WCAG AA contrast and keyboard navigation pass.
-4. **Multi-Platform Surface Compliance:** Active platform surface rules (Web, Mobile, Browser Extension, Desktop) are respected.
-5. Record Verdict (`PASS`/`FAIL`) in `04_QA_AND_SECURITY_REPORT.md`. If `FAIL`, return to Stage 3.3 before HITL.
+2. **Approved Prototype & UX Performance Fidelity (`DF-013`):** Built flows, hierarchy, skeletons (`CLS = 0`), interaction feedback (`<100ms` perceived response), pagination/debounce budgets, and reduced-motion rules match `02_PROTOTYPE_REVIEW.md`.
+3. **Zero Generic AI Look:** No anti-AI-slop violations (gratuitous purple/blue gradients, low-contrast grey cards, emoji icons, missing hierarchy).
+4. **State & Accessibility Completeness:** `default`, `hover`, `focus-visible`, `disabled`, `loading`, `empty`, and `error` states exist; WCAG AA contrast and keyboard navigation pass.
+5. **Multi-Platform Surface Compliance:** Active platform surface rules (Web, Mobile, Browser Extension, Desktop) are respected.
+6. Record Verdict (`PASS`/`FAIL`) in `04_QA_AND_SECURITY_REPORT.md`. If `FAIL`, return to Stage 3.3 before HITL.
 
 ## Exit Gate
 - [ ] Security, Spec Diff & Legal Gate = **PASS** (or Legal `N/A`) recorded in `04_QA_AND_SECURITY_REPORT.md`.

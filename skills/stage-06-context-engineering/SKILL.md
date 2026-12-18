@@ -24,7 +24,7 @@ Keep the project's compressed "source of truth" in `docs/ai-context/` 100% accur
 2. **Reconcile Present-State Memory (AI-First, English, Replace Obsolete Info):**
    - `docs/ai-context/PRODUCT.md`: Update current capabilities and business rules to match the final branch diff (overwrite outdated rules; no dead history).
    - `docs/ai-context/ARCHITECTURE.md`: Update folder map, tech stack, active platform surfaces, key entrypoints, data/API boundaries, observability, and locale/i18n/timezone standards.
-   - `docs/ai-context/DESIGN.md` (if UI): Sync any finalized visual tokens, component patterns, or new platform surface overrides (`DF-008`).
+   - `docs/ai-context/DESIGN.md` & `docs/ai-context/prototypes/` (if UI): Sync any finalized visual tokens, component patterns, or new platform surface overrides (`DF-008`). Whenever Stage `2.2b` produced an approved prototype (`DF-013`), archive **ONLY the winning approved prototype** cleanly into `docs/ai-context/prototypes/<surface-or-flow>.html` (verifying zero external tracking scripts, real secrets, or PII), delete rejected draft files from `docs/sprints/sprint-XX/prototypes/`, and update the `## 10. Approved Living Prototypes` index table in `DESIGN.md`.
    - `docs/ai-context/SECURITY.md`: Update auth model, secrets storage, security controls, and Legal & Compliance baseline (`DF-007`).
    - `docs/ai-context/LESSONS_LEARNED.md`: Confirm all Stage 05 HITL bug root causes and lessons are recorded concisely and accurately.
 3. **Reconcile Past-State Ledger & Living Regression Matrix (1:1 Parity):**
@@ -44,5 +44,6 @@ Keep the project's compressed "source of truth" in `docs/ai-context/` 100% accur
 - [ ] Full conversation fix history and final branch git diff (`origin/main...HEAD`) were reviewed before finalizing docs.
 - [ ] All affected `docs/ai-context/` files (`PRODUCT.md`, `ARCHITECTURE.md`, `DESIGN.md` if UI, `SECURITY.md`, `DELIVERIES.md`, `REGRESSION_MATRIX.md`, `LESSONS_LEARNED.md`, `BACKLOG.md`, `AI_PROPOSALS.md`) accurately reflect the exact final software state.
 - [ ] `REGRESSION_MATRIX.md` has 1:1 coverage for every shipped feature in `DELIVERIES.md`.
+- [ ] If Stage `2.2b` ran, only the winning approved prototype is archived in `docs/ai-context/prototypes/` and indexed in `DESIGN.md` (rejected drafts removed).
 - [ ] `README.md` (EN) and `README.pt-BR.md` (PT-BR) are synced, linked, match `DF-011`, and pass `scripts/humanizer_lint.py` (exit code `0`).
 - [ ] Proceed to **Stage 07 (Git, PR & CI Specialist)**.

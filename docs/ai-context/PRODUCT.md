@@ -6,13 +6,13 @@
 - **Solution:** A zero-dependency Antigravity plugin enforcing an 8-stage gated lifecycle (`00`–`07`), compact AI-first memory, contract-synced subagents, deterministic local guardrails, and three human-only decision checkpoints.
 - **Target Users:** Solo developers, technical founders, Product Owners, and engineering teams building living software products with AI coding agents across macOS, Linux, and Windows.
 
-## Current Shipped Capabilities (`v2.0.0`)
-- **8-Stage Gated Lifecycle (`skills/stage-00..07` + `fast-track-hotfix`):** Structured flow from project bootstrap through intake, contracts, multi-agent build, quality gates, guided HITL, context reconciliation, and automated PR/CI monitoring.
-- **6 Specialized Subagents (`agents/`):** `backend-engineer`, `frontend-engineer`, `ux-ui-designer` (multi-platform `DESIGN.md`), `qa-integrator` (living cumulative `REGRESSION_MATRIX.md` & i18n parity), `security-auditor`, and on-demand `legal-compliance`.
+## Current Shipped Capabilities (`v2.1.0`)
+- **8-Stage Gated Lifecycle (`skills/stage-00..07` + `fast-track-hotfix`):** Structured flow from project bootstrap through intake, contracts + interactive UI prototype approval (`Checkpoint #1.5`), multi-agent build, quality gates, guided HITL, context reconciliation, and automated PR/CI monitoring.
+- **7 Specialized Subagents (`agents/`):** `ui-prototyper` (zero-build interactive multi-platform HTML prototypes before coding), `backend-engineer`, `frontend-engineer`, `ux-ui-designer` (multi-platform `DESIGN.md`), `qa-integrator` (living cumulative `REGRESSION_MATRIX.md` & i18n parity), `security-auditor`, and on-demand `legal-compliance`.
 - **Automatic Git/PR Preflight & CI Helper (`scripts/github_pr_helper.py`):** Verifies zero open PRs, safely fast-forwards `main`, creates isolated branches, opens PRs automatically, and polls GitHub Actions until 100% green.
 - **Deterministic Humanizer Gate (`skills/humanizer` + `scripts/humanizer_lint.py`):** 2-pass writing protocol plus automated EN/PT-BR linter blocking AI clichés, artificial contrasts, em-dash overuse, mechanical bold-lead lists, and emoji spam.
 - **Local Safety Guardrail (`hooks.json` + `scripts/secret_and_merge_guard.py`):** Blocks automated PR merges/approvals, direct pushes to `main`/`master`, unsafe force pushes, sensitive filenames, and 9 secret patterns.
-- **On-Demand Specialists:** `legal-compliance` (SPDX/IP/LGPD-GDPR/ToS), `ollama-model-advisor` (RAM/VRAM + OS/Docker headroom), and `archify-diagrams` (MIT-attributed Archify SVG/PNG diagrams with Mermaid fallback).
+- **On-Demand Specialists:** `ui-prototyping` (clickable multi-platform prototypes before coding), `legal-compliance` (SPDX/IP/LGPD-GDPR/ToS), `ollama-model-advisor` (RAM/VRAM + OS/Docker headroom), and `archify-diagrams` (MIT-attributed Archify SVG/PNG diagrams with Mermaid fallback).
 - **Public Open-Source Governance:** MIT License (`Lucas Souza`), bilingual legal/LGPD notices (`LEGAL_NOTICE.md` + `LEGAL_NOTICE.pt-BR.md`), Maintainer-Driven `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, reusable pro bilingual README templates, and hardened CI with anti-leak and link integrity gates.
 
 ## Core Business Rules & Invariants

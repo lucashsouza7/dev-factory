@@ -13,6 +13,7 @@ description: >-
 **Role:** Engineering Orchestrator coordinating specialized subagents.
 
 ## Pre-Build Guardrails (Mandatory)
+0. **Verify Prototype Approval Gate (`DF-013`):** If Stage `2.2b` applied (new UI screens, new platform surfaces, or UI redesign), confirm `docs/sprints/sprint-XX/02_PROTOTYPE_REVIEW.md` is explicitly `APPROVED` by the PO before creating code edits. Never code unapproved UI designs.
 1. **Automatic Git/PR Preflight & Branch Creation (`DF-010` — NEVER Ask the User):**
    Before editing any code file, run:
    ```bash
@@ -33,7 +34,7 @@ description: >-
 - **3.1 Infra & Data:** Docker, DB schema/migrations (with safe rollback), seed data for 1-command HITL, and any GitHub Actions (running the full cumulative regression suite) / `.gitignore` updates from Stage 02.1.
 - **3.2 Backend (`backend-engineer`):** Implement business logic, APIs, agents, structured logging (matching the Observability Contract; zero raw debug `print`/`console.log`), and unit tests strictly matching `02_CONTRACT_AND_SECURITY.md`. Write `docs/sprints/sprint-XX/03_HANDOFF_BACK.md`.
 - **3.3 Frontend / CLI (`frontend-engineer` + `ux-ui-designer` alignment):**
-  - Strictly enforce `docs/ai-context/DESIGN.md` tokens, typography, spacing, grid, component states (`default`, `hover`, `focus-visible`, `disabled`, `loading`, `empty`, `error`), and active platform surface constraints (`DF-008`).
+  - Strictly enforce `docs/ai-context/DESIGN.md` tokens, typography, spacing, grid, component states (`default`, `hover`, `focus-visible`, `disabled`, `loading`, `empty`, `error`), active platform surface constraints (`DF-008`), AND the PO-approved prototype layout, flows, and Performance-by-Design budget in `02_PROTOTYPE_REVIEW.md` (`DF-013`). Never copy throwaway prototype HTML directly into production `src/`.
   - Enforce explicit UI locale/date/timezone formatting (`DF-005`: zero mixed-language UI/date outputs; admin/technical timestamps as `YYYY-MM-DD HH:MM:SS <TZ>` in detected local timezone).
   - For multi-language apps (`DF-012`), enforce 100% translation-key and placeholder parity (zero hardcoded UI strings or raw keys) and expansion-resilient layouts across viewports.
   - May run in parallel with 3.2. Write `docs/sprints/sprint-XX/03_HANDOFF_FRONT.md`.
@@ -45,7 +46,7 @@ description: >-
   - Record fresh command outputs and **per-feature PASS evidence** mapped 1:1 to `REGRESSION_MATRIX.md` in `docs/sprints/sprint-XX/04_QA_AND_SECURITY_REPORT.md` (QA section).
 
 ## Subagent Synchronization Rule
-- Pass each subagent ONLY: `02_CONTRACT_AND_SECURITY.md`, `DESIGN.md` (for frontend/UX), `REGRESSION_MATRIX.md` (for QA), `LESSONS_LEARNED.md`, and the exact file paths it owns. Do not dump the whole repo.
+- Pass each subagent ONLY: `02_CONTRACT_AND_SECURITY.md`, `DESIGN.md` and `02_PROTOTYPE_REVIEW.md` (for frontend/UX, plus the approved prototype HTML path on demand), `REGRESSION_MATRIX.md` (for QA), `LESSONS_LEARNED.md`, and the exact file paths it owns. Do not dump the whole repo.
 - If a subagent discovers a contract flaw, pause and update `02_CONTRACT_AND_SECURITY.md` first so all other subagents stay aligned.
 
 ## Exit Gate

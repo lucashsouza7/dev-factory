@@ -2,7 +2,7 @@
 
 # Dev Factory
 
-![Versão](https://img.shields.io/badge/version-2.0.0-0F172A)
+![Versão](https://img.shields.io/badge/version-2.1.0-0F172A)
 ![Licença: MIT](https://img.shields.io/badge/License-MIT-15803D)
 ![Python: 3.9+ stdlib](https://img.shields.io/badge/Python-3.9%2B%20stdlib-2563EB)
 ![CI: GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF)
@@ -22,16 +22,16 @@ Agentes de código geram alterações rápido, mas sem travas claras eles escapa
 | :--- | :--- | :--- | :---: |
 | **00 Bootstrap** | Checagem opcional Grill-Me, memória do projeto, `DESIGN.md`, `REGRESSION_MATRIX.md`, CI e READMEs bilíngues | `docs/ai-context/*`, `.github/workflows/ci.yml` | Próxima: Etapa 01 |
 | **01 Intake e Backlog** | Preflight automático de Git/PR, comitê de 5 áreas (Produto, Eng, Seg, UX/UI, Legal) e análise de conflitos | `01_SCOPE.md`, `BACKLOG.md` atualizado | **Checkpoint #1** |
-| **02 Contratos e Design** | Auditoria de camadas/CI/Ollama, impacto de regressão, `DESIGN.md` multiplataforma, contratos de API/i18n/AppSec/Legal | `02_CONTRACT_AND_SECURITY.md`, `DESIGN.md` | Confirmação opcional de UI |
-| **03 Build Multiagente** | Branch isolada via preflight, Infra/Backend/Frontend no contrato, regressão cumulativa completa e QA de i18n | `03_HANDOFF_*.md`, seção QA do `04_REPORT` | Automático |
-| **04 Quality Gates** | AppSec + gatilhos legais + Spec Diff (`4.1`), `humanizer_lint.py` + locale/i18n (`4.2`), conformidade visual UX/UI (`4.3`) | `04_QA_AND_SECURITY_REPORT.md` (100% PASS) | Automático |
+| **02 Contratos e Design** | Auditoria de camadas/CI/Ollama, impacto de regressão, `DESIGN.md` multiplataforma, protótipos interativos (`ui-prototyper`), contratos de API/i18n/AppSec/Legal | `02_CONTRACT_AND_SECURITY.md`, `DESIGN.md`, `02_PROTOTYPE_REVIEW.md` | **Checkpoint #1.5 (Protótipo)** |
+| **03 Build Multiagente** | Confirma protótipo aprovado, branch via preflight, Infra/Backend/Frontend no contrato e protótipo, regressão cumulativa completa e QA de i18n | `03_HANDOFF_*.md`, seção QA do `04_REPORT` | Automático |
+| **04 Quality Gates** | AppSec + gatilhos legais + Spec Diff (`4.1`), `humanizer_lint.py` + locale/i18n (`4.2`), conformidade visual e de protótipo UX/UI (`4.3`) | `04_QA_AND_SECURITY_REPORT.md` (100% PASS) | Automático |
 | **05 HITL Guiado e Retro** | Início e logs em 1 comando, smoke check de fluxos antigos, troca de idioma ao vivo, correção Red-Green e lições aprendidas | `05_HITL_TEST_GUIDE.md`, `LESSONS_LEARNED.md` | **Checkpoint #2** |
-| **06 Engenharia de Contexto** | Auditoria do diff final e histórico pós-HITL, paridade 1:1 entre `DELIVERIES.md` e `REGRESSION_MATRIX.md`, READMEs bilíngues | `docs/ai-context/*` e `README*.md` sincronizados | Automático |
+| **06 Engenharia de Contexto** | Auditoria do diff final pós-HITL, arquivamento do protótipo vencedor em `docs/ai-context/prototypes/`, paridade 1:1 `DELIVERIES.md`/`REGRESSION_MATRIX.md`, READMEs bilíngues | `docs/ai-context/*` e `README*.md` sincronizados | Automático |
 | **07 Git, PR e CI** | Commits atômicos em inglês (Conventional Commits), sync com `main`, abertura automática do PR e espera por CI 100% verde | PR aberto no GitHub com checks verdes | **Checkpoint #3 (Merge)** |
 
 Duas trilhas auxiliares complementam o fluxo principal:
 - **Fast-Track Hotfix (`skills/fast-track-hotfix`):** Trilha rápida para bugs urgentes com branch `fix/` criada via preflight, teste de regressão Red-Green antes da correção, trava de 3 tentativas na causa raiz, HITL enxuto e abertura automática de PR.
-- **Especialistas sob Demanda:** Você pode chamar `legal-compliance` (licenças SPDX, IP, LGPD/GDPR, Termos de Uso), `ollama-model-advisor` (cálculo de RAM/VRAM com folga para SO e Docker) ou `archify-diagrams` (diagramas SVG/PNG com fallback para Mermaid) a qualquer momento fora de uma sprint.
+- **Especialistas sob Demanda:** Você pode chamar `ui-prototyping` (protótipos HTML interativos multiplataforma antes de codar), `legal-compliance` (licenças SPDX, IP, LGPD/GDPR, Termos de Uso), `ollama-model-advisor` (cálculo de RAM/VRAM com folga para SO e Docker) ou `archify-diagrams` (diagramas SVG/PNG com fallback para Mermaid) a qualquer momento fora de uma sprint.
 
 ## Arquitetura Multiagente e Travas
 
@@ -40,7 +40,7 @@ Duas trilhas auxiliares complementam o fluxo principal:
 | Componente | Responsabilidade |
 | :--- | :--- |
 | `rules/AGENTS.md` | Leis globais: código e docs técnicos em inglês, política zero-custo/open-source, preflight automático de Git/PR, merge exclusivo do humano, Scope Guard, evidência real antes de concluir, trava de 3 tentativas e correção Red-Green. |
-| `agents/` (6 subagentes) | `backend-engineer`, `frontend-engineer`, `ux-ui-designer` (`DESIGN.md` multiplataforma), `qa-integrator` (`REGRESSION_MATRIX.md` cumulativa e paridade i18n), `security-auditor` e `legal-compliance` sob demanda. |
+| `agents/` (7 subagentes) | `ui-prototyper` (protótipos HTML clicáveis antes de codar), `backend-engineer`, `frontend-engineer`, `ux-ui-designer` (`DESIGN.md` multiplataforma), `qa-integrator` (`REGRESSION_MATRIX.md` cumulativa e paridade i18n), `security-auditor` e `legal-compliance` sob demanda. |
 | `hooks.json` + `scripts/secret_and_merge_guard.py` | Trava local (`PreToolUse`) que bloqueia `gh pr merge`, `gh pr review --approve`, `git push` direto na `main`/`master`, `git push --force`/`-f`/`--mirror`, `.env`/chaves privadas no stage e 9 padrões de segredos. |
 | `scripts/github_pr_helper.py` | CLI em Python stdlib para `preflight` (fetch, checagem de PRs abertos, fast-forward seguro e criação de branch), `create-pr` e `wait-checks` via `GH_TOKEN`, `GITHUB_TOKEN` ou credenciais Git locais. |
 | `scripts/humanizer_lint.py` | Linter determinístico zero-dependência (EN e PT-BR) que bloqueia clichês de IA, contrastes artificiais, excesso de travessões, listas mecânicas em negrito e excesso de emojis antes do HITL, README e PR. |
@@ -106,6 +106,7 @@ Com o plugin instalado, abra qualquer projeto no Antigravity e use pedidos diret
 | Priorizar demandas e montar sprint | `"Rode o Stage 01 (Intake & Backlog) para revisar estas demandas e o AI_PROPOSALS.md"` |
 | Desenvolver a próxima sprint aprovada | `"Inicie a próxima sprint aprovada do BACKLOG.md seguindo as etapas do Dev Factory"` |
 | Corrigir um bug urgente | `"Rode o Fast-Track Hotfix para corrigir a exportação de CSV quebrada"` |
+| Prototipar telas interativas antes de codar | `"Rode o ui-prototyping para criar protótipos interativos multiplataforma antes de ir ao código"` |
 | Revisão jurídica manual | `"Rode uma revisão de Legal & Compliance nesta feature e nas nossas dependências"` |
 | Escolher modelo local no Ollama | `"Rode o ollama-model-advisor para modelos de programação nesta máquina"` |
 | Gerar diagrama de arquitetura | `"Use o archify-diagrams para gerar um diagrama de arquitetura para o README.md"` |
@@ -125,11 +126,11 @@ Todos os scripts rodam localmente, sem bibliotecas externas e sem telemetria:
 
 ```text
 dev-factory/
-├── plugin.json                  # Manifesto do plugin Antigravity (v2.0.0)
+├── plugin.json                  # Manifesto do plugin Antigravity (v2.1.0)
 ├── hooks.json                   # Vínculo da trava local PreToolUse (segredos e merge)
 ├── rules/AGENTS.md              # Leis globais de operação e mapa do ciclo de vida
-├── skills/                      # 14 skills sob demanda (Etapas 00-07, Fast-Track, Legal, Humanizer, Archify, Minimalism, Ollama)
-├── agents/                      # 6 subagentes especializados (Backend, Frontend, UX/UI, QA, Security, Legal)
+├── skills/                      # 15 skills sob demanda (Etapas 00-07, Fast-Track, Prototipação, Legal, Humanizer, Archify, Minimalism, Ollama)
+├── agents/                      # 7 subagentes especializados (Prototyper, Backend, Frontend, UX/UI, QA, Security, Legal)
 ├── scripts/                     # CLIs e travas em Python 3 stdlib (zero dependências)
 ├── tests/                       # Suíte cumulativa de testes unitários (unittest)
 ├── templates/                   # Templates reutilizáveis de contexto, sprint e READMEs bilíngues

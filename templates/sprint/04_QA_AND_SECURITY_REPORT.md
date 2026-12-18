@@ -30,9 +30,10 @@
   - `[ ] Core interactive flows & live language switching verified identically across every supported locale`
 
 ## UX/UI Visual Compliance Gate (Stage 4.3 — `ux-ui-designer`)
-- **Visual Compliance Verdict (`DF-008`):** `PASS` | `FAIL` | `N/A (no UI)`
-- **Checks Verified against `docs/ai-context/DESIGN.md`:**
+- **Visual Compliance Verdict (`DF-008` + `DF-013`):** `PASS` | `FAIL` | `N/A (no UI)`
+- **Checks Verified against `docs/ai-context/DESIGN.md` & `02_PROTOTYPE_REVIEW.md`:**
   - `[ ] 100% color, typography, spacing, and radius tokens match DESIGN.md`
+  - `[ ] Built flows, skeletons (CLS=0), perceived performance, and layouts match approved prototype (or N/A)`
   - `[ ] Zero generic AI-slop patterns (cliché gradients, low-contrast cards, emoji icons)`
   - `[ ] All interactive states present (default, hover, focus-visible, disabled, loading, empty, error)`
   - `[ ] WCAG AA contrast, keyboard navigation, and active platform surface constraints verified`
