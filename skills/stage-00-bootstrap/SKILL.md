@@ -36,13 +36,14 @@ description: >-
    - `.github/PULL_REQUEST_TEMPLATE.md` (checklist: tests, cumulative regression, security/legal, humanizer, human merge).
    - `.github/workflows/ci.yml` (if applicable: lint, **full cumulative unit/regression/smoke test command**, free secret scanning like `gitleaks`, free dependency audit like `pip-audit`/`npm audit`/`trivy`).
    - Recommend free GitHub Branch Protection settings on `main` (require PR + passing CI checks) for the user to enable on GitHub.
-4. **Bilingual README Skeleton:**
-   - Create `README.md` (English, primary) and `README.pt-BR.md` (Portuguese, secondary) with top cross-links (`[English](./README.md) | [Português](./README.pt-BR.md)`), both passed through `humanizer`.
+4. **Professional Bilingual READMEs (`DF-011`):**
+   - Copy and populate `templates/README.md` (English, primary) and `templates/README.pt-BR.md` (Portuguese, secondary) with top cross-links, CI/license/stack badges, concrete value summary, architecture diagram (`archify-diagrams` SVG/PNG in `docs/assets/` or Mermaid fallback), screenshot slots, prerequisites, multi-OS 1-command Quick Start, config table, project layout, test/CI commands, and contributing/license footer.
+   - Run `python3 ~/.gemini/config/plugins/dev-factory/scripts/humanizer_lint.py README.md README.pt-BR.md docs/ai-context/BACKLOG.md` and confirm exit code `0`.
 5. **Project-Local Skills Check:**
    - Check if stack-specific skills or rules should live in `<repo>/.agents/skills/` or `.agents/rules/`.
 
 ## Exit Gate
 - [ ] All required files in `docs/ai-context/` exist in English (`BACKLOG.md` humanized; `ARCHITECTURE.md` includes Observability + Locale/i18n standards; `SECURITY.md` includes Legal/Compliance baseline; `REGRESSION_MATRIX.md` exists; `DESIGN.md` exists if project has UI).
 - [ ] `.gitignore`, `.gitattributes`, PR template, and initial free CI workflow (running the cumulative regression suite) are in place.
-- [ ] `README.md` and `README.pt-BR.md` exist with cross-links and humanized prose.
+- [ ] `README.md` and `README.pt-BR.md` follow the `DF-011` standard, include cross-links, and pass `scripts/humanizer_lint.py` with exit code `0`.
 - [ ] Present the initial `BACKLOG.md` to the user and invite them to proceed to **Stage 01** to approve Sprint 1.

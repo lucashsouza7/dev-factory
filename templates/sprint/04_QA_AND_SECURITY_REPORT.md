@@ -20,6 +20,7 @@
 
 ## Humanizer, Locale/Timezone & Multi-Language (i18n) Gate (Stage 4.2)
 - **Humanizer Verdict:** `PASS` | `FAIL`
+- **Automated Linter (`scripts/humanizer_lint.py`):** `<exact command>` -> `EXIT 0 (0 findings)`
 - **Surfaces Checked:** `[ ] Frontend UI  [ ] CLI/Terminal  [ ] API Messages  [ ] README (EN/PT-BR)  [ ] BACKLOG.md`
 - **Locale, Date/Time & Timezone Verdict (`DF-005`):** `PASS` | `FAIL` | `N/A`
   - `[ ] Zero mixed-language UI/date outputs  [ ] Explicit locale passed to formatters  [ ] Admin/technical timestamps use YYYY-MM-DD HH:MM:SS <TZ> in detected local timezone  [ ] Automated tests passing`
