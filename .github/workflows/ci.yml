@@ -13,19 +13,54 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate plugin.json and SKILL.md frontmatter
+      - name: Validate plugin, docs, links, SVG safety & anti-leak
         run: |
           python3 - <<'EOF'
-          import json, pathlib, sys
+          import json
+          import pathlib
+          import py_compile
+          import re
+          import xml.etree.ElementTree as ET
 
           root = pathlib.Path(".")
           manifest = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
           assert manifest.get("name") == "dev-factory", "plugin.json name must be 'dev-factory'"
           assert manifest.get("version"), "plugin.json must declare a version"
-          assert (root / "rules/AGENTS.md").is_file(), "rules/AGENTS.md is required"
-          assert (root / "README.md").is_file(), "README.md is required"
-          assert (root / "README.pt-BR.md").is_file(), "README.pt-BR.md is required"
 
+          required_files = [
+              "rules/AGENTS.md",
+              "README.md",
+              "README.pt-BR.md",
+              "LICENSE",
+              "LEGAL_NOTICE.md",
+              "LEGAL_NOTICE.pt-BR.md",
+              "CONTRIBUTING.md",
+              "SECURITY.md",
+              "THIRD_PARTY_NOTICES.md",
+              "templates/README.md",
+              "templates/README.pt-BR.md",
+              "docs/ai-context/PRODUCT.md",
+              "docs/ai-context/ARCHITECTURE.md",
+              "docs/ai-context/SECURITY.md",
+              "docs/ai-context/REGRESSION_MATRIX.md",
+          ]
+          for rel in required_files:
+              assert (root / rel).is_file(), f"Required file missing: {rel}"
+
+          # Verify bilingual top cross-links
+          for doc in ("README.md", "README.pt-BR.md", "templates/README.md", "templates/README.pt-BR.md"):
+              first_line = (root / doc).read_text(encoding="utf-8").splitlines()[0]
+              assert "[English](./README.md)" in first_line and "[Português](./README.pt-BR.md)" in first_line, (
+                  f"{doc} missing bilingual cross-links on line 1"
+              )
+
+          for doc in ("LEGAL_NOTICE.md", "LEGAL_NOTICE.pt-BR.md"):
+              first_line = (root / doc).read_text(encoding="utf-8").splitlines()[0]
+              assert "[English](./LEGAL_NOTICE.md)" in first_line and "[Português](./LEGAL_NOTICE.pt-BR.md)" in first_line, (
+                  f"{doc} missing bilingual legal cross-links on line 1"
+              )
+
+          # Validate skills frontmatter
           skills = sorted((root / "skills").glob("*/SKILL.md"))
           assert skills, "At least one skill is required"
           for skill in skills:
@@ -33,6 +68,7 @@ jobs:
               assert text.startswith("---\n"), f"{skill} missing YAML frontmatter"
               assert "name:" in text and "description:" in text, f"{skill} missing name/description"
 
+          # Validate subagents frontmatter & required tools
           agents = sorted((root / "agents").glob("*.md"))
           assert agents, "At least one subagent is required"
           for agent in agents:
@@ -40,17 +76,68 @@ jobs:
               assert text.startswith("---\n"), f"{agent} missing YAML frontmatter"
               assert "name:" in text and "description:" in text, f"{agent} missing name/description"
               assert "subagent: true" in text, f"{agent} missing subagent: true"
+              assert "mainAgent: false" in text, f"{agent} missing mainAgent: false"
               assert "tools:" in text, f"{agent} missing explicit tools grant"
               for required_tool in ("read_file", "edit_file", "write_file", "run_command"):
                   assert required_tool in text, f"{agent} missing required tool '{required_tool}'"
 
+          # Validate hooks.json
           hooks = json.loads((root / "hooks.json").read_text(encoding="utf-8"))
           assert hooks, "hooks.json must define at least one hook"
 
-          print(f"Validated plugin.json ({manifest['version']}), hooks.json, {len(skills)} skills, and {len(agents)} agents.")
+          # Validate Python syntax across scripts and tests
+          for py_file in sorted(list((root / "scripts").glob("*.py")) + list((root / "tests").glob("*.py"))):
+              py_compile.compile(str(py_file), doraise=True)
+
+          # Validate relative markdown links in public root docs
+          rel_link_re = re.compile(r"\]\(\./([^)#\s]+)")
+          for doc in ("README.md", "README.pt-BR.md", "LEGAL_NOTICE.md", "LEGAL_NOTICE.pt-BR.md", "CONTRIBUTING.md", "SECURITY.md", "THIRD_PARTY_NOTICES.md"):
+              content = (root / doc).read_text(encoding="utf-8")
+              for target in rel_link_re.findall(content):
+                  assert (root / target).exists(), f"Broken relative link in {doc}: ./{target}"
+
+          # Validate SVG assets are well-formed XML with zero embedded scripts
+          svgs = sorted((root / "docs/assets").glob("*.svg"))
+          assert svgs, "Expected SVG assets under docs/assets/"
+          for svg in svgs:
+              raw_svg = svg.read_text(encoding="utf-8")
+              ET.fromstring(raw_svg)
+              lowered = raw_svg.lower()
+              assert "<script" not in lowered and "javascript:" not in lowered, f"Unsafe script content in {svg}"
+
+          # Anti-leak privacy & banned-reference check across all text files
+          personal_path_patterns = (
+              re.compile(r"/Users/(?!\.\.\.|<)[A-Za-z0-9._-]+"),
+              re.compile(r"/home/(?!\.\.\.|<)[A-Za-z0-9._-]+"),
+              re.compile(r"C:\\Users\\(?!\.\.\.|<)[A-Za-z0-9._-]+", re.IGNORECASE),
+              re.compile(r"fronteira" + r"\.ai", re.IGNORECASE),
+          )
+          for path in sorted(root.rglob("*")):
+              if not path.is_file() or ".git" in path.parts or path.as_posix() == ".github/workflows/ci.yml":
+                  continue
+              if path.suffix.lower() not in {".md", ".py", ".json", ".yml", ".yaml", ".svg", ".txt", ""}:
+                  continue
+              text = path.read_text(encoding="utf-8", errors="ignore")
+              for pat in personal_path_patterns:
+                  m = pat.search(text)
+                  assert m is None, f"Privacy/banned leak detected in {path}: {m.group(0)}"
+
+          print(
+              f"Validated plugin.json ({manifest['version']}), hooks.json, "
+              f"{len(skills)} skills, {len(agents)} agents, {len(svgs)} SVGs, links, and anti-leak checks."
+          )
           EOF
 
-      - name: Run hook unit tests
+      - name: Run automated Humanizer lint gate
+        run: >-
+          python3 scripts/humanizer_lint.py
+          README.md README.pt-BR.md
+          LEGAL_NOTICE.md LEGAL_NOTICE.pt-BR.md
+          CONTRIBUTING.md SECURITY.md
+          docs/ai-context/BACKLOG.md
+          templates/README.md templates/README.pt-BR.md
+
+      - name: Run cumulative unit test suite
         run: python3 -m unittest discover -s tests -v
 
   secret-scan:

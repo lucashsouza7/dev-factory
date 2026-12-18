@@ -27,7 +27,7 @@ Use ONLY for urgent bugs, broken flows, or tiny copy/style fixes where full Stag
    - **3-Strike Circuit Breaker:** If 2–3 fix attempts fail consecutively, STOP and surface the root architectural blocker instead of blindly patching.
 3. **Quick Quality Gates (Stage 04):**
    - Check security (no leaked secrets, safe input handling) and legal triggers (`DF-007`, if touching deps/data/ToS).
-   - Apply `humanizer` to any modified user-facing text and verify locale/i18n/visual consistency (`DESIGN.md`) if UI changed.
+   - Apply `humanizer` to any modified user-facing text, run `scripts/humanizer_lint.py` on any modified user-facing Markdown/PR body (exit code `0`), and verify locale/i18n/visual consistency (`DESIGN.md`) if UI changed.
 4. **Quick HITL (Checkpoint):**
    - Give the user a 2–3 step verification guide and wait for approval.
    - Record root cause in `docs/ai-context/LESSONS_LEARNED.md` so the bug class never recurs.
