@@ -2,43 +2,167 @@
 
 # Dev Factory
 
-Um plugin reutilizável para o Antigravity feito para construir e evoluir softwares com um fluxo AI-first em 8 etapas. Ele mantém a disciplina de engenharia, reduz o gasto de tokens e deixa as decisões de produto e merge sob o seu controle.
+![Versão](https://img.shields.io/badge/version-2.0.0-0F172A)
+![Licença: MIT](https://img.shields.io/badge/License-MIT-15803D)
+![Python: 3.9+ stdlib](https://img.shields.io/badge/Python-3.9%2B%20stdlib-2563EB)
+![CI: GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF)
+![SO: macOS | Linux | Windows](https://img.shields.io/badge/OS-macOS%20%7C%20Linux%20%7C%20Windows-475569)
 
-## O que vem no plugin
+O Dev Factory é um plugin zero-dependência para o Antigravity que organiza o desenvolvimento de software assistido por IA em 8 etapas com portões de qualidade (`00` a `07`). Ele substitui prompts soltos por contratos compartilhados, verificações automatizadas, baixo consumo de tokens e controle humano sobre priorização, aceite funcional e merge de Pull Requests.
 
-- **Regras globais (`rules/AGENTS.md`):** código e documentação técnica 100% em inglês, ferramentas gratuitas/open-source, preflight automático de Git/PR, merge de PR exclusivo do humano, trava contra *scope creep*, verificação com evidência real antes de concluir, trava de 3 tentativas na causa raiz, correções Red-Green para bugs e escrita em duas trilhas (docs internos enxutos para IA vs. textos humanizados para usuários).
-- **Skills sob demanda (`skills/`):** Etapas `00` a `07`, `fast-track-hotfix`, `legal-compliance` (revisão automática por gatilhos ou manual de licenças SPDX, IP, LGPD/GDPR e Termos de Uso), `ollama-model-advisor` (analisa hardware e folga de memória para SO e Docker para recomendar modelos locais no Ollama), `humanizer` para textos voltados a humanos e `ponytail-minimalism` para evitar código inchado.
-- **Subagentes especializados (`agents/`):** Backend, Frontend, UX/UI Designer (`DESIGN.md` multiplataforma com referências 100% gratuitas/open-source), QA/Integração (dono da `REGRESSION_MATRIX.md` cumulativa e paridade i18n), Auditor de Segurança e Especialista de Legal & Compliance sob demanda.
-- **Travas automáticas (`hooks.json` e `scripts/`):**
-  - `secret_and_merge_guard.py`: checagem local (`PreToolUse`) que bloqueia `gh pr merge`, `gh pr review --approve`, `git push` direto na `main`/`master`, `git push --force`/`-f`, arquivos `.env`/chaves privadas no stage e segredos de alta confiança.
-  - `github_pr_helper.py`: utilitário Python stdlib zero-dependência para preflight automático de Git/PR (`preflight`), abertura automática de PR (`create-pr`) e acompanhamento do CI (`wait-checks`).
-- **Templates (`templates/`):** arquivos prontos de memória em `docs/ai-context/` (`PRODUCT.md`, `ARCHITECTURE.md`, `DESIGN.md` multiplataforma, `SECURITY.md`, `DELIVERIES.md`, `REGRESSION_MATRIX.md`, `BACKLOG.md`, `AI_PROPOSALS.md`, `LESSONS_LEARNED.md`) e artefatos de passagem, QA/compliance e HITL por sprint.
+## Por que ele existe
 
-## Resumo do Fluxo
+Agentes de código geram alterações rápido, mas sem travas claras eles escapam do escopo, criam interfaces genéricas, quebram fluxos antigos, escrevem textos artificiais ou rodam comandos Git arriscados. O Dev Factory resolve isso separando a memória técnica interna dos textos voltados a humanos, sincronizando subagentes por contratos de sprint e aplicando travas locais e CI no GitHub Actions antes de qualquer merge.
 
-1. **Etapa 00 — Bootstrap:** Checagem opcional de ambiguidades (*Grill-Me*), criação de `docs/ai-context/` (incluindo `DESIGN.md` para projetos com UI, `REGRESSION_MATRIX.md`, padrões de logs estruturados, idioma/i18n e baseline legal), GitHub Actions gratuitos, `.gitignore` e backlog inicial.
-2. **Etapa 01 — Intake & Backlog (Checkpoint #1):** Executa preflight automático de Git/PR (sem nunca perguntar se o PR anterior foi mergeado), triagem com comitê de 5 áreas (Produto, Engenharia, Segurança, UX/UI, Legal & Compliance), checagem de conflitos e aprovação do PO.
-3. **Etapa 02 — Readiness, Contratos, Design & Compliance:** Audita camadas, skills, CI e impacto de regressão (`REGRESSION_MATRIX.md`); roda o `ollama-model-advisor` para LLMs locais; cria ou atualiza o `DESIGN.md` multiplataforma (`ux-ui-designer`); aciona gatilhos legais quando aplicável e escreve o `02_CONTRACT_AND_SECURITY.md`.
-4. **Etapa 03 — Engenharia Multiagente:** Executa preflight automático para atualizar a `main` e criar uma branch isolada a partir de `origin/main`; roda apenas as subetapas necessárias seguindo `DESIGN.md`, logs estruturados, paridade i18n e a suíte cumulativa completa (`REGRESSION_MATRIX.md`) com evidência PASS por feature.
-5. **Etapa 04 — Quality Gates:** Executa Segurança + Legal + Diff Review contra contrato (`4.1`), Humanizer + Locale/Fuso Horário + Paridade Multi-Idioma i18n (`4.2`) e Conformidade Visual UX/UI contra o `DESIGN.md` (`4.3`).
-6. **Etapa 05 — HITL Guiado & Retrospectiva (Checkpoint #2):** Entrega comando único de start, comando único de logs, Smoke Check de fluxos existentes (quando núcleos compartilhados mudarem), checagem de troca de idioma ao vivo (em UIs multi-idioma) e roteiro simples de teste; corrige falhas via Red-Green com trava de 3 tentativas e registra lições aprendidas.
-7. **Etapa 06 — Engenharia de Contexto:** Após a aprovação do HITL, revisa todo o histórico de correções e o diff final da branch, reconciliando todos os arquivos em `docs/ai-context/` (garantindo paridade 1:1 entre `DELIVERIES.md` e `REGRESSION_MATRIX.md`) e os READMEs bilíngues.
-8. **Etapa 07 — Git, PR & CI (Checkpoint #3):** Organiza commits limpos, sincroniza com a `main`, abre o PR automaticamente (`gh` ou `scripts/github_pr_helper.py`), valida que todos os checks do GitHub Actions ficaram 100% verdes e só então avisa você para o merge manual.
+## Visão Geral do Fluxo
 
-## Como evoluir o Dev Factory (Produto Vivo)
+![Ciclo de Vida em 8 Etapas do Dev Factory](./docs/assets/workflow-pipeline.svg)
 
-O próprio `dev-factory` segue o mesmo fluxo de produto vivo para evoluir com segurança sem quebrar seus outros projetos:
+| Etapa | Finalidade | Saída Principal | Portão Humano |
+| :--- | :--- | :--- | :---: |
+| **00 Bootstrap** | Checagem opcional Grill-Me, memória do projeto, `DESIGN.md`, `REGRESSION_MATRIX.md`, CI e READMEs bilíngues | `docs/ai-context/*`, `.github/workflows/ci.yml` | Próxima: Etapa 01 |
+| **01 Intake e Backlog** | Preflight automático de Git/PR, comitê de 5 áreas (Produto, Eng, Seg, UX/UI, Legal) e análise de conflitos | `01_SCOPE.md`, `BACKLOG.md` atualizado | **Checkpoint #1** |
+| **02 Contratos e Design** | Auditoria de camadas/CI/Ollama, impacto de regressão, `DESIGN.md` multiplataforma, contratos de API/i18n/AppSec/Legal | `02_CONTRACT_AND_SECURITY.md`, `DESIGN.md` | Confirmação opcional de UI |
+| **03 Build Multiagente** | Branch isolada via preflight, Infra/Backend/Frontend no contrato, regressão cumulativa completa e QA de i18n | `03_HANDOFF_*.md`, seção QA do `04_REPORT` | Automático |
+| **04 Quality Gates** | AppSec + gatilhos legais + Spec Diff (`4.1`), `humanizer_lint.py` + locale/i18n (`4.2`), conformidade visual UX/UI (`4.3`) | `04_QA_AND_SECURITY_REPORT.md` (100% PASS) | Automático |
+| **05 HITL Guiado e Retro** | Início e logs em 1 comando, smoke check de fluxos antigos, troca de idioma ao vivo, correção Red-Green e lições aprendidas | `05_HITL_TEST_GUIDE.md`, `LESSONS_LEARNED.md` | **Checkpoint #2** |
+| **06 Engenharia de Contexto** | Auditoria do diff final e histórico pós-HITL, paridade 1:1 entre `DELIVERIES.md` e `REGRESSION_MATRIX.md`, READMEs bilíngues | `docs/ai-context/*` e `README*.md` sincronizados | Automático |
+| **07 Git, PR e CI** | Commits atômicos em inglês (Conventional Commits), sync com `main`, abertura automática do PR e espera por CI 100% verde | PR aberto no GitHub com checks verdes | **Checkpoint #3 (Merge)** |
 
-1. **Capturar lições globais:** Quando algum erro ou melhoria descoberta na Etapa 05 (HITL) valer para todos os softwares futuros, o agente registra a sugestão em `docs/ai-context/AI_PROPOSALS.md` dentro deste plugin.
-2. **Revisar e priorizar:** Quando quiser evoluir o método, revise `docs/ai-context/AI_PROPOSALS.md` e `docs/ai-context/BACKLOG.md` aqui no plugin e aprove o que entra na próxima entrega.
-3. **Publicar via PR seguro:** Toda alteração no `dev-factory` ocorre em branch apartada (`feat/...`, `fix/...`, `chore/...`), atualiza a `version` no `plugin.json`, passa pelo `Dev Factory CI` (validação de manifesto/skills/agentes, testes unitários e Gitleaks) e aguarda o seu merge manual no GitHub.
-4. **Atualizar outros computadores:** Após aprovar o merge, rode `git -C ~/.gemini/config/plugins/dev-factory pull` nas outras máquinas.
+Duas trilhas auxiliares complementam o fluxo principal:
+- **Fast-Track Hotfix (`skills/fast-track-hotfix`):** Trilha rápida para bugs urgentes com branch `fix/` criada via preflight, teste de regressão Red-Green antes da correção, trava de 3 tentativas na causa raiz, HITL enxuto e abertura automática de PR.
+- **Especialistas sob Demanda:** Você pode chamar `legal-compliance` (licenças SPDX, IP, LGPD/GDPR, Termos de Uso), `ollama-model-advisor` (cálculo de RAM/VRAM com folga para SO e Docker) ou `archify-diagrams` (diagramas SVG/PNG com fallback para Mermaid) a qualquer momento fora de uma sprint.
 
-## Instalação Local e Sincronização entre Computadores
+## Arquitetura Multiagente e Travas
 
-Clone o repositório em qualquer pasta da sua máquina (por exemplo `~/dev-factory`) e crie o symlink na pasta global de plugins do Antigravity (`~/.gemini/config/plugins/dev-factory`):
+![Arquitetura Multiagente Sincronizada por Contratos e Travas](./docs/assets/multi-agent-architecture.svg)
+
+| Componente | Responsabilidade |
+| :--- | :--- |
+| `rules/AGENTS.md` | Leis globais: código e docs técnicos em inglês, política zero-custo/open-source, preflight automático de Git/PR, merge exclusivo do humano, Scope Guard, evidência real antes de concluir, trava de 3 tentativas e correção Red-Green. |
+| `agents/` (6 subagentes) | `backend-engineer`, `frontend-engineer`, `ux-ui-designer` (`DESIGN.md` multiplataforma), `qa-integrator` (`REGRESSION_MATRIX.md` cumulativa e paridade i18n), `security-auditor` e `legal-compliance` sob demanda. |
+| `hooks.json` + `scripts/secret_and_merge_guard.py` | Trava local (`PreToolUse`) que bloqueia `gh pr merge`, `gh pr review --approve`, `git push` direto na `main`/`master`, `git push --force`/`-f`/`--mirror`, `.env`/chaves privadas no stage e 9 padrões de segredos. |
+| `scripts/github_pr_helper.py` | CLI em Python stdlib para `preflight` (fetch, checagem de PRs abertos, fast-forward seguro e criação de branch), `create-pr` e `wait-checks` via `GH_TOKEN`, `GITHUB_TOKEN` ou credenciais Git locais. |
+| `scripts/humanizer_lint.py` | Linter determinístico zero-dependência (EN e PT-BR) que bloqueia clichês de IA, contrastes artificiais, excesso de travessões, listas mecânicas em negrito e excesso de emojis antes do HITL, README e PR. |
+| `scripts/ollama_model_advisor.py` | Analisa hardware e folga de memória para SO e Docker para recomendar modelos locais balanceados no Ollama (`general`, `coding`, `reasoning`). |
+
+## Pré-requisitos
+
+- **Antigravity** (com pasta global de plugins em `~/.gemini/config/plugins/` no macOS/Linux ou `%USERPROFILE%\.gemini\config\plugins\` no Windows).
+- **Git** e **Python 3.9+** (apenas biblioteca padrão; nenhum `pip install` necessário).
+- **Autenticação no GitHub** (`gh` CLI, `GH_TOKEN`/`GITHUB_TOKEN` ou gerenciador de credenciais do Git) para `preflight`, `create-pr` e `wait-checks` automáticos.
+- **Opcional:** **Node.js 18+** caso queira instalar o `tt-a1i/archify` (`npx -y skills@latest add tt-a1i/archify`) para gerar diagramas HTML/SVG interativos. Sem Node.js, a skill `archify-diagrams` usa Mermaid nativo do GitHub automaticamente.
+
+## Instalação (macOS, Linux e Windows)
+
+Clone o repositório em uma pasta da sua máquina e vincule (ou copie) para a pasta global de plugins do Antigravity. Substitua `<repo-url>` pela URL deste repositório (ou do seu fork).
+
+### macOS e Linux
 
 ```bash
-git clone https://github.com/<seu-usuario>/dev-factory.git ~/dev-factory
+git clone <repo-url> ~/dev-factory
+mkdir -p ~/.gemini/config/plugins
 ln -s ~/dev-factory ~/.gemini/config/plugins/dev-factory
 ```
+
+Para atualizar depois no macOS ou Linux:
+
+```bash
+git -C ~/.gemini/config/plugins/dev-factory pull
+```
+
+### Windows (PowerShell)
+
+Opção A: Criar uma junção de diretório (não exige permissão de Administrador no Windows 10/11):
+
+```powershell
+git clone <repo-url> "$HOME\dev-factory"
+New-Item -ItemType Directory -Force -Path "$HOME\.gemini\config\plugins" | Out-Null
+New-Item -ItemType Junction -Path "$HOME\.gemini\config\plugins\dev-factory" -Target "$HOME\dev-factory"
+```
+
+Opção B: Se o ambiente bloquear junções ou symlinks, clone diretamente na pasta de plugins:
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$HOME\.gemini\config\plugins" | Out-Null
+git clone <repo-url> "$HOME\.gemini\config\plugins\dev-factory"
+```
+
+Para atualizar depois no Windows:
+
+```powershell
+git -C "$HOME\.gemini\config\plugins\dev-factory" pull
+```
+
+*(Observação para Windows: se `python3` não estiver no `PATH`, substitua `python3` por `python` ou `py -3` ao rodar os scripts manualmente.)*
+
+## Início Rápido: Comandos do Dia a Dia
+
+Com o plugin instalado, abra qualquer projeto no Antigravity e use pedidos diretos:
+
+| Objetivo | Exemplo de Comando |
+| :--- | :--- |
+| Inicializar um projeto novo | `"Rode o Stage 00 (Bootstrap) para este projeto usando a especificação em anexo"` |
+| Priorizar demandas e montar sprint | `"Rode o Stage 01 (Intake & Backlog) para revisar estas demandas e o AI_PROPOSALS.md"` |
+| Desenvolver a próxima sprint aprovada | `"Inicie a próxima sprint aprovada do BACKLOG.md seguindo as etapas do Dev Factory"` |
+| Corrigir um bug urgente | `"Rode o Fast-Track Hotfix para corrigir a exportação de CSV quebrada"` |
+| Revisão jurídica manual | `"Rode uma revisão de Legal & Compliance nesta feature e nas nossas dependências"` |
+| Escolher modelo local no Ollama | `"Rode o ollama-model-advisor para modelos de programação nesta máquina"` |
+| Gerar diagrama de arquitetura | `"Use o archify-diagrams para gerar um diagrama de arquitetura para o README.md"` |
+
+## Configuração e Scripts Auxiliares
+
+Todos os scripts rodam localmente, sem bibliotecas externas e sem telemetria:
+
+| Script / Arquivo | Flags / Variáveis Principais | Finalidade |
+| :--- | :--- | :--- |
+| `scripts/github_pr_helper.py` | `preflight [--create-branch <nome>]`, `create-pr`, `wait-checks`; lê `GH_TOKEN`, `GITHUB_TOKEN` ou `git credential fill` | Automatiza checagem de PRs abertos, atualização segura da `main`, criação de branch, abertura de PR e acompanhamento do CI. |
+| `scripts/humanizer_lint.py` | `<arquivos...> [--max-bold-list-run 3] [--max-em-dashes 3] [--json]` | Portão determinístico (EN e PT-BR) que bloqueia clichês de IA em READMEs, backlog e descrições de PR. |
+| `scripts/ollama_model_advisor.py` | `[--use-case general\|coding\|reasoning\|all] [--no-docker] [--offline] [--json]` | Recomenda modelos locais no Ollama respeitando RAM/VRAM e folga de SO + Docker. |
+| `scripts/secret_and_merge_guard.py` | Configurado automaticamente no `hooks.json` (`PreToolUse`) | Bloqueia merges/aprovações de PR, pushes diretos na `main`/`master`, `--force`/`-f` e segredos no stage. |
+
+## Estrutura do Projeto
+
+```text
+dev-factory/
+├── plugin.json                  # Manifesto do plugin Antigravity (v2.0.0)
+├── hooks.json                   # Vínculo da trava local PreToolUse (segredos e merge)
+├── rules/AGENTS.md              # Leis globais de operação e mapa do ciclo de vida
+├── skills/                      # 14 skills sob demanda (Etapas 00-07, Fast-Track, Legal, Humanizer, Archify, Minimalism, Ollama)
+├── agents/                      # 6 subagentes especializados (Backend, Frontend, UX/UI, QA, Security, Legal)
+├── scripts/                     # CLIs e travas em Python 3 stdlib (zero dependências)
+├── tests/                       # Suíte cumulativa de testes unitários (unittest)
+├── templates/                   # Templates reutilizáveis de contexto, sprint e READMEs bilíngues
+├── docs/
+│   ├── ai-context/              # Memória viva do próprio Dev Factory (PRODUCT, ARCHITECTURE, SECURITY, REGRESSION_MATRIX, BACKLOG, DELIVERIES, LESSONS_LEARNED)
+│   └── assets/                  # Diagramas vetoriais SVG prontos para GitHub e LinkedIn
+├── .github/workflows/ci.yml     # CI gratuito: manifesto, anti-leak, humanizer lint, integridade de links, testes e Gitleaks
+├── LICENSE                      # Licença MIT oficial (Copyright (c) 2026 Lucas Souza)
+├── LEGAL_NOTICE.pt-BR.md        # Aviso legal bilíngue, responsabilidade de IA e privacidade (LGPD/GDPR)
+├── CONTRIBUTING.md              # Governança maintainer-driven e guia de validação em forks
+├── SECURITY.md                  # Política de reporte responsável de vulnerabilidades
+└── THIRD_PARTY_NOTICES.md       # Créditos e atribuições open-source
+```
+
+## Testes e Validação Local
+
+Execute a mesma suíte cumulativa validada no GitHub Actions CI:
+
+```bash
+# 1. Suíte cumulativa de testes unitários
+python3 -m unittest discover -s tests -v
+
+# 2. Linter automatizado do Humanizer nos textos voltados a humanos
+python3 scripts/humanizer_lint.py README.md README.pt-BR.md docs/ai-context/BACKLOG.md templates/README.md templates/README.pt-BR.md
+
+# 3. Validação de sintaxe Python
+python3 -m py_compile scripts/*.py tests/*.py
+```
+
+No Windows PowerShell, use `python` (ou `py -3`) no lugar de `python3` se necessário.
+
+## Governança, Privacidade e Aviso Legal
+
+- **Licença:** Distribuído sob a [Licença MIT](./LICENSE) (`Copyright (c) 2026 Lucas Souza`).
+- **Isenções e Privacidade (LGPD e GDPR):** Executa 100% localmente, sem coleta de telemetria ou dados pessoais. Leia [LEGAL_NOTICE.pt-BR.md](./LEGAL_NOTICE.pt-BR.md) ([English version](./LEGAL_NOTICE.md)) para detalhes sobre ausência de garantia/vínculo de consumo, responsabilidade por execuções assistidas por IA e limites do checklist legal.
+- **Governança do Repositório:** Uso e fork livres sob a Licença MIT; a evolução e os merges no repositório oficial são exclusivos do autor (consulte [CONTRIBUTING.md](./CONTRIBUTING.md), [SECURITY.md](./SECURITY.md) e [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)).
