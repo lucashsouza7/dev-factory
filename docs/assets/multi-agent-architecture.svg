@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" role="img" aria-labelledby="title desc">
+  <title id="title">Dev Factory Multi-Agent Contract &amp; Guardrail Architecture</title>
+  <desc id="desc">Architecture diagram showing how Product Owner, Orchestrator, shared AI-first context contracts, six specialized subagents, and local/CI guardrails interact.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .frame { fill: #F8FAFC; stroke: #E2E8F0; stroke-width: 1.5; rx: 14; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; fill: #475569; }
+      .zone { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.4; rx: 12; }
+      .zone-blue { fill: #EFF6FF; stroke: #3B82F6; stroke-width: 1.6; rx: 12; }
+      .zone-red { fill: #FEF2F2; stroke: #DC2626; stroke-width: 1.6; rx: 12; }
+      .zone-h { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .sub-card { fill: #F8FAFC; stroke: #CBD5E1; stroke-width: 1.2; rx: 8; }
+      .sub-h { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+      .sub-p { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: #475569; }
+      .edge { fill: none; stroke: #475569; stroke-width: 1.7; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1120" height="430" rx="14"/>
+  <rect class="frame" x="14" y="14" width="1092" height="402" rx="14"/>
+
+  <text class="title" x="36" y="48">Contract-Synced Multi-Agent Architecture &amp; Guardrails</text>
+  <text class="subtitle" x="36" y="68">Subagents read only shared contracts and owned files to prevent token bloat, scope drift, and unsafe git actions.</text>
+
+  <!-- Left Column: Human PO + Shared AI Context -->
+  <rect class="zone" x="36" y="92" width="290" height="114"/>
+  <text class="zone-h" x="52" y="116">Product Owner (Human Control)</text>
+  <text class="sub-p" x="52" y="138">• Checkpoint #1: Approves BACKLOG &amp; scope</text>
+  <text class="sub-p" x="52" y="156">• Checkpoint #2: Approves guided HITL test</text>
+  <text class="sub-p" x="52" y="174">• Checkpoint #3: Exclusive GitHub PR merge</text>
+  <text class="sub-p" x="52" y="192">• Manual invoke: legal / ollama / archify</text>
+
+  <rect class="zone-blue" x="36" y="226" width="290" height="170"/>
+  <text class="zone-h" x="52" y="250">Shared Source of Truth (AI-First)</text>
+  <text class="sub-p" x="52" y="274">• docs/ai-context/PRODUCT &amp; ARCHITECTURE</text>
+  <text class="sub-p" x="52" y="294">• docs/ai-context/DESIGN.md (multi-platform)</text>
+  <text class="sub-p" x="52" y="314">• docs/ai-context/REGRESSION_MATRIX.md</text>
+  <text class="sub-p" x="52" y="334">• docs/ai-context/SECURITY &amp; LESSONS</text>
+  <text class="sub-p" x="52" y="354">• docs/sprints/sprint-XX/02_CONTRACT</text>
+  <text class="sub-p" x="52" y="374">• docs/ai-context/AI_PROPOSALS (Scope Guard)</text>
+
+  <!-- Connector Left -> Center -->
+  <line class="edge" x1="326" y1="149" x2="366" y2="149" marker-end="url(#arrow)"/>
+  <line class="edge" x1="326" y1="311" x2="366" y2="311" marker-end="url(#arrow)"/>
+
+  <!-- Center Column: 6 Specialized Subagents -->
+  <rect class="zone" x="370" y="92" width="430" height="304"/>
+  <text class="zone-h" x="386" y="116">6 Specialized Subagents (Synced via Contract)</text>
+
+  <rect class="sub-card" x="386" y="130" width="192" height="74"/>
+  <text class="sub-h" x="396" y="150">backend-engineer</text>
+  <text class="sub-p" x="396" y="168">APIs, schemas, UTC logs,</text>
+  <text class="sub-p" x="396" y="184">unit tests, 03_HANDOFF</text>
+
+  <rect class="sub-card" x="592" y="130" width="192" height="74"/>
+  <text class="sub-h" x="602" y="150">frontend-engineer</text>
+  <text class="sub-p" x="602" y="168">UI/CLI, DESIGN.md tokens,</text>
+  <text class="sub-p" x="602" y="184">i18n parity, UI tests</text>
+
+  <rect class="sub-card" x="386" y="218" width="192" height="74"/>
+  <text class="sub-h" x="396" y="238">ux-ui-designer</text>
+  <text class="sub-p" x="396" y="256">Multi-platform DESIGN.md,</text>
+  <text class="sub-p" x="396" y="272">Stage 4.3 visual compliance</text>
+
+  <rect class="sub-card" x="592" y="218" width="192" height="74"/>
+  <text class="sub-h" x="602" y="238">qa-integrator</text>
+  <text class="sub-p" x="602" y="256">Cumulative regression,</text>
+  <text class="sub-p" x="602" y="272">E2E &amp; i18n viewport QA</text>
+
+  <rect class="sub-card" x="386" y="306" width="192" height="74"/>
+  <text class="sub-h" x="396" y="326">security-auditor</text>
+  <text class="sub-p" x="396" y="344">AppSec, secrets, OWASP,</text>
+  <text class="sub-p" x="396" y="360">Stage 4.1 spec diff audit</text>
+
+  <rect class="sub-card" x="592" y="306" width="192" height="74"/>
+  <text class="sub-h" x="602" y="326">legal-compliance</text>
+  <text class="sub-p" x="602" y="344">Auto triggers + manual:</text>
+  <text class="sub-p" x="602" y="360">SPDX, LGPD/GDPR, ToS</text>
+
+  <!-- Connector Center -> Right -->
+  <line class="edge" x1="800" y1="244" x2="836" y2="244" marker-end="url(#arrow)"/>
+
+  <!-- Right Column: Mechanical Guardrails & CI -->
+  <rect class="zone-red" x="840" y="92" width="244" height="148"/>
+  <text class="zone-h" x="856" y="116">Local PreToolUse Hook</text>
+  <text class="sub-p" x="856" y="140">• Blocks gh pr merge / approve</text>
+  <text class="sub-p" x="856" y="160">• Blocks direct push to main</text>
+  <text class="sub-p" x="856" y="180">• Blocks git push --force / -f</text>
+  <text class="sub-p" x="856" y="200">• Blocks .env, keys &amp; 9 secret</text>
+  <text class="sub-p" x="856" y="218">  patterns on commit/push</text>
+
+  <rect class="zone" x="840" y="256" width="244" height="140"/>
+  <text class="zone-h" x="856" y="280">Deterministic CLI &amp; CI</text>
+  <text class="sub-p" x="856" y="304">• github_pr_helper.py preflight</text>
+  <text class="sub-p" x="856" y="324">• humanizer_lint.py (EN/PT-BR)</text>
+  <text class="sub-p" x="856" y="344">• Anti-leak path check in CI</text>
+  <text class="sub-p" x="856" y="364">• Unit tests + Gitleaks scan</text>
+  <text class="sub-p" x="856" y="384">• 100% green before PR merge</text>
+</svg>
