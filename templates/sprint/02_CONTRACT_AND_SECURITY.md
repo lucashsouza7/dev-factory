@@ -1,25 +1,39 @@
-# Sprint XX — Contracts, Readiness & Security by Design (Stage 02)
+# Sprint XX — Contracts, Readiness, Design & Compliance (Stage 02)
 
-## 2.1 Readiness Audit
-- **Layers Touched:** `[ ] Infra/Data  [ ] Backend  [ ] Frontend/CLI  [ ] Integration  [ ] QA`
+## 2.1 Readiness & Regression Impact Audit
+- **Layers Touched:** `[ ] Infra/Data  [ ] Backend  [ ] Frontend/CLI  [ ] UX/UI  [ ] Integration  [ ] QA`
 - **Skills / Tools Gap Check:** <All present / New free OSS skill or tool added>
-- **GitHub Actions / `.gitignore` Updates Needed:** <None / Exact updates>
+- **GitHub Actions / `.gitignore` Updates Needed:** <None / Exact updates (confirm cumulative regression suite runs in CI)>
+- **Regression Impact Check (`REGRESSION_MATRIX.md`):**
+  - **Existing Feature IDs Sharing Code/Schema/UI:** `<None / List IDs from REGRESSION_MATRIX.md>`
+  - **Shared Core Paths Changed (triggers Stage 05 HITL Smoke Check)?** `YES` | `NO`
 
-## 2.2 UX Mini-Sketch (if UI touched)
+## 2.2 UX/UI Design Contract & Platform Surfaces (`DF-008`, if UI touched)
+- **`docs/ai-context/DESIGN.md` Status:** `N/A (no UI)` | `CREATED` | `UPDATED` | `UNCHANGED (tokens bound)`
+- **Active Platform Surfaces:** `[ ] Web  [ ] Mobile  [ ] Browser Extension  [ ] Desktop`
+- **Screen / State Flow Mini-Sketch:**
 ```text
-<Simple ASCII wireframe + state transitions, or N/A>
+<Simple ASCII wireframe + default/loading/empty/error state transitions, or N/A>
 ```
 
-## 2.3 Interface & Data Contracts
+## 2.3 Interface, Data, Observability & i18n Contracts
 - **Endpoints / CLI / Events:** `<Exact schemas, status codes, error shapes>`
 - **Data / Migrations / Rollback:** `<Schema changes + safe rollback + HITL seed data>`
 - **Observability & Logging:** `<Key events, log levels, correlation_id propagation, healthcheck (if any), and 1-command local log view>`
-- **Locale, Date/Time & Timezone:** `<Active UI locale lock (zero mixed-language UI/dates), UTC ISO-8601 API timestamps, admin/technical format YYYY-MM-DD HH:MM:SS <TZ> in detected local timezone>`
+- **Locale, Multi-Language (i18n), Date/Time & Timezone (`DF-005` + `DF-012`):**
+  - **Supported UI Locales:** `<e.g., en-US only | en-US (default), pt-BR, es-ES>`
+  - **i18n Parity Rules (if >= 2 locales):** `100% key/placeholder parity, longest-locale layout check (375px/768px/1280px+), live switcher & functional parity`
+  - **Timestamps:** `UTC ISO-8601 API/storage; admin/technical display YYYY-MM-DD HH:MM:SS <TZ> in detected local timezone`
 - **Local LLM / Ollama Model (if applicable):** `<Host safe memory budget after OS+Docker headroom + recommended balanced model>`
 - **Files to Create / Modify:** `<Exact file paths>`
 
-## 2.4 Security by Design Checklist
+## 2.4 Security & Legal Compliance by Design (`DF-007`)
 - [ ] Secrets handling verified (no hardcoded keys / `.env` leaks)
 - [ ] Input validation & injection defenses specified
 - [ ] Auth / access control boundaries specified
 - [ ] Structured log & error redaction verified (no secrets, PII, tokens, or raw stack traces)
+- [ ] **Legal Triggers Evaluated (`skills/legal-compliance/SKILL.md`):** `N/A (no triggers)` | `TRIGGERED -> checks below`
+  - [ ] Open-source license compatibility (SPDX) & attribution verified
+  - [ ] LGPD/GDPR privacy, consent, retention, and deletion path specified (if PII)
+  - [ ] Third-party API / scraping Terms of Service & IP/asset rights verified
+  - [ ] Required legal notices (`LICENSE`, `THIRD_PARTY_NOTICES.md`, Privacy/Terms) accounted for
