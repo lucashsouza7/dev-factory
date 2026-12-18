@@ -1,4 +1,23 @@
+# OS & Editor Junk
 .DS_Store
 Thumbs.db
 *.swp
 *.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Node / Optional Archify local scratch
+node_modules/
+docs/diagrams/*.tmp
+
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template

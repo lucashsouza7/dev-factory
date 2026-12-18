@@ -33,9 +33,10 @@ Keep the project's compressed "source of truth" in `docs/ai-context/` 100% accur
 4. **Reconcile Future-State Queues:**
    - `docs/ai-context/BACKLOG.md`: Mark Sprint XX items as `DONE` (do NOT add unapproved items or reorder remaining items; pass any new text through `humanizer`).
    - `docs/ai-context/AI_PROPOSALS.md`: Consolidate any new ideas/refactors captured during Sprint XX (ready for Stage 01 committee review next cycle).
-5. **Reconcile Bilingual READMEs (Mandatory `humanizer`):**
-   - Update `README.md` (English, primary) and `README.pt-BR.md` (Portuguese, secondary) to reflect every final user-visible feature, setup command, or architecture change.
-   - Ensure cross-language links remain intact at the top of both files and both pass the `humanizer` skill.
+5. **Reconcile Professional Bilingual READMEs (`DF-011` + `archify-diagrams` + Mandatory `humanizer_lint.py`):**
+   - Update `README.md` (English, primary) and `README.pt-BR.md` (Portuguese, secondary) to reflect every final user-visible feature, multi-OS Quick Start command, config/env variable, project layout, test/CI command, and license/contributing footer.
+   - Update architecture or workflow diagrams via `skills/archify-diagrams/SKILL.md` (exported SVG/PNG in `docs/assets/` or clean GitHub-native Mermaid fallback) whenever architecture changed.
+   - Ensure cross-language links remain intact at the top of both files, apply the 2-pass `humanizer` skill, and run `python3 ~/.gemini/config/plugins/dev-factory/scripts/humanizer_lint.py README.md README.pt-BR.md docs/ai-context/BACKLOG.md` verifying exit code `0`.
 6. **Token Hygiene:**
    - Keep `docs/ai-context/*.md` crisp and non-redundant. Remove scratch/temporary files that don't belong in version control.
 
@@ -43,5 +44,5 @@ Keep the project's compressed "source of truth" in `docs/ai-context/` 100% accur
 - [ ] Full conversation fix history and final branch git diff (`origin/main...HEAD`) were reviewed before finalizing docs.
 - [ ] All affected `docs/ai-context/` files (`PRODUCT.md`, `ARCHITECTURE.md`, `DESIGN.md` if UI, `SECURITY.md`, `DELIVERIES.md`, `REGRESSION_MATRIX.md`, `LESSONS_LEARNED.md`, `BACKLOG.md`, `AI_PROPOSALS.md`) accurately reflect the exact final software state.
 - [ ] `REGRESSION_MATRIX.md` has 1:1 coverage for every shipped feature in `DELIVERIES.md`.
-- [ ] `README.md` (EN) and `README.pt-BR.md` (PT-BR) are synced, linked, and humanized.
+- [ ] `README.md` (EN) and `README.pt-BR.md` (PT-BR) are synced, linked, match `DF-011`, and pass `scripts/humanizer_lint.py` (exit code `0`).
 - [ ] Proceed to **Stage 07 (Git, PR & CI Specialist)**.

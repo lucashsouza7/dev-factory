@@ -33,7 +33,7 @@ description: >-
      - Use `gh pr create` if `gh` is installed and authenticated.
      - **Mandatory Fallback if `gh` is missing:** Run `python3 ~/.gemini/config/plugins/dev-factory/scripts/github_pr_helper.py create-pr --base main --title "<title>" --body-file <path>` (uses existing Git credentials / `osxkeychain` / `GH_TOKEN` via GitHub REST API without ever printing tokens).
      - Only stop and report a blocker if neither `gh` nor GitHub credentials exist on the machine.
-   - **PR Title & Description:** Written in English and passed through **`humanizer`** (summary, what changed, how it was tested, security/humanizer checkmarks).
+   - **PR Title & Description:** Written in English, passed through the 2-pass **`humanizer`** skill, and verified with `python3 ~/.gemini/config/plugins/dev-factory/scripts/humanizer_lint.py <pr-body-file>` (exit code `0` required before calling `create-pr`).
 7. **Monitor GitHub Actions / CI Checks Until 100% Green (Mandatory Before Notifying User):**
    - Watch all CI workflows until **100% green** using `gh pr checks --watch` OR `python3 ~/.gemini/config/plugins/dev-factory/scripts/github_pr_helper.py wait-checks`.
    - If any CI check fails, diagnose, fix on the same branch, commit, push, and re-verify until every check passes.
