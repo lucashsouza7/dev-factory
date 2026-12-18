@@ -79,3 +79,11 @@ Every interactive component MUST implement all applicable states (reference `htt
 - [ ] All interactive components cover `default`, `hover`, `focus-visible`, `disabled`, `loading`, `empty`, and `error` states.
 - [ ] Contrast meets WCAG AA and keyboard navigation works cleanly.
 - [ ] Every active platform surface and viewport (`375px`, `768px`, `1280px+`) renders with zero clipping or overflow (including longest supported i18n locale).
+
+## 10. Approved Living Prototypes (On-Demand Reference — `DF-013`)
+> Stores ONLY the PO-approved winning HTML prototypes archived in `docs/ai-context/prototypes/`.
+> **Token Hygiene:** Do NOT auto-load raw `.html` files on every sprint. Agents read this index first and open a prototype `.html` file strictly on demand when designing, modifying, or auditing that specific UI surface.
+
+| Surface / Flow | Approved Prototype File | Sprint / Date | Key Visual & UX Decisions |
+| :--- | :--- | :--- | :--- |
+| — | *(No archived prototypes yet — populated in Stage 06 after Checkpoint #1.5)* | — | — |

@@ -1,12 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470" role="img" aria-labelledby="title desc">
   <title id="title">Dev Factory 8-Stage Gated Lifecycle</title>
-  <desc id="desc">Flow diagram of Dev Factory stages 00 through 07 with three human checkpoints, fast-track hotfix lane, and on-demand specialists.</desc>
+  <desc id="desc">Flow diagram of Dev Factory stages 00 through 07 with four human checkpoints including Stage 2.2b Prototype Approval, fast-track hotfix lane, and on-demand specialists.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
-    </marker>
-    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
     </marker>
     <style>
       .bg { fill: #FFFFFF; }
@@ -23,10 +20,9 @@
       .badge-green { fill: #15803D; rx: 5; }
       .badge-text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #FFFFFF; }
       .card-h { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0F172A; }
-      .card-p { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.2px; fill: #334155; }
-      .pill-text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: 700; fill: #92400E; }
+      .card-p { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.1px; fill: #334155; }
+      .pill-text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.8px; font-weight: 700; fill: #92400E; }
       .edge { fill: none; stroke: #475569; stroke-width: 1.8; }
-      .edge-dashed { fill: none; stroke: #B45309; stroke-width: 1.6; stroke-dasharray: 5 4; }
     </style>
   </defs>
 
@@ -34,8 +30,8 @@
   <rect class="frame" x="14" y="14" width="1092" height="442" rx="14"/>
 
   <!-- Header -->
-  <text class="title" x="36" y="48">Dev Factory v2.0 — 8-Stage Gated Lifecycle</text>
-  <text class="subtitle" x="36" y="68">AI-first memory, automatic Git/PR preflight, multi-agent contracts, automated quality/humanizer gates, and human-only merges.</text>
+  <text class="title" x="36" y="48">Dev Factory v2.1 — 8-Stage Gated Lifecycle</text>
+  <text class="subtitle" x="36" y="68">AI-first memory, automatic Git/PR preflight, interactive UI prototype approval before coding, automated gates, and human-only merges.</text>
 
   <!-- Legend -->
   <rect x="758" y="34" width="12" height="12" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
@@ -46,7 +42,6 @@
   <text class="card-p" x="1010" y="44">On-Demand</text>
 
   <!-- Row 1: Stages 00 -> 01 -> 02 -> 03 -->
-  <!-- Stage 00 -->
   <rect class="card" x="36" y="92" width="234" height="122"/>
   <rect class="badge-dark" x="48" y="104" width="66" height="19"/>
   <text class="badge-text" x="56" y="117">STAGE 00</text>
@@ -56,10 +51,8 @@
   <text class="card-p" x="48" y="176">• REGRESSION_MATRIX + CI</text>
   <text class="card-p" x="48" y="194">• Pro EN/PT-BR READMEs</text>
 
-  <!-- Arrow 00 -> 01 -->
   <line class="edge" x1="270" y1="153" x2="296" y2="153" marker-end="url(#arrow)"/>
 
-  <!-- Stage 01 -->
   <rect class="card-gate" x="300" y="92" width="242" height="122"/>
   <rect class="badge-amber" x="312" y="104" width="66" height="19"/>
   <text class="badge-text" x="320" y="117">STAGE 01</text>
@@ -69,29 +62,25 @@
   <text class="card-p" x="312" y="176">• Conflict check &amp; sprint slice</text>
   <text class="pill-text" x="312" y="198">HARD STOP: CHECKPOINT #1 (PO SCOPE)</text>
 
-  <!-- Arrow 01 -> 02 -->
   <line class="edge" x1="542" y1="153" x2="568" y2="153" marker-end="url(#arrow)"/>
 
-  <!-- Stage 02 -->
-  <rect class="card" x="572" y="92" width="242" height="122"/>
-  <rect class="badge-dark" x="584" y="104" width="66" height="19"/>
+  <rect class="card-gate" x="572" y="92" width="242" height="122"/>
+  <rect class="badge-amber" x="584" y="104" width="66" height="19"/>
   <text class="badge-text" x="592" y="117">STAGE 02</text>
-  <text class="card-h" x="658" y="118">Contracts &amp; Design</text>
-  <text class="card-p" x="584" y="140">• Layer, CI, Ollama &amp; impact audit</text>
-  <text class="card-p" x="584" y="158">• Multi-platform DESIGN.md</text>
-  <text class="card-p" x="584" y="176">• API, Data, Logs, i18n contracts</text>
-  <text class="card-p" x="584" y="194">• AppSec + Legal by Design</text>
+  <text class="card-h" x="658" y="118">Contracts &amp; Proto</text>
+  <text class="card-p" x="584" y="140">• Readiness, CI, Ollama &amp; impact</text>
+  <text class="card-p" x="584" y="158">• Multi-platform DESIGN + Proto</text>
+  <text class="card-p" x="584" y="176">• API, Logs, i18n, AppSec &amp; Legal</text>
+  <text class="pill-text" x="584" y="198">CHECKPOINT #1.5: APPROVE PROTOTYPE</text>
 
-  <!-- Arrow 02 -> 03 -->
   <line class="edge" x1="814" y1="153" x2="840" y2="153" marker-end="url(#arrow)"/>
 
-  <!-- Stage 03 -->
   <rect class="card-build" x="844" y="92" width="240" height="122"/>
   <rect class="badge-blue" x="856" y="104" width="66" height="19"/>
   <text class="badge-text" x="864" y="117">STAGE 03</text>
   <text class="card-h" x="930" y="118">Multi-Agent Build</text>
   <text class="card-p" x="856" y="140">• Preflight + isolated branch</text>
-  <text class="card-p" x="856" y="158">• Infra, Backend, Frontend (DESIGN)</text>
+  <text class="card-p" x="856" y="158">• Code matches approved prototype</text>
   <text class="card-p" x="856" y="176">• QA: Cumulative Regression + i18n</text>
   <text class="card-p" x="856" y="194">• 3-Strike root-cause breaker</text>
 
@@ -99,20 +88,17 @@
   <path class="edge" d="M 964 214 L 964 234 L 153 234 L 153 250" marker-end="url(#arrow)"/>
 
   <!-- Row 2: Stages 04 -> 05 -> 06 -> 07 -->
-  <!-- Stage 04 -->
   <rect class="card-build" x="36" y="254" width="234" height="122"/>
   <rect class="badge-blue" x="48" y="266" width="66" height="19"/>
   <text class="badge-text" x="56" y="279">STAGE 04</text>
   <text class="card-h" x="122" y="280">Quality Gates</text>
   <text class="card-p" x="48" y="302">• 4.1 AppSec, Legal &amp; Spec Diff</text>
   <text class="card-p" x="48" y="320">• 4.2 humanizer_lint + i18n/TZ</text>
-  <text class="card-p" x="48" y="338">• 4.3 UX/UI DESIGN.md audit</text>
+  <text class="card-p" x="48" y="338">• 4.3 DESIGN + Prototype audit</text>
   <text class="card-p" x="48" y="356">• Evidence required before PASS</text>
 
-  <!-- Arrow 04 -> 05 -->
   <line class="edge" x1="270" y1="315" x2="296" y2="315" marker-end="url(#arrow)"/>
 
-  <!-- Stage 05 -->
   <rect class="card-gate" x="300" y="254" width="242" height="122"/>
   <rect class="badge-amber" x="312" y="266" width="66" height="19"/>
   <text class="badge-text" x="320" y="279">STAGE 05</text>
@@ -122,23 +108,19 @@
   <text class="card-p" x="312" y="338">• Bug-First Red-Green + Lessons</text>
   <text class="pill-text" x="312" y="360">HARD STOP: CHECKPOINT #2 (PO HITL)</text>
 
-  <!-- Arrow 05 -> 06 -->
   <line class="edge" x1="542" y1="315" x2="568" y2="315" marker-end="url(#arrow)"/>
 
-  <!-- Stage 06 -->
   <rect class="card" x="572" y="254" width="242" height="122"/>
   <rect class="badge-dark" x="584" y="266" width="66" height="19"/>
   <text class="badge-text" x="592" y="279">STAGE 06</text>
   <text class="card-h" x="658" y="280">Context Sync</text>
   <text class="card-p" x="584" y="302">• Full diff &amp; fix-history audit</text>
-  <text class="card-p" x="584" y="320">• 1:1 DELIVERIES / REGRESSION</text>
-  <text class="card-p" x="584" y="338">• Sync EN/PT-BR READMEs + SVGs</text>
-  <text class="card-p" x="584" y="356">• humanizer_lint exit code 0</text>
+  <text class="card-p" x="584" y="320">• Archive winning prototype HTML</text>
+  <text class="card-p" x="584" y="338">• 1:1 DELIVERIES / REGRESSION</text>
+  <text class="card-p" x="584" y="356">• Sync EN/PT-BR README + lint 0</text>
 
-  <!-- Arrow 06 -> 07 -->
   <line class="edge" x1="814" y1="315" x2="840" y2="315" marker-end="url(#arrow)"/>
 
-  <!-- Stage 07 -->
   <rect class="card-gate" x="844" y="254" width="240" height="122"/>
   <rect class="badge-amber" x="856" y="266" width="66" height="19"/>
   <text class="badge-text" x="864" y="279">STAGE 07</text>
@@ -149,13 +131,13 @@
   <text class="pill-text" x="856" y="360">HARD STOP: CHECKPOINT #3 (MERGE)</text>
 
   <!-- Bottom Auxiliary Lanes -->
-  <rect class="card-aux" x="36" y="394" width="506" height="46"/>
+  <rect class="card-aux" x="36" y="394" width="486" height="46"/>
   <rect class="badge-green" x="48" y="407" width="88" height="19"/>
   <text class="badge-text" x="55" y="420">FAST-TRACK</text>
-  <text class="card-p" x="148" y="421">Urgent bug lane: Preflight fix/ branch -&gt; Red-Green test -&gt; Gates -&gt; Quick HITL -&gt; PR</text>
+  <text class="card-p" x="148" y="421">Urgent bugs: Preflight fix/ -&gt; Red-Green test -&gt; Gates -&gt; HITL -&gt; PR</text>
 
-  <rect class="card-aux" x="572" y="394" width="512" height="46"/>
-  <rect class="badge-green" x="584" y="407" width="88" height="19"/>
-  <text class="badge-text" x="593" y="420">ON-DEMAND</text>
-  <text class="card-p" x="684" y="421">Manual anytime: legal-compliance | ollama-model-advisor | archify-diagrams</text>
+  <rect class="card-aux" x="536" y="394" width="548" height="46"/>
+  <rect class="badge-green" x="548" y="407" width="88" height="19"/>
+  <text class="badge-text" x="557" y="420">ON-DEMAND</text>
+  <text class="card-p" x="646" y="421">ui-prototyping | legal-compliance | ollama-model-advisor | archify-diagrams</text>
 </svg>

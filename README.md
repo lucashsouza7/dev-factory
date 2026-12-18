@@ -2,7 +2,7 @@
 
 # Dev Factory
 
-![Version](https://img.shields.io/badge/version-2.0.0-0F172A)
+![Version](https://img.shields.io/badge/version-2.1.0-0F172A)
 ![License: MIT](https://img.shields.io/badge/License-MIT-15803D)
 ![Python: 3.9+ stdlib](https://img.shields.io/badge/Python-3.9%2B%20stdlib-2563EB)
 ![CI: GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF)
@@ -22,16 +22,16 @@ AI coding agents move fast, but without clear guardrails they drift out of scope
 | :--- | :--- | :--- | :---: |
 | **00 Bootstrap** | Optional Grill-Me check, project memory, `DESIGN.md`, `REGRESSION_MATRIX.md`, CI, bilingual READMEs | `docs/ai-context/*`, `.github/workflows/ci.yml` | Next: Stage 01 |
 | **01 Intake & Backlog** | Auto Git/PR preflight, 5-discipline committee (Product, Eng, Sec, UX/UI, Legal), conflict check | `01_SCOPE.md`, updated `BACKLOG.md` | **Checkpoint #1** |
-| **02 Contracts & Design** | Layer/CI/Ollama audit, regression impact check, multi-platform `DESIGN.md`, API/i18n/AppSec/Legal contracts | `02_CONTRACT_AND_SECURITY.md`, `DESIGN.md` | Optional UI confirm |
-| **03 Multi-Agent Build** | Auto preflight isolated branch, Infra/Backend/Frontend aligned to contract, full cumulative regression & i18n QA | `03_HANDOFF_*.md`, QA section of `04_REPORT` | Automated |
-| **04 Quality Gates** | AppSec + Legal triggers + Spec Diff (`4.1`), `humanizer_lint.py` + locale/i18n (`4.2`), UX/UI visual compliance (`4.3`) | `04_QA_AND_SECURITY_REPORT.md` (100% PASS) | Automated |
+| **02 Contracts & Design** | Layer/CI/Ollama audit, regression impact, multi-platform `DESIGN.md`, interactive UI prototypes (`ui-prototyper`), API/i18n/AppSec/Legal contracts | `02_CONTRACT_AND_SECURITY.md`, `DESIGN.md`, `02_PROTOTYPE_REVIEW.md` | **Checkpoint #1.5 (Prototype)** |
+| **03 Multi-Agent Build** | Verify prototype approval, auto preflight branch, Infra/Backend/Frontend aligned to contract & prototype, full cumulative regression & i18n QA | `03_HANDOFF_*.md`, QA section of `04_REPORT` | Automated |
+| **04 Quality Gates** | AppSec + Legal triggers + Spec Diff (`4.1`), `humanizer_lint.py` + locale/i18n (`4.2`), UX/UI visual & prototype compliance (`4.3`) | `04_QA_AND_SECURITY_REPORT.md` (100% PASS) | Automated |
 | **05 Guided HITL & Retro** | 1-command start & logs, existing-flow smoke check, live language switch, Bug-First Red-Green fixes, lessons log | `05_HITL_TEST_GUIDE.md`, `LESSONS_LEARNED.md` | **Checkpoint #2** |
-| **06 Context Engineering** | Post-HITL full git diff & fix-history audit, 1:1 `DELIVERIES.md`/`REGRESSION_MATRIX.md` sync, pro bilingual READMEs | Updated `docs/ai-context/*`, `README*.md` | Automated |
+| **06 Context Engineering** | Post-HITL full git diff & fix-history audit, archive winning prototype in `docs/ai-context/prototypes/`, 1:1 `DELIVERIES.md`/`REGRESSION_MATRIX.md`, bilingual READMEs | Updated `docs/ai-context/*`, `README*.md` | Automated |
 | **07 Git, PR & CI** | Atomic English Conventional Commits, sync with `main`, auto PR creation, wait until 100% green CI | Live GitHub PR with passing checks | **Checkpoint #3 (Merge)** |
 
 Two auxiliary lanes complement the main lifecycle:
 - **Fast-Track Hotfix (`skills/fast-track-hotfix`):** Urgent bug lane with automatic preflight `fix/` branch, Bug-First Red-Green regression test, 3-Strike root-cause circuit breaker, quick HITL, and automated PR creation.
-- **On-Demand Specialists:** Users can invoke `legal-compliance` (SPDX licenses, IP, LGPD/GDPR, ToS), `ollama-model-advisor` (host RAM/VRAM and OS+Docker headroom advisor), or `archify-diagrams` (SVG/PNG architecture diagrams with Mermaid fallback) at any time outside a sprint.
+- **On-Demand Specialists:** Users can invoke `ui-prototyping` (zero-build interactive multi-platform HTML prototypes before coding), `legal-compliance` (SPDX licenses, IP, LGPD/GDPR, ToS), `ollama-model-advisor` (host RAM/VRAM and OS+Docker headroom advisor), or `archify-diagrams` (SVG/PNG architecture diagrams with Mermaid fallback) at any time outside a sprint.
 
 ## Multi-Agent Architecture & Guardrails
 
@@ -40,7 +40,7 @@ Two auxiliary lanes complement the main lifecycle:
 | Component | Responsibility |
 | :--- | :--- |
 | `rules/AGENTS.md` | Global laws: English-only code/docs, zero-cost OSS policy, auto Git/PR preflight, human-only merge, Scope Guard, `Verification-Before-Completion`, `3-Strike Root-Cause Circuit Breaker`, and `Bug-First Red-Green`. |
-| `agents/` (6 subagents) | `backend-engineer`, `frontend-engineer`, `ux-ui-designer` (multi-platform `DESIGN.md`), `qa-integrator` (living `REGRESSION_MATRIX.md` & i18n parity), `security-auditor`, and on-demand `legal-compliance`. |
+| `agents/` (7 subagents) | `ui-prototyper` (interactive clickable HTML prototypes before coding), `backend-engineer`, `frontend-engineer`, `ux-ui-designer` (multi-platform `DESIGN.md`), `qa-integrator` (living `REGRESSION_MATRIX.md` & i18n parity), `security-auditor`, and on-demand `legal-compliance`. |
 | `hooks.json` + `scripts/secret_and_merge_guard.py` | Local `PreToolUse` guardrail blocking `gh pr merge`, `gh pr review --approve`, direct `git push` to `main`/`master`, unsafe `git push --force`/`-f`/`--mirror`, staged `.env`/private keys, and 9 secret patterns. |
 | `scripts/github_pr_helper.py` | Python stdlib CLI for `preflight` (fetch + open PR check + safe fast-forward + branch creation), `create-pr`, and `wait-checks` using `GH_TOKEN`, `GITHUB_TOKEN`, or local Git credentials. |
 | `scripts/humanizer_lint.py` | Deterministic zero-dependency linter (EN + PT-BR) catching AI clichés, artificial contrasts, em-dash overuse, mechanical bold-lead lists, and emoji spam before HITL, doc sync, or PR creation. |
@@ -106,6 +106,7 @@ Once installed, open any software workspace in Antigravity and start with direct
 | Triage requests & pick Sprint scope | `"Run Stage 01 (Intake & Backlog) to triage these new requests and AI_PROPOSALS.md"` |
 | Build the next approved sprint | `"Start the next approved sprint from BACKLOG.md following Dev Factory stages"` |
 | Urgent bug fix | `"Run Fast-Track Hotfix to fix the broken CSV export"` |
+| Build interactive UI prototypes first | `"Run ui-prototyping to build interactive multi-platform prototypes before coding"` |
 | Manual legal & license check | `"Run a Legal & Compliance review on this feature and our dependencies"` |
 | Check best local Ollama model | `"Run ollama-model-advisor for coding models on this machine"` |
 | Generate architecture diagram | `"Use archify-diagrams to generate an architecture diagram for README.md"` |
@@ -125,11 +126,11 @@ All helper scripts run locally with zero external packages and zero telemetry:
 
 ```text
 dev-factory/
-├── plugin.json                  # Antigravity plugin manifest (v2.0.0)
+├── plugin.json                  # Antigravity plugin manifest (v2.1.0)
 ├── hooks.json                   # PreToolUse secret and merge guardrail binding
 ├── rules/AGENTS.md              # Global operating laws and lifecycle map
-├── skills/                      # 14 on-demand skills (Stages 00-07, Fast-Track, Legal, Humanizer, Archify, Minimalism, Ollama)
-├── agents/                      # 6 specialized subagents (Backend, Frontend, UX/UI, QA, Security, Legal)
+├── skills/                      # 15 on-demand skills (Stages 00-07, Fast-Track, Prototyping, Legal, Humanizer, Archify, Minimalism, Ollama)
+├── agents/                      # 7 specialized subagents (Prototyper, Backend, Frontend, UX/UI, QA, Security, Legal)
 ├── scripts/                     # Zero-dependency Python 3 stdlib CLIs & hook guardrail
 ├── tests/                       # Cumulative unittest suite covering all scripts and guardrails
 ├── templates/                   # Reusable AI-context, sprint, and bilingual README templates

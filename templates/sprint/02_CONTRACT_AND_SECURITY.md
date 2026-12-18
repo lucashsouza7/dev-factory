@@ -8,9 +8,11 @@
   - **Existing Feature IDs Sharing Code/Schema/UI:** `<None / List IDs from REGRESSION_MATRIX.md>`
   - **Shared Core Paths Changed (triggers Stage 05 HITL Smoke Check)?** `YES` | `NO`
 
-## 2.2 UX/UI Design Contract & Platform Surfaces (`DF-008`, if UI touched)
+## 2.2 UX/UI Design & Interactive Prototype Gate (`DF-008` + `DF-013`, if UI touched)
 - **`docs/ai-context/DESIGN.md` Status:** `N/A (no UI)` | `CREATED` | `UPDATED` | `UNCHANGED (tokens bound)`
 - **Active Platform Surfaces:** `[ ] Web  [ ] Mobile  [ ] Browser Extension  [ ] Desktop`
+- **Stage 2.2b Prototype Gate (Checkpoint #1.5):** `N/A (no new screens/redesign)` | `PENDING` | `APPROVED -> docs/sprints/sprint-XX/02_PROTOTYPE_REVIEW.md`
+- **Approved Prototype & UX Performance Budget:** `<Winning option + CLS=0 skeletons, <100ms feedback, debounce/pagination rules>`
 - **Screen / State Flow Mini-Sketch:**
 ```text
 <Simple ASCII wireframe + default/loading/empty/error state transitions, or N/A>
