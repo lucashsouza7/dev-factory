@@ -39,6 +39,7 @@ jobs:
               "THIRD_PARTY_NOTICES.md",
               "templates/README.md",
               "templates/README.pt-BR.md",
+              "templates/sprint/02_PROTOTYPE_REVIEW.md",
               "docs/ai-context/PRODUCT.md",
               "docs/ai-context/ARCHITECTURE.md",
               "docs/ai-context/SECURITY.md",
