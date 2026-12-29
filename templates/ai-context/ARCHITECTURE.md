@@ -1,11 +1,12 @@
 # Architecture Map (AI-First)
 > Compact map to prevent unnecessary file crawling and token waste.
 
-## Stack (100% Free / Open-Source)
+## Stack & Governance (100% Free / Open-Source)
 - **Backend:** <framework / version>
 - **Frontend / CLI / Surfaces:** <framework / version + active platforms: Web / Mobile / Extension / Desktop>
 - **Database / Storage:** <engine>
 - **Infra / CI:** <Docker, GitHub Actions>
+- **Release Management (`DF-016`):** `ENABLED` | `DISABLED` *(when `ENABLED`: SemVer + mirrored `CHANGELOG.md` & `CHANGELOG.pt-BR.md` + latest 3 releases in `README*.md` + `.github/workflows/release.yml` prepared at Stage 07)*
 
 ## Repository Layout
 ```text
