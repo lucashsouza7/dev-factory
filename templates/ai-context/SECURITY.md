@@ -1,5 +1,13 @@
 # Security & Legal Compliance Baseline (AI-First)
-> Updated whenever auth, secrets, data handling, licenses, privacy obligations, or CI security controls change.
+> Updated whenever repository visibility, auth, secrets, data handling, licenses, privacy obligations, or CI security controls change.
+
+## Repository Visibility & Hardening Profile (`DF-014`)
+- **Repository Visibility:** `PUBLIC` | `PRIVATE` *(confirm explicitly with PO at Stage 00/01; never assume)*
+- **Public-Repo Hardening (Mandatory when `PUBLIC`):**
+  - Zero local machine paths (`/Users/<name>`, `/home/<name>`, `C:\Users\<name>`), personal consumer emails, private LAN IPs, or private client identifiers in tracked files or commit history (`scripts/git_privacy_hygiene.py audit`).
+  - Full-history secret scanning (`gitleaks` with `fetch-depth: 0`) and minimal `permissions:` blocks in GitHub Actions workflows.
+  - Zero real PII or customer data in seeds, fixtures, screenshots, or HTML prototypes.
+  - Mandatory `LICENSE`, `SECURITY.md`, and `THIRD_PARTY_NOTICES.md` (when adapting OSS) verified before public release.
 
 ## Secrets & Credentials Model
 - **Storage:** <e.g., encrypted local vault, no committed .env>
@@ -21,7 +29,8 @@
 - **Required Notices:** `<LICENSE, THIRD_PARTY_NOTICES.md, Privacy Policy / Terms / AI disclosure if applicable>`
 
 ## Active Free Security & Compliance Checks (CI / Local)
-- [ ] Secret scan (`gitleaks` / regex check)
+- [ ] Secret scan (`gitleaks` with `fetch-depth: 0` / local PreToolUse hook)
+- [ ] Public privacy & path anti-leak scan (`scripts/git_privacy_hygiene.py audit` when `PUBLIC`)
 - [ ] Dependency audit (`pip-audit` / `npm audit` / `trivy`)
 - [ ] License check (`pip-licenses` / `license-checker` / manifest audit)
 - [ ] Branch protection on `main` (human-only merge)

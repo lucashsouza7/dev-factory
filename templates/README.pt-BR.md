@@ -60,10 +60,11 @@ cd <repo>
 
 ```text
 <repo>/
-├── docs/ai-context/   # Memória AI-first do projeto e matriz de regressão
-├── src/               # Código-fonte da aplicação
-├── tests/             # Testes unitários, integração e regressão cumulativa
-└── .github/workflows/ # CI gratuito/open-source no GitHub Actions
+├── docs/ai-context/    # Memória AI-first do projeto e matriz de regressão
+├── src/                # Código-fonte da aplicação
+├── tests/              # Testes unitários, integração e regressão cumulativa
+├── CHANGELOG.pt-BR.md  # Histórico de versões em Português (quando habilitado)
+└── .github/workflows/  # CI gratuito/open-source no GitHub Actions e workflow opcional de release
 ```
 
 ## Testes e CI Local
@@ -75,6 +76,15 @@ cd <repo>
 # Rodar linter / verificações estáticas
 <comando exato de lint>
 ```
+
+## Versões Recentes
+
+<!-- Remova esta seção se o controle de Releases estiver DESATIVADO neste projeto -->
+| Versão | Data | Destaques |
+| :--- | :--- | :--- |
+| `v0.1.0` | `YYYY-MM-DD` | Estrutura inicial do projeto configurada com o Stage 00 do Dev Factory. |
+
+O histórico completo está em [CHANGELOG.pt-BR.md](./CHANGELOG.pt-BR.md).
 
 ## Contribuição e Licença
 

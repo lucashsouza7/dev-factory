@@ -5,6 +5,8 @@
 | Project / Resource | License / Type | Role in Dev Factory |
 | :--- | :--- | :--- |
 | [blader/humanizer](https://github.com/blader/humanizer) | MIT License | Inspiration for `skills/humanizer/SKILL.md` and the deterministic anti-cliché rules in `scripts/humanizer_lint.py`. |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT License | Methodological inspiration for the 4-phase Trust-Boundary Coverage Ledger, Explicit Coverage Gaps, Independent Adversarial Disprove Pass, and 3-state verdicts (`confirmed` / `needs_validation` / `rejected`) in `agents/security-auditor.md` and `skills/stage-04-quality-gates/SKILL.md`. |
+| [olivierlacan/keep-a-changelog](https://github.com/olivierlacan/keep-a-changelog) | MIT License | Standard release changelog format used in `CHANGELOG.md`, `CHANGELOG.pt-BR.md`, and `skills/release-management/SKILL.md`. |
 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | Open Source | Inspiration for the minimalist engineering decision ladder in `skills/ponytail-minimalism/SKILL.md`. |
 | [tt-a1i/archify](https://github.com/tt-a1i/archify) | MIT License | Optional external diagram skill integrated via `skills/archify-diagrams/SKILL.md` (with zero-dependency Mermaid fallback). |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT License | Inspiration for divergent multi-variant interactive UI prototyping with live switchers in `skills/ui-prototyping/SKILL.md` and `agents/ui-prototyper.md`. |

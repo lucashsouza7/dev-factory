@@ -2,7 +2,7 @@
 
 # Dev Factory
 
-![Version](https://img.shields.io/badge/version-2.1.0-0F172A)
+![Version](https://img.shields.io/badge/version-2.2.0-0F172A)
 ![License: MIT](https://img.shields.io/badge/License-MIT-15803D)
 ![Python: 3.9+ stdlib](https://img.shields.io/badge/Python-3.9%2B%20stdlib-2563EB)
 ![CI: GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF)
@@ -20,18 +20,18 @@ AI coding agents move fast, but without clear guardrails they drift out of scope
 
 | Stage | Purpose | Key Output | Human Gate |
 | :--- | :--- | :--- | :---: |
-| **00 Bootstrap** | Optional Grill-Me check, project memory, `DESIGN.md`, `REGRESSION_MATRIX.md`, CI, bilingual READMEs | `docs/ai-context/*`, `.github/workflows/ci.yml` | Next: Stage 01 |
-| **01 Intake & Backlog** | Auto Git/PR preflight, 5-discipline committee (Product, Eng, Sec, UX/UI, Legal), conflict check | `01_SCOPE.md`, updated `BACKLOG.md` | **Checkpoint #1** |
-| **02 Contracts & Design** | Layer/CI/Ollama audit, regression impact, multi-platform `DESIGN.md`, interactive UI prototypes (`ui-prototyper`), API/i18n/AppSec/Legal contracts | `02_CONTRACT_AND_SECURITY.md`, `DESIGN.md`, `02_PROTOTYPE_REVIEW.md` | **Checkpoint #1.5 (Prototype)** |
+| **00 Bootstrap** | Confirm `PUBLIC`/`PRIVATE` visibility & Release Management, optional Grill-Me check, `docs/ai-context/`, `DESIGN.md`, `REGRESSION_MATRIX.md`, CI (+ `release.yml` & `CHANGELOG*.md`), bilingual READMEs | `docs/ai-context/*`, `.github/workflows/*` | Next: Stage 01 |
+| **01 Intake & Backlog** | Auto Git/PR preflight, governance fallback check, 5-discipline committee (Product, Eng, Sec, UX/UI, Legal), conflict check | `01_SCOPE.md`, updated `BACKLOG.md` | **Checkpoint #1** |
+| **02 Contracts & Design** | Layer/CI/Ollama audit, regression impact, multi-platform `DESIGN.md`, interactive UI prototypes (`ui-prototyper`), trust-boundary AppSec/Legal contracts | `02_CONTRACT_AND_SECURITY.md`, `DESIGN.md`, `02_PROTOTYPE_REVIEW.md` | **Checkpoint #1.5 (Prototype)** |
 | **03 Multi-Agent Build** | Verify prototype approval, auto preflight branch, Infra/Backend/Frontend aligned to contract & prototype, full cumulative regression & i18n QA | `03_HANDOFF_*.md`, QA section of `04_REPORT` | Automated |
-| **04 Quality Gates** | AppSec + Legal triggers + Spec Diff (`4.1`), `humanizer_lint.py` + locale/i18n (`4.2`), UX/UI visual & prototype compliance (`4.3`) | `04_QA_AND_SECURITY_REPORT.md` (100% PASS) | Automated |
+| **04 Quality Gates** | 4-Phase AppSec (Coverage Ledger + Disprove Pass + Public-Repo audit) + Legal + Spec Diff (`4.1`), `humanizer_lint.py` + locale/i18n (`4.2`), UX/UI visual compliance (`4.3`) | `04_QA_AND_SECURITY_REPORT.md` (100% PASS) | Automated |
 | **05 Guided HITL & Retro** | 1-command start & logs, existing-flow smoke check, live language switch, Bug-First Red-Green fixes, lessons log | `05_HITL_TEST_GUIDE.md`, `LESSONS_LEARNED.md` | **Checkpoint #2** |
 | **06 Context Engineering** | Post-HITL full git diff & fix-history audit, archive winning prototype in `docs/ai-context/prototypes/`, 1:1 `DELIVERIES.md`/`REGRESSION_MATRIX.md`, bilingual READMEs | Updated `docs/ai-context/*`, `README*.md` | Automated |
-| **07 Git, PR & CI** | Atomic English Conventional Commits, sync with `main`, auto PR creation, wait until 100% green CI | Live GitHub PR with passing checks | **Checkpoint #3 (Merge)** |
+| **07 Release, PR & CI** | `release-manager` (SemVer + mirrored `CHANGELOG*.md` + top-3 README releases), atomic English commits, auto PR creation, wait for 100% green CI | Live GitHub PR + post-merge `release.yml` | **Checkpoint #3 (Merge)** |
 
 Two auxiliary lanes complement the main lifecycle:
-- **Fast-Track Hotfix (`skills/fast-track-hotfix`):** Urgent bug lane with automatic preflight `fix/` branch, Bug-First Red-Green regression test, 3-Strike root-cause circuit breaker, quick HITL, and automated PR creation.
-- **On-Demand Specialists:** Users can invoke `ui-prototyping` (zero-build interactive multi-platform HTML prototypes before coding), `legal-compliance` (SPDX licenses, IP, LGPD/GDPR, ToS), `ollama-model-advisor` (host RAM/VRAM and OS+Docker headroom advisor), or `archify-diagrams` (SVG/PNG architecture diagrams with Mermaid fallback) at any time outside a sprint.
+- **Fast-Track Hotfix (`skills/fast-track-hotfix`):** Urgent bug lane with automatic preflight `fix/` branch, Bug-First Red-Green regression test, 3-Strike root-cause circuit breaker, quick HITL, `PATCH` release update (if enabled), and automated PR creation.
+- **On-Demand Specialists:** Users can invoke `ui-prototyping` (zero-build interactive multi-platform HTML prototypes before coding), `release-management` (bilingual SemVer release notes), `legal-compliance` (SPDX licenses, IP, LGPD/GDPR, ToS), `ollama-model-advisor` (host RAM/VRAM and OS+Docker headroom advisor), or `archify-diagrams` (SVG/PNG architecture diagrams with Mermaid fallback) at any time outside a sprint.
 
 ## Multi-Agent Architecture & Guardrails
 
@@ -39,11 +39,13 @@ Two auxiliary lanes complement the main lifecycle:
 
 | Component | Responsibility |
 | :--- | :--- |
-| `rules/AGENTS.md` | Global laws: English-only code/docs, zero-cost OSS policy, auto Git/PR preflight, human-only merge, Scope Guard, `Verification-Before-Completion`, `3-Strike Root-Cause Circuit Breaker`, and `Bug-First Red-Green`. |
-| `agents/` (7 subagents) | `ui-prototyper` (interactive clickable HTML prototypes before coding), `backend-engineer`, `frontend-engineer`, `ux-ui-designer` (multi-platform `DESIGN.md`), `qa-integrator` (living `REGRESSION_MATRIX.md` & i18n parity), `security-auditor`, and on-demand `legal-compliance`. |
+| `rules/AGENTS.md` | Global laws: English-only code/docs, zero-cost OSS policy, `PUBLIC`/`PRIVATE` repo hardening, auto Git/PR preflight, human-only merge, Scope Guard, `Verification-Before-Completion`, `3-Strike Root-Cause Circuit Breaker`, and `Bug-First Red-Green`. |
+| `agents/` (8 subagents) | `ui-prototyper` (interactive HTML prototypes before coding), `release-manager` (Stage 07 SemVer & humanized bilingual changelogs), `backend-engineer`, `frontend-engineer`, `ux-ui-designer` (multi-platform `DESIGN.md`), `qa-integrator` (living `REGRESSION_MATRIX.md` & i18n parity), `security-auditor` (4-phase Coverage Ledger & Disprove Pass), and on-demand `legal-compliance`. |
 | `hooks.json` + `scripts/secret_and_merge_guard.py` | Local `PreToolUse` guardrail blocking `gh pr merge`, `gh pr review --approve`, direct `git push` to `main`/`master`, unsafe `git push --force`/`-f`/`--mirror`, staged `.env`/private keys, and 9 secret patterns. |
 | `scripts/github_pr_helper.py` | Python stdlib CLI for `preflight` (fetch + open PR check + safe fast-forward + branch creation), `create-pr`, and `wait-checks` using `GH_TOKEN`, `GITHUB_TOKEN`, or local Git credentials. |
-| `scripts/humanizer_lint.py` | Deterministic zero-dependency linter (EN + PT-BR) catching AI clichés, artificial contrasts, em-dash overuse, mechanical bold-lead lists, and emoji spam before HITL, doc sync, or PR creation. |
+| `scripts/git_privacy_hygiene.py` | Python stdlib CLI for `audit` (worktree + commit history personal-path/email/LAN-IP scan), `prune-remotes` (merged remote branch cleanup), and backup-first `rewrite-history`. |
+| `scripts/release_notes_helper.py` | Python stdlib CLI verifying SemVer, mirrored `CHANGELOG.md` + `CHANGELOG.pt-BR.md` parity, and top-3 README release entries, plus extracting bilingual notes for `.github/workflows/release.yml`. |
+| `scripts/humanizer_lint.py` | Deterministic zero-dependency linter (EN + PT-BR) catching AI clichés, artificial contrasts, em-dash overuse, mechanical bold-lead lists, and emoji spam across READMEs, changelogs, backlog, and PR bodies. |
 | `scripts/ollama_model_advisor.py` | Hardware and OS/Docker memory-headroom calculator recommending balanced local Ollama models (`general`, `coding`, `reasoning`). |
 
 ## Prerequisites
@@ -118,7 +120,9 @@ All helper scripts run locally with zero external packages and zero telemetry:
 | Script / Config | Key Flags / Environment | Purpose |
 | :--- | :--- | :--- |
 | `scripts/github_pr_helper.py` | `preflight [--create-branch <name>]`, `create-pr`, `wait-checks`; reads `GH_TOKEN`, `GITHUB_TOKEN`, or `git credential fill` | Automates open-PR verification, safe `main` sync, branch creation, PR opening, and CI polling. |
-| `scripts/humanizer_lint.py` | `<files...> [--max-bold-list-run 3] [--max-em-dashes 3] [--json]` | Deterministic EN/PT-BR writing gate blocking AI clichés in user-facing docs and PR bodies. |
+| `scripts/git_privacy_hygiene.py` | `audit [--include-history]`, `prune-remotes [--apply]`, `rewrite-history --replace OLD=NEW [--apply]` | Audits personal paths/emails/LAN IPs, prunes merged remote branches, and scrubs commit history safely after creating a `.bundle` backup. |
+| `scripts/release_notes_helper.py` | `verify [--top-n 3]`, `extract [--version <X.Y.Z>]`, `current-version` | Enforces SemVer parity across manifest, `CHANGELOG.md`, `CHANGELOG.pt-BR.md`, and top-3 README releases, and extracts bilingual GitHub Release notes. |
+| `scripts/humanizer_lint.py` | `<files...> [--max-bold-list-run 3] [--max-em-dashes 3] [--json]` | Deterministic EN/PT-BR writing gate blocking AI clichés in user-facing docs, changelogs, and PR bodies. |
 | `scripts/ollama_model_advisor.py` | `[--use-case general\|coding\|reasoning\|all] [--no-docker] [--offline] [--json]` | Recommends local Ollama models within safe RAM/VRAM + OS/Docker headroom. |
 | `scripts/secret_and_merge_guard.py` | Configured automatically in `hooks.json` (`PreToolUse`) | Blocks PR merges/approvals, direct `main`/`master` pushes, raw `--force`/`-f`, and leaked secrets. |
 
@@ -126,18 +130,19 @@ All helper scripts run locally with zero external packages and zero telemetry:
 
 ```text
 dev-factory/
-├── plugin.json                  # Antigravity plugin manifest (v2.1.0)
+├── plugin.json                  # Antigravity plugin manifest
 ├── hooks.json                   # PreToolUse secret and merge guardrail binding
 ├── rules/AGENTS.md              # Global operating laws and lifecycle map
-├── skills/                      # 15 on-demand skills (Stages 00-07, Fast-Track, Prototyping, Legal, Humanizer, Archify, Minimalism, Ollama)
-├── agents/                      # 7 specialized subagents (Prototyper, Backend, Frontend, UX/UI, QA, Security, Legal)
+├── skills/                      # 16 on-demand skills (Stages 00-07, Fast-Track, Prototyping, Release, Legal, Humanizer, Archify, Minimalism, Ollama)
+├── agents/                      # 8 specialized subagents (Prototyper, Release, Backend, Frontend, UX/UI, QA, Security, Legal)
 ├── scripts/                     # Zero-dependency Python 3 stdlib CLIs & hook guardrail
 ├── tests/                       # Cumulative unittest suite covering all scripts and guardrails
-├── templates/                   # Reusable AI-context, sprint, and bilingual README templates
+├── templates/                   # Reusable AI-context, sprint, bilingual README/CHANGELOG, and workflow templates
 ├── docs/
 │   ├── ai-context/              # Dev Factory's own living memory (PRODUCT, ARCHITECTURE, SECURITY, REGRESSION_MATRIX, BACKLOG, DELIVERIES, LESSONS_LEARNED)
 │   └── assets/                  # Publication-grade SVG diagrams for READMEs
-├── .github/workflows/ci.yml     # Free CI: manifest/frontmatter, anti-leak, humanizer lint, link check, unit tests, Gitleaks
+├── .github/workflows/           # Free CI (ci.yml) and post-merge bilingual GitHub Release publisher (release.yml)
+├── CHANGELOG.md                 # English release history (mirrored with CHANGELOG.pt-BR.md)
 ├── LICENSE                      # Official MIT License (Copyright (c) 2026 Lucas Souza)
 ├── LEGAL_NOTICE.md              # Bilingual legal disclaimers, AI responsibility, and LGPD/GDPR privacy notice
 ├── CONTRIBUTING.md              # Maintainer-driven open-source governance and fork validation guide
@@ -153,14 +158,30 @@ Run the full cumulative suite locally (identical to GitHub Actions CI):
 # 1. Cumulative unit test suite
 python3 -m unittest discover -s tests -v
 
-# 2. Automated Humanizer lint gate on user-facing docs
-python3 scripts/humanizer_lint.py README.md README.pt-BR.md docs/ai-context/BACKLOG.md templates/README.md templates/README.pt-BR.md
+# 2. Privacy & local-path anti-leak check
+python3 scripts/git_privacy_hygiene.py audit
 
-# 3. Python syntax check
+# 3. Bilingual changelog & top-3 README release parity check
+python3 scripts/release_notes_helper.py verify --top-n 3
+
+# 4. Automated Humanizer lint gate on user-facing docs
+python3 scripts/humanizer_lint.py README.md README.pt-BR.md CHANGELOG.md CHANGELOG.pt-BR.md docs/ai-context/BACKLOG.md templates/README.md templates/README.pt-BR.md templates/CHANGELOG.md templates/CHANGELOG.pt-BR.md
+
+# 5. Python syntax check
 python3 -m py_compile scripts/*.py tests/*.py
 ```
 
 On Windows PowerShell, replace `python3` with `python` (or `py -3`) if needed.
+
+## Recent Releases
+
+| Version | Date | Highlights |
+| :--- | :--- | :--- |
+| `v2.2.0` | `2026-12-29` | Added mandatory `PUBLIC`/`PRIVATE` repo governance + `scripts/git_privacy_hygiene.py` (`DF-014`), 4-phase Cloudflare-inspired `security-auditor` with Coverage Ledger and Disprove Pass (`DF-015`), and Stage 07 `release-manager` with mirrored `CHANGELOG*.md`, top-3 README summaries, and post-merge `release.yml` (`DF-016`). |
+| `v2.1.0` | `2026-12-18` | Added the `ui-prototyper` subagent, `ui-prototyping` skill, Stage 2.2b Prototype Approval Gate (Checkpoint #1.5), zero-build HTML Review Toolbar, and on-demand winning prototype archival in `docs/ai-context/prototypes/`. |
+| `v2.0.0` | `2026-12-18` | Shipped deterministic `scripts/humanizer_lint.py` (EN/PT-BR), `archify-diagrams` + static zero-JS SVGs, reusable bilingual `templates/README*.md`, MIT `LICENSE`, bilingual `LEGAL_NOTICE*.md`, and hardened CI checks. |
+
+Read the complete release history in [CHANGELOG.md](./CHANGELOG.md).
 
 ## Governance, Privacy & Legal
 

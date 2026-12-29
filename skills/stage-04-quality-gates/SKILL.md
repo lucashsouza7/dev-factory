@@ -1,27 +1,33 @@
 ---
 name: stage-04-quality-gates
 description: >-
-  Dev Factory Stage 04 (Quality Gates: Security, Legal & Spec Diff Review +
-  Mandatory Humanizer, Locale/Timezone & Multi-Language i18n Gate + UX/UI
-  Visual Compliance Gate). Must pass 100% with real evidence before HITL.
+  Dev Factory Stage 04 (Quality Gates: 4-Phase Security, Privacy, Legal & Spec
+  Diff Review + Mandatory Humanizer, Locale/Timezone & Multi-Language i18n Gate
+  + UX/UI Visual Compliance Gate). Must pass 100% with real evidence before HITL.
 ---
 
-# Stage 04 — Quality Gates (Security, Legal, Humanizer, i18n & Visual)
+# Stage 04 — Quality Gates (Security, Privacy, Legal, Humanizer, i18n & Visual)
 
 **Must pass 100% with recorded verification evidence before reaching the user in Stage 05 (HITL).**
 
-## 4.1 Security, Legal & Spec Diff Gate (`security-auditor` + `legal-compliance`)
-Verify against `02_CONTRACT_AND_SECURITY.md` and `docs/ai-context/SECURITY.md`:
-1. **Zero Exposed Secrets:** Scan diff and repo for API keys, tokens, passwords, private keys, or committed `.env` files.
-2. **Input Validation & Injection Safety:** Check SQL/NoSQL injection, XSS, command injection, path traversal, and SSRF on all new/modified entry points.
-3. **Auth & Permissions:** Confirm access controls and least-privilege checks cannot be bypassed.
-4. **Log & Error Hygiene:** Confirm structured logs match the Observability Contract (no stray debug `print`/`console.log`, required fields present) and never leak stack traces, PII, tokens, or secrets.
-5. **Dependencies & Config:** Run free/OSS vulnerability scanners (`pip-audit`, `npm audit`, `gitleaks` if installed) and review container/runtime permissions.
-6. **Spec & Contract Diff Review:** Inspect the branch `git diff` against `02_CONTRACT_AND_SECURITY.md` to confirm zero unintended scope creep, leftover debug code, or dead files.
-7. **Legal & Compliance Gate (`DF-007`):** Re-evaluate the Legal Trigger Matrix in `skills/legal-compliance/SKILL.md` on the final diff.
-   - If zero triggers apply: record `Legal Gate: N/A (no legal triggers)`.
-   - If any trigger applies (new dependencies/SPDX licenses, LGPD/GDPR personal data, API/scraping ToS, copyright/IP, notices): run `skills/legal-compliance/SKILL.md` (or dispatch `legal-compliance` subagent) and record the verdict. **High-risk legal issues require hard escalation to the human PO.**
-8. Append findings and PASS/FAIL status to `docs/sprints/sprint-XX/04_QA_AND_SECURITY_REPORT.md`.
+## 4.1 4-Phase Security, Privacy, Legal & Spec Diff Gate (`security-auditor` + `legal-compliance`, `DF-014` & `DF-015`)
+Execute the structured 4-phase audit against `02_CONTRACT_AND_SECURITY.md` and `docs/ai-context/SECURITY.md`:
+1. **Phase 1 — Reconnaissance & Trust-Boundary Coverage Ledger:**
+   - Check `Repository Visibility` (`PUBLIC` or `PRIVATE`) in `docs/ai-context/SECURITY.md`.
+   - Record a **Coverage Ledger** in `04_QA_AND_SECURITY_REPORT.md` listing `Audited Surfaces / Files` AND `Explicit Coverage Gaps` (any out-of-diff modules, runtime layers, or external systems not audited).
+2. **Phase 2 — Coverage-Led Hunting:**
+   - **Zero Exposed Secrets & Public-Repo Hygiene (`DF-014`):** Scan diff and repo for API keys, tokens, passwords, private keys, or committed `.env` files. When `Repository Visibility: PUBLIC`, run `python3 ~/.gemini/config/plugins/dev-factory/scripts/git_privacy_hygiene.py audit` to verify zero personal local paths (`/Users/<name>`, `/home/<name>`, `C:\Users\<name>`), personal consumer emails, or private LAN IPs, and confirm CI enforces `gitleaks` (`fetch-depth: 0`) with minimal workflow `permissions:`.
+   - **Input Validation & Injection Safety:** Check SQL/NoSQL injection, XSS (including SVG/HTML sinks), command injection (`shell=False`), path traversal, and SSRF on all new/modified entry points.
+   - **Auth & Permissions:** Confirm access controls and least-privilege checks cannot be bypassed.
+   - **Log & Error Hygiene:** Confirm structured logs match the Observability Contract (no stray debug `print`/`console.log`, required fields present) and never leak stack traces, PII, tokens, or secrets.
+   - **Dependencies, Config & Third-Party Agent Skills:** Run free/OSS vulnerability scanners (`pip-audit`, `npm audit`, `gitleaks` if installed), review container/runtime permissions, and audit any added/modified external `.agents/skills/` or MCP files against prompt injection or hidden shell/network calls.
+   - **Spec & Contract Diff Review:** Inspect `git diff` against `02_CONTRACT_AND_SECURITY.md` to confirm zero unintended scope creep, leftover debug code, or dead files.
+3. **Phase 3 — Independent Adversarial Disprove Pass (`DF-015`):**
+   - Challenge every candidate issue by tracing `source -> validation/guard -> sink` to eliminate false positives before reporting (running an isolated verification pass on high-risk or public-repo audits).
+4. **Phase 4 — Strict 3-State Verdicts & Legal Gate (`DF-007` & `DF-015`):**
+   - Classify findings strictly as `confirmed` (with unbroken `file:line` trace + bounded impact + severity), `needs_validation` (unresolved runtime fact, no inflated severity), or `rejected` (disproved).
+   - Re-evaluate the Legal Trigger Matrix in `skills/legal-compliance/SKILL.md` on the final diff (mandatory on `PUBLIC` repos or when touching dependencies/SPDX, LGPD/GDPR PII, API/scraping ToS, IP, or notices). **High-risk legal issues require hard escalation to the human PO.**
+   - Append the complete report and PASS/FAIL verdict to `docs/sprints/sprint-XX/04_QA_AND_SECURITY_REPORT.md`.
 
 *If FAIL:* Return immediately to Stage 03 to fix before continuing.
 
@@ -30,13 +36,14 @@ Load and apply the **`humanizer`** skill (2-pass anti-slop audit) to **every** h
 - Frontend UI labels, headings, empty states, tooltips, onboarding copy.
 - Terminal / CLI output messages and help text.
 - API error and status messages shown to users.
-- `README.md` (English) and `README.pt-BR.md` (Portuguese) updates.
+- `README.md` (English), `README.pt-BR.md` (Portuguese), and `CHANGELOG.md` / `CHANGELOG.pt-BR.md` (if already present).
 - `docs/ai-context/BACKLOG.md` updates.
 
 Run the deterministic Humanizer CLI gate on all user-facing Markdown files before claiming PASS:
 ```bash
 python3 ~/.gemini/config/plugins/dev-factory/scripts/humanizer_lint.py README.md README.pt-BR.md docs/ai-context/BACKLOG.md
 ```
+*(Include `CHANGELOG.md CHANGELOG.pt-BR.md` whenever present in the repository.)*
 
 Verify with real test/code evidence:
 1. **Humanized Copy (Automated + Manual):** `scripts/humanizer_lint.py` exits with code `0` (zero banned AI clichés, artificial contrasts, em-dash overuse, mechanical bold-lead lists, or emoji spam), and UI/CLI/API strings read naturally with intact technical accuracy.
@@ -57,7 +64,7 @@ Verify built screens against `docs/ai-context/DESIGN.md` AND the PO-approved pro
 6. Record Verdict (`PASS`/`FAIL`) in `04_QA_AND_SECURITY_REPORT.md`. If `FAIL`, return to Stage 3.3 before HITL.
 
 ## Exit Gate
-- [ ] Security, Spec Diff & Legal Gate = **PASS** (or Legal `N/A`) recorded in `04_QA_AND_SECURITY_REPORT.md`.
+- [ ] 4-Phase Security, Privacy, Spec Diff & Legal Gate = **PASS** (or Legal `N/A`) with Coverage Ledger and 3-state verdicts recorded in `04_QA_AND_SECURITY_REPORT.md`.
 - [ ] Humanizer, Locale/Timezone & Multi-Language (i18n) Gate = **PASS** with fresh evidence.
 - [ ] UX/UI Visual Compliance Gate = **PASS** (or `N/A` if no UI) recorded in `04_QA_AND_SECURITY_REPORT.md`.
 - [ ] Proceed to **Stage 05 (HITL)**.

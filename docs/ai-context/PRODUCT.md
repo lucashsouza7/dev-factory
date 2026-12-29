@@ -2,24 +2,26 @@
 > Keep current only. Replace obsolete rules instead of appending dead history.
 
 ## Value Proposition
-- **Problem:** Ad-hoc AI coding drifts out of scope, burns tokens re-reading repositories, introduces regressions, ships generic UIs, leaves robotic AI copy in docs, and risks unsafe git/secret actions.
-- **Solution:** A zero-dependency Antigravity plugin enforcing an 8-stage gated lifecycle (`00`–`07`), compact AI-first memory, contract-synced subagents, deterministic local guardrails, and three human-only decision checkpoints.
+- **Problem:** Ad-hoc AI coding drifts out of scope, burns tokens re-reading repositories, introduces regressions, ships generic UIs, leaves robotic AI copy in docs, and risks unsafe git/secret/privacy actions.
+- **Solution:** A zero-dependency Antigravity plugin enforcing an 8-stage gated lifecycle (`00`–`07`), compact AI-first memory, contract-synced subagents, deterministic local guardrails, and human-only decision checkpoints.
 - **Target Users:** Solo developers, technical founders, Product Owners, and engineering teams building living software products with AI coding agents across macOS, Linux, and Windows.
 
-## Current Shipped Capabilities (`v2.1.0`)
-- **8-Stage Gated Lifecycle (`skills/stage-00..07` + `fast-track-hotfix`):** Structured flow from project bootstrap through intake, contracts + interactive UI prototype approval (`Checkpoint #1.5`), multi-agent build, quality gates, guided HITL, context reconciliation, and automated PR/CI monitoring.
-- **7 Specialized Subagents (`agents/`):** `ui-prototyper` (zero-build interactive multi-platform HTML prototypes before coding), `backend-engineer`, `frontend-engineer`, `ux-ui-designer` (multi-platform `DESIGN.md`), `qa-integrator` (living cumulative `REGRESSION_MATRIX.md` & i18n parity), `security-auditor`, and on-demand `legal-compliance`.
+## Current Shipped Capabilities (`v2.2.0`)
+- **8-Stage Gated Lifecycle (`skills/stage-00..07` + `fast-track-hotfix`):** Structured flow from project bootstrap (confirming `PUBLIC`/`PRIVATE` visibility and Release Management opt-in) through intake, contracts + interactive UI prototype approval (`Checkpoint #1.5`), multi-agent build, quality gates, guided HITL, context reconciliation, and Stage 07 release prep + automated PR/CI monitoring.
+- **8 Specialized Subagents (`agents/`):** `ui-prototyper` (zero-build interactive multi-platform HTML prototypes before coding), `release-manager` (Stage 07 SemVer, humanized mirrored `CHANGELOG.md` & `CHANGELOG.pt-BR.md`, and top-3 README summaries), `backend-engineer`, `frontend-engineer`, `ux-ui-designer` (multi-platform `DESIGN.md`), `qa-integrator` (living cumulative `REGRESSION_MATRIX.md` & i18n parity), `security-auditor` (4-phase Trust-Boundary Coverage Ledger, Independent Adversarial Disprove Pass, 3-state verdicts, and Public-Repo Hardening), and on-demand `legal-compliance`.
 - **Automatic Git/PR Preflight & CI Helper (`scripts/github_pr_helper.py`):** Verifies zero open PRs, safely fast-forwards `main`, creates isolated branches, opens PRs automatically, and polls GitHub Actions until 100% green.
-- **Deterministic Humanizer Gate (`skills/humanizer` + `scripts/humanizer_lint.py`):** 2-pass writing protocol plus automated EN/PT-BR linter blocking AI clichés, artificial contrasts, em-dash overuse, mechanical bold-lead lists, and emoji spam.
+- **Public-Repo Privacy Hygiene (`scripts/git_privacy_hygiene.py`):** Scans tracked files and full commit history for local user paths, personal consumer emails, private LAN IPs, and custom terms; prunes merged remote branches; and performs backup-first (`git bundle`) history scrubbing.
+- **Bilingual Release Verification & Post-Merge Publishing (`scripts/release_notes_helper.py` + `.github/workflows/release.yml`):** Enforces SemVer and 1:1 parity across `CHANGELOG.md`, `CHANGELOG.pt-BR.md`, and top-3 README release tables, and publishes bilingual GitHub Releases automatically only after human PR merge.
+- **Deterministic Humanizer Gate (`skills/humanizer` + `scripts/humanizer_lint.py`):** 2-pass writing protocol plus automated EN/PT-BR linter blocking AI clichés, artificial contrasts, em-dash overuse, mechanical bold-lead lists, and emoji spam across READMEs, changelogs, backlog, and PR bodies.
 - **Local Safety Guardrail (`hooks.json` + `scripts/secret_and_merge_guard.py`):** Blocks automated PR merges/approvals, direct pushes to `main`/`master`, unsafe force pushes, sensitive filenames, and 9 secret patterns.
-- **On-Demand Specialists:** `ui-prototyping` (clickable multi-platform prototypes before coding), `legal-compliance` (SPDX/IP/LGPD-GDPR/ToS), `ollama-model-advisor` (RAM/VRAM + OS/Docker headroom), and `archify-diagrams` (MIT-attributed Archify SVG/PNG diagrams with Mermaid fallback).
-- **Public Open-Source Governance:** MIT License (`Lucas Souza`), bilingual legal/LGPD notices (`LEGAL_NOTICE.md` + `LEGAL_NOTICE.pt-BR.md`), Maintainer-Driven `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, reusable pro bilingual README templates, and hardened CI with anti-leak and link integrity gates.
+- **On-Demand Specialists:** `ui-prototyping`, `release-management`, `legal-compliance`, `ollama-model-advisor`, and `archify-diagrams`.
+- **Public Open-Source Governance:** MIT License (`Lucas Souza`), bilingual legal/LGPD notices (`LEGAL_NOTICE.md` + `LEGAL_NOTICE.pt-BR.md`), Maintainer-Driven `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, reusable pro bilingual README/CHANGELOG templates, and hardened CI.
 
 ## Core Business Rules & Invariants
 1. Human-Only Merge: AI agents never merge, approve, or push directly to `main`/`master`.
 2. Zero-Cost & Zero-Dependency Core: Core plugin scripts use Python 3 stdlib only; all recommended tools, scanners, and UI references must be free/open-source.
-3. English-Only Engineering + Bilingual Public Docs: All code, rules, commits, and internal docs are English; public READMEs and legal notices stay synced in EN and PT-BR.
-4. Zero Personal Data / Telemetry: No hardcoded host paths, personal handles, or telemetry anywhere in tracked files.
+3. English-Only Engineering + Bilingual Public Docs: All code, rules, commits, and internal docs are English; public READMEs, changelogs, and legal notices stay synced in EN and PT-BR.
+4. Zero Personal Data / Telemetry: No hardcoded host paths, personal emails, private project names, or telemetry anywhere in tracked files.
 5. Evidence Before Claims: No gate, fix, or release is marked PASS without fresh verification output after the final edit.
 
 ## Explicit Non-Goals
