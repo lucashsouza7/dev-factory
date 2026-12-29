@@ -23,9 +23,9 @@ Keep the project's compressed "source of truth" in `docs/ai-context/` 100% accur
    - Map every shipped change to the exact documentation files it affects.
 2. **Reconcile Present-State Memory (AI-First, English, Replace Obsolete Info):**
    - `docs/ai-context/PRODUCT.md`: Update current capabilities and business rules to match the final branch diff (overwrite outdated rules; no dead history).
-   - `docs/ai-context/ARCHITECTURE.md`: Update folder map, tech stack, active platform surfaces, key entrypoints, data/API boundaries, observability, and locale/i18n/timezone standards.
+   - `docs/ai-context/ARCHITECTURE.md`: Update folder map, tech stack, active platform surfaces, `Release Management` setting, key entrypoints, data/API boundaries, observability, and locale/i18n/timezone standards.
    - `docs/ai-context/DESIGN.md` & `docs/ai-context/prototypes/` (if UI): Sync any finalized visual tokens, component patterns, or new platform surface overrides (`DF-008`). Whenever Stage `2.2b` produced an approved prototype (`DF-013`), archive **ONLY the winning approved prototype** cleanly into `docs/ai-context/prototypes/<surface-or-flow>.html` (verifying zero external tracking scripts, real secrets, or PII), delete rejected draft files from `docs/sprints/sprint-XX/prototypes/`, and update the `## 10. Approved Living Prototypes` index table in `DESIGN.md`.
-   - `docs/ai-context/SECURITY.md`: Update auth model, secrets storage, security controls, and Legal & Compliance baseline (`DF-007`).
+   - `docs/ai-context/SECURITY.md`: Update `Repository Visibility` (`PUBLIC`/`PRIVATE`), auth model, secrets storage, security controls, and Legal & Compliance baseline (`DF-007`).
    - `docs/ai-context/LESSONS_LEARNED.md`: Confirm all Stage 05 HITL bug root causes and lessons are recorded concisely and accurately.
 3. **Reconcile Past-State Ledger & Living Regression Matrix (1:1 Parity):**
    - `docs/ai-context/DELIVERIES.md`: Append a compact entry for Sprint XX reflecting the exact final shipped state (date, branch, shipped features, key files, major decisions).
@@ -34,7 +34,7 @@ Keep the project's compressed "source of truth" in `docs/ai-context/` 100% accur
    - `docs/ai-context/BACKLOG.md`: Mark Sprint XX items as `DONE` (do NOT add unapproved items or reorder remaining items; pass any new text through `humanizer`).
    - `docs/ai-context/AI_PROPOSALS.md`: Consolidate any new ideas/refactors captured during Sprint XX (ready for Stage 01 committee review next cycle).
 5. **Reconcile Professional Bilingual READMEs (`DF-011` + `archify-diagrams` + Mandatory `humanizer_lint.py`):**
-   - Update `README.md` (English, primary) and `README.pt-BR.md` (Portuguese, secondary) to reflect every final user-visible feature, multi-OS Quick Start command, config/env variable, project layout, test/CI command, and license/contributing footer.
+   - Update `README.md` (English, primary) and `README.pt-BR.md` (Portuguese, secondary) to reflect every final user-visible feature, multi-OS Quick Start command, config/env variable, project layout, test/CI command, and license/contributing footer. *(Note: final SemVer bump, `CHANGELOG.md` / `CHANGELOG.pt-BR.md`, and the latest-3 `Recent Releases` / `Versões Recentes` entries are finalized immediately next in **Stage 07** by `release-manager` when `Release Management: ENABLED`.)*
    - Update architecture or workflow diagrams via `skills/archify-diagrams/SKILL.md` (exported SVG/PNG in `docs/assets/` or clean GitHub-native Mermaid fallback) whenever architecture changed.
    - Ensure cross-language links remain intact at the top of both files, apply the 2-pass `humanizer` skill, and run `python3 ~/.gemini/config/plugins/dev-factory/scripts/humanizer_lint.py README.md README.pt-BR.md docs/ai-context/BACKLOG.md` verifying exit code `0`.
 6. **Token Hygiene:**
@@ -46,4 +46,4 @@ Keep the project's compressed "source of truth" in `docs/ai-context/` 100% accur
 - [ ] `REGRESSION_MATRIX.md` has 1:1 coverage for every shipped feature in `DELIVERIES.md`.
 - [ ] If Stage `2.2b` ran, only the winning approved prototype is archived in `docs/ai-context/prototypes/` and indexed in `DESIGN.md` (rejected drafts removed).
 - [ ] `README.md` (EN) and `README.pt-BR.md` (PT-BR) are synced, linked, match `DF-011`, and pass `scripts/humanizer_lint.py` (exit code `0`).
-- [ ] Proceed to **Stage 07 (Git, PR & CI Specialist)**.
+- [ ] Proceed to **Stage 07 (Git, Release Manager, PR & CI Specialist)**.

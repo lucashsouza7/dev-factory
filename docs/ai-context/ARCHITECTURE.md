@@ -1,12 +1,14 @@
 # Dev Factory — Architecture Map (AI-First)
 > Compact map of the plugin repository itself to keep future evolution token-lean.
 
-## Stack (100% Free / Open-Source, Zero External Dependencies)
+## Stack & Governance (100% Free / Open-Source, Zero External Dependencies)
 - **Plugin Host:** Antigravity Plugin System (`plugin.json`, `hooks.json`, `rules/`, `skills/`, `agents/`)
 - **Helper CLIs & Hooks:** Python `3.9+` standard library only (`scripts/*.py`)
 - **Test Runner:** Python `unittest` (`tests/test_*.py`)
 - **Diagrams:** Publication-grade static SVGs in `docs/assets/` + optional `tt-a1i/archify` (MIT) / GitHub-native Mermaid fallback
-- **CI / AppSec:** GitHub Actions (`.github/workflows/ci.yml`) + `gitleaks/gitleaks-action@v2`
+- **CI / AppSec / Releases:** GitHub Actions (`.github/workflows/ci.yml` + `.github/workflows/release.yml`) + `gitleaks/gitleaks-action@v2`
+- **Repository Visibility (`DF-014`):** `PUBLIC` (Public-Repo Hardening active)
+- **Release Management (`DF-016`):** `ENABLED` (mirrored `CHANGELOG.md` + `CHANGELOG.pt-BR.md`, top-3 releases in `README*.md`, `release-manager` at Stage 07, and post-merge `release.yml`)
 
 ## Repository Layout
 ```text
@@ -14,24 +16,26 @@ dev-factory/
 ├── plugin.json                  # Plugin manifest & suggested prompts
 ├── hooks.json                   # PreToolUse hook binding -> scripts/secret_and_merge_guard.py
 ├── rules/AGENTS.md              # Global operating laws
-├── skills/                      # 15 on-demand SKILL.md modules
-├── agents/                      # 7 subagent definitions with explicit tool grants
-├── scripts/                     # github_pr_helper.py, humanizer_lint.py, ollama_model_advisor.py, secret_and_merge_guard.py
+├── skills/                      # 16 on-demand SKILL.md modules
+├── agents/                      # 8 subagent definitions with explicit tool grants
+├── scripts/                     # github_pr_helper, git_privacy_hygiene, release_notes_helper, humanizer_lint, ollama_model_advisor, secret_and_merge_guard
 ├── tests/                       # Cumulative unittest suite (1:1 coverage for scripts/)
-├── templates/                   # Reusable ai-context/, sprint/, and bilingual README templates
+├── templates/                   # Reusable ai-context/, sprint/, github/workflows/, and bilingual README & CHANGELOG templates
+├── CHANGELOG.md                 # English release history (mirrored 1:1 with CHANGELOG.pt-BR.md)
+├── CHANGELOG.pt-BR.md           # Brazilian Portuguese release history
 ├── docs/ai-context/             # Dev Factory's own living memory & REGRESSION_MATRIX.md
 ├── docs/assets/                 # Light/dark-safe static SVG architecture diagrams (zero JS)
-└── .github/workflows/ci.yml     # Automated manifest, anti-leak, humanizer, link, SVG, unittest & Gitleaks CI
+└── .github/workflows/           # ci.yml (validation, privacy, release parity, humanizer, tests, Gitleaks) + release.yml (post-merge GitHub Release)
 ```
 
 ## Key Entrypoints & Boundaries
 - **Manifest Entrypoint:** `plugin.json`
 - **Hook Entrypoint:** `hooks.json` -> `scripts/secret_and_merge_guard.py`
-- **One-Command Cumulative Regression Suite:** `python3 -m unittest discover -s tests -v && python3 scripts/humanizer_lint.py README.md README.pt-BR.md LEGAL_NOTICE.md LEGAL_NOTICE.pt-BR.md CONTRIBUTING.md SECURITY.md docs/ai-context/BACKLOG.md templates/README.md templates/README.pt-BR.md`
+- **One-Command Cumulative Regression Suite:** `python3 -m unittest discover -s tests -v && python3 scripts/git_privacy_hygiene.py audit && python3 scripts/release_notes_helper.py verify --top-n 3 && python3 scripts/humanizer_lint.py README.md README.pt-BR.md CHANGELOG.md CHANGELOG.pt-BR.md LEGAL_NOTICE.md LEGAL_NOTICE.pt-BR.md CONTRIBUTING.md SECURITY.md docs/ai-context/BACKLOG.md templates/README.md templates/README.pt-BR.md templates/CHANGELOG.md templates/CHANGELOG.pt-BR.md`
 
 ## Observability, Privacy & Locale Standard
 - **CLI Output:** Deterministic plain-text human messages by default and `--json` structured output across helper CLIs; zero credential/token logging.
-- **Documentation Language Policy:** English primary across code/rules/skills/agents/internal docs; synced EN + PT-BR for `README*.md`, `templates/README*.md`, and `LEGAL_NOTICE*.md`.
+- **Documentation Language Policy:** English primary across code/rules/skills/agents/internal docs; synced EN + PT-BR for `README*.md`, `CHANGELOG*.md`, `LEGAL_NOTICE*.md`, and their `templates/` counterparts.
 - **Cross-Platform Support:** macOS, Linux, and Windows (`PowerShell` junction or direct clone; `python3` / `python` / `py -3`).
 
 ## Architectural Decisions (ADR Log)
@@ -42,3 +46,5 @@ dev-factory/
 | 2026-12-18 | Option A for `tt-a1i/archify` (wrapper skill + Mermaid fallback) | Preserves zero-dependency plugin core while supporting Archify SVG/HTML output when Node 18+ is available. |
 | 2026-12-18 | Deterministic `scripts/humanizer_lint.py` enforced in CI & Stages 04/06/07 | Mechanical guarantee that AI clichés, em-dash overuse, and bold-list spam never regress in user-facing docs. |
 | 2026-12-18 | Interactive `ui-prototyper` (`Stage 2.2b` HARD STOP) + `docs/ai-context/prototypes/` on-demand archive | Validates real UX ergonomics, performance budgets, and multi-platform layouts in zero-build HTML before coding, keeping only the winning prototype indexed in `DESIGN.md` with zero default token bloat. |
+| 2026-12-29 | Mandatory `PUBLIC`/`PRIVATE` visibility prompt + `git_privacy_hygiene.py` (`DF-014`) & 4-phase Cloudflare-style `security-auditor` (`DF-015`) | Enforces generic PII/path anti-leak hygiene without exposing private project names in CI, adds backup-first commit-history scrubbing, and cuts false positives via Trust-Boundary Coverage Ledgers and Adversarial Disprove validation. |
+| 2026-12-29 | Stage-07-only `release-manager` + 100% mirrored `CHANGELOG.md` & `CHANGELOG.pt-BR.md` + post-merge `release.yml` (`DF-016`) | Ensures SemVer and bilingual release notes reflect 100% of final HITL changes, pass `humanizer_lint.py`, feed each README's top-3 table, and publish GitHub Releases automatically only after human PR merge. |
