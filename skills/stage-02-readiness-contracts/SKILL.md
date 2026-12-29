@@ -20,9 +20,11 @@ description: >-
 
 ### 2.1 Layer, Skills, Regression Impact & DevOps Readiness Audit
 Review **every layer** touched by this sprint (Infra, Data, Backend, Frontend/CLI, UX/UI, AI/Agents, Security, Legal, Docs):
-1. **Skills & Rules Check:** Do we have all needed global + project-local skills (`.agents/skills/`) for this sprint's stack? If a gap exists, propose/add a free/open-source skill or local rule before coding.
+1. **Skills & Rules Check (+ Third-Party Skill Safety):** Do we have all needed global + project-local skills (`.agents/skills/`) for this sprint's stack? If an external skill is proposed, verify its SPDX license (`DF-007`) and audit its files for prompt injection, hidden shell commands, or credential reads (`DF-015`) before installing.
 2. **Zero-Cost Dependency Check:** Any new library/tool must be free/open-source, license-compatible (`DF-007`), and justified by the `ponytail-minimalism` ladder.
-3. **GitHub / CI Evolution Check:** Did this sprint introduce a new language, framework, container, or security requirement? If YES, include updating `.github/workflows/ci.yml` (confirming the **full cumulative regression suite** runs in CI), `.gitignore`, or branch protection recommendations in Stage 3.1.
+3. **GitHub / CI / Release Workflow Check:**
+   - Did this sprint introduce a new language, framework, container, or security requirement? If YES, include updating `.github/workflows/ci.yml` (confirming the **full cumulative regression suite** runs in CI), `.gitignore`, or branch protection recommendations in Stage 3.1.
+   - If `Release Management: ENABLED` in `ARCHITECTURE.md` and `.github/workflows/release.yml` or `CHANGELOG*.md` do not exist yet, schedule initializing them from `templates/` in Stage 3.1.
 4. **Regression Impact Check (`DF-009`):** Inspect `docs/ai-context/REGRESSION_MATRIX.md` and explicitly list every previously shipped `Feature ID` sharing code, schemas, APIs, or UI paths with this sprint. Mark **`Shared Core Paths Changed = YES/NO`** (when `YES`, Stage 05 HITL MUST include an Existing-Flow Smoke Check).
 5. **Local LLM / Ollama Advisor Check (if project uses Ollama):** Run `python3 ~/.gemini/config/plugins/dev-factory/scripts/ollama_model_advisor.py` and record the safe memory budget and balanced model recommendation in `02_CONTRACT_AND_SECURITY.md`.
 6. **Sub-Stage Activation Plan:** Explicitly declare which Stage 03 sub-stages are needed (`3.1 Infra/Data`, `3.2 Backend`, `3.3 Frontend/CLI`, `3.4 Integration`, `3.5 Automated QA`). Skip sub-stages not touched by this sprint.
@@ -53,12 +55,13 @@ Write `docs/sprints/sprint-XX/02_CONTRACT_AND_SECURITY.md` (English, AI-first, u
   - Require UTC ISO-8601 API/storage timestamps and `YYYY-MM-DD HH:MM:SS <TZ>` admin/technical timestamps in the detected local timezone.
 - **Files Touched Map:** Exact files to create or modify (prevents scope creep).
 
-### 2.4 Security & Legal Compliance by Design (`DF-007`)
-- **AppSec Checklist:** Secrets handling, auth/authz checks, input validation, injection/XSS/SSRF risks, privacy/PII/secret redaction in structured logs.
-- **Legal & Compliance Check:** Evaluate the Trigger Matrix in `skills/legal-compliance/SKILL.md`. If ANY trigger fires (new dependencies/SPDX licenses, LGPD/GDPR PII/consent/retention/deletion, third-party API/scraping ToS, copyright/IP, required notices), run `legal-compliance` and record requirements/mitigations in `02_CONTRACT_AND_SECURITY.md` (escalating any high-risk blocker to the PO before coding).
+### 2.4 Security, Visibility Profile & Legal Compliance by Design (`DF-007`, `DF-014` & `DF-015`)
+- **Repository Visibility Profile (`DF-014`):** Confirm `PUBLIC` or `PRIVATE` from `docs/ai-context/SECURITY.md`. When `PUBLIC`, require Public-Repo Hardening (zero personal paths/emails/LAN IPs, full-history secret scanning, minimal workflow permissions, zero real PII in fixtures/prototypes, and mandatory legal notices).
+- **Trust-Boundary & AppSec Checklist (`DF-015`):** Identify new/changed trust boundaries and entrypoints, secrets handling, auth/authz checks, input validation, injection/XSS/SSRF risks, third-party skill safety, and PII/secret redaction in structured logs.
+- **Legal & Compliance Check:** Evaluate the Trigger Matrix in `skills/legal-compliance/SKILL.md`. If ANY trigger fires (new dependencies/SPDX licenses, LGPD/GDPR PII/consent/retention/deletion, third-party API/scraping ToS, copyright/IP, public-repo notices), run `legal-compliance` and record requirements/mitigations in `02_CONTRACT_AND_SECURITY.md` (escalating any high-risk blocker to the PO before coding).
 
 ## Exit Gate
-- [ ] `docs/sprints/sprint-XX/02_CONTRACT_AND_SECURITY.md` exists and is complete.
+- [ ] `docs/sprints/sprint-XX/02_CONTRACT_AND_SECURITY.md` exists and is complete (including `PUBLIC`/`PRIVATE` security profile and trust boundaries).
 - [ ] Readiness Audit, Regression Impact Check (`REGRESSION_MATRIX.md`), and Legal Trigger check completed.
 - [ ] `docs/ai-context/DESIGN.md` created/updated if the sprint touches UI.
 - [ ] **Prototype Approval Gate (Checkpoint #1.5):** `02_PROTOTYPE_REVIEW.md` marked `APPROVED` by the PO (or `N/A` if no new UI screens/surfaces/redesign).

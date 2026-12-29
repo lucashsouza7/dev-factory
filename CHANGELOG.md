@@ -1,0 +1,58 @@
+[English](./CHANGELOG.md) | [Português](./CHANGELOG.pt-BR.md)
+
+# Changelog
+
+All notable changes to `Dev Factory` are documented in this file. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [v2.2.0] - 2026-12-29
+### Added
+- Added mandatory `PUBLIC` vs. `PRIVATE` repository governance in Stages 00 and 01 (`DF-014`), automatically activating the Public-Repo Hardening Profile when a repository is public.
+- Added `scripts/git_privacy_hygiene.py` (with unit tests) for working-tree and commit-history privacy audits, merged remote-branch pruning, and backup-first (`git bundle`) history scrubbing.
+- Added the 8th specialized subagent `agents/release-manager.md`, `skills/release-management/SKILL.md`, `scripts/release_notes_helper.py` (with unit tests), mirrored `CHANGELOG.md` and `CHANGELOG.pt-BR.md`, top-3 release tables in both READMEs, and post-merge `.github/workflows/release.yml` (`DF-016`).
+
+### Security
+- Upgraded `agents/security-auditor.md` and Stages 02.4 and 04.1 (`DF-015`) with 4-phase Trust-Boundary Coverage Ledgers, explicit Coverage Gaps, Independent Adversarial Disprove validation, 3-state verdicts (`confirmed`, `needs_validation`, `rejected`), and third-party skill prompt-injection checks.
+- Removed hardcoded private domain references from `.github/workflows/ci.yml` and enforced generic personal-path, personal-email, and private LAN-IP anti-leak checks with least-privilege workflow `permissions:`.
+
+## [v2.1.0] - 2026-12-18
+### Added
+- Added the `ui-prototyper` subagent and `skills/ui-prototyping/SKILL.md` (`DF-013`) with Stage 2.2b Prototype Approval Gate (Checkpoint #1.5) before Stage 03 production coding.
+- Added zero-build offline clickable HTML prototype rules with a built-in Review Toolbar (variants, active platform viewports, `Default`/`Loading`/`Empty`/`Error`/`Stress` states, and live locale switcher).
+- Added on-demand winning prototype archival under `docs/ai-context/prototypes/` indexed in `DESIGN.md` so raw HTML never bloats default sprint context.
+
+## [v2.0.0] - 2026-12-18
+### Added
+- Added deterministic `scripts/humanizer_lint.py` (EN and PT-BR) with unit tests enforced across Stages 00, 04, 06, 07, Fast-Track, and GitHub Actions CI (`DF-011`).
+- Added `skills/archify-diagrams/SKILL.md`, static zero-JS SVG diagrams in `docs/assets/`, and reusable bilingual `templates/README*.md`.
+- Added MIT `LICENSE`, bilingual `LEGAL_NOTICE.md` and `LEGAL_NOTICE.pt-BR.md` (Brazil/LGPD/GDPR), `CONTRIBUTING.md`, `SECURITY.md`, and `THIRD_PARTY_NOTICES.md`.
+
+### Security
+- Hardened `.github/workflows/ci.yml` with personal-path anti-leak checks, SVG XML zero-script validation, and Markdown link integrity checks.
+
+## [v1.4.0] - 2026-12-18
+### Added
+- Added dual-path `legal-compliance` skill and subagent (`DF-007`), `ux-ui-designer` subagent with multi-platform `DESIGN.md` (`DF-008`), and living `REGRESSION_MATRIX.md` mapped 1:1 to `DELIVERIES.md` (`DF-009`).
+- Added automatic Git and PR preflight in `scripts/github_pr_helper.py` (`DF-010`) and multi-language i18n layout and live-switching QA (`DF-012`).
+- Added `3-Strike Root-Cause Circuit Breaker`, `Verification-Before-Completion`, `Bug-First Red-Green`, optional `Grill-Me` checks, and Stage 4.1 Spec Diff Review.
+
+## [v1.3.0] - 2026-12-16
+### Added
+- Added `scripts/ollama_model_advisor.py` and `skills/ollama-model-advisor/SKILL.md` (`DF-004`) to calculate safe RAM/VRAM and OS/Docker headroom for local Ollama models.
+- Enforced UI locale lock and `YYYY-MM-DD HH:MM:SS <TZ>` local-timezone display formatting (`DF-005`), plus mandatory post-HITL full git diff doc reconciliation in Stage 06 (`DF-006`).
+- Added `create-pr` and `wait-checks` subcommands to `scripts/github_pr_helper.py` so Stage 07 always opens PRs and verifies green CI automatically.
+
+## [v1.2.1] - 2026-12-16
+### Fixed
+- Granted explicit `subagent: true`, `mainAgent: false`, and file/shell `tools:` declarations across all plugin subagents (`DF-003`) with CI frontmatter enforcement.
+
+## [v1.2.0] - 2026-12-16
+### Added
+- Added the structured observability and logging standard (`correlation_id`, log levels, secret redaction, and 1-command local log inspection) across Stages 00–05 and templates (`DF-002`).
+
+## [v1.1.0] - 2026-12-15
+### Security
+- Added `hooks.json` and `scripts/secret_and_merge_guard.py` (`DF-001`) to block automated PR merges/approvals, direct pushes to `main`/`master`, unsafe force pushes, and leaked secrets in staged changes.
+
+## [v1.0.0] - 2026-12-15
+### Added
+- Initial release of `Dev Factory` (`DF-000`) with `rules/AGENTS.md`, gated Stages 00–07, `fast-track-hotfix`, `humanizer`, `ponytail-minimalism`, 4 contract-synced subagents, AI-first context templates, and GitHub Actions CI.

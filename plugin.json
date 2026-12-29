@@ -1,13 +1,14 @@
 {
   "name": "dev-factory",
   "displayName": "Dev Factory",
-  "version": "2.1.0",
-  "description": "Zero-dependency Antigravity plugin for disciplined AI-first software delivery: 8 gated stages (00-07), 7 contract-synced subagents (including interactive UI prototyping approval before coding), automatic Git/PR preflight, living cumulative regression, multi-platform DESIGN.md, deterministic humanizer linter, Archify/Mermaid diagrams, Legal & Compliance reviews, i18n parity QA, and strict human-only PR merges.",
+  "version": "2.2.0",
+  "description": "Zero-dependency Antigravity plugin for disciplined AI-first software delivery: 8 gated stages (00-07), 8 contract-synced subagents (including interactive UI prototyping and bilingual release management), Public/Private repository hardening, 4-phase adversarial security audits, automatic Git/PR preflight, living cumulative regression, multi-platform DESIGN.md, deterministic humanizer linter, Archify/Mermaid diagrams, Legal & Compliance reviews, i18n parity QA, and strict human-only PR merges.",
   "suggestedPrompts": [
     "Run Stage 00 (Bootstrap) for this project using the attached specification",
     "Run Stage 01 (Intake & Backlog) to triage new requests and AI proposals",
     "Start the next approved sprint from BACKLOG.md following Dev Factory stages",
     "Run ui-prototyping to build interactive multi-platform prototypes before coding",
+    "Run release-management to prepare humanized bilingual release notes on this branch",
     "Run a Legal & Compliance review on this feature, dependency, or repository",
     "Use archify-diagrams to generate an architecture diagram for README.md"
   ]
