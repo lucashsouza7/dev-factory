@@ -1,12 +1,19 @@
 # Sprint XX — Contracts, Readiness, Design & Compliance (Stage 02)
 
-## 2.1 Readiness & Regression Impact Audit
+## 2.1 Readiness, Knowledge Discovery & Regression Impact Audit
 - **Layers Touched:** `[ ] Infra/Data  [ ] Backend  [ ] Frontend/CLI  [ ] UX/UI  [ ] Integration  [ ] QA`
-- **Skills / Tools Gap Check (+ Third-Party Skill Safety Audit):** <All present / New free OSS skill audited for license & prompt-injection safety>
+- **Skills / Docs / Free API Discovery (`DF-017` + `DF-018`):** <All present / `upstash/context7` or web docs checked / external `skills.sh` or `public-apis` audited for SPDX license, ToS, and prompt-injection safety>
+- **Optional Critical-Domain TDD (`DF-017`):** `N/A` | `ENABLED -> <list high-risk modules: auth, billing, parsers, state machines, migrations>`
 - **GitHub Actions / Release / `.gitignore` Updates Needed:** <None / Exact updates (confirm cumulative regression suite runs in CI; check release.yml if Release Management is ENABLED)>
 - **Regression Impact Check (`REGRESSION_MATRIX.md`):**
   - **Existing Feature IDs Sharing Code/Schema/UI:** `<None / List IDs from REGRESSION_MATRIX.md>`
   - **Shared Core Paths Changed (triggers Stage 05 HITL Smoke Check)?** `YES` | `NO`
+
+### Multi-Path Architecture Decision Matrix (`DF-017` — omit if no major architectural trade-off)
+| Option (Free / OSS) | Alignment w/ Priority Drivers | Key Trade-Offs & Risks | Verdict |
+| :--- | :--- | :--- | :---: |
+| `<Path A>` | `<High/Med/Low>` | `<concise pros/cons>` | `CHOSEN` |
+| `<Path B>` | `<High/Med/Low>` | `<concise pros/cons>` | `REJECTED` |
 
 ## 2.2 UX/UI Design & Interactive Prototype Gate (`DF-008` + `DF-013`, if UI touched)
 - **`docs/ai-context/DESIGN.md` Status:** `N/A (no UI)` | `CREATED` | `UPDATED` | `UNCHANGED (tokens bound)`

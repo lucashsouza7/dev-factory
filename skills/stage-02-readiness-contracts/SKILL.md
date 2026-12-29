@@ -18,16 +18,23 @@ description: >-
 
 ## Mandatory Sub-Stages
 
-### 2.1 Layer, Skills, Regression Impact & DevOps Readiness Audit
+### 2.1 Layer, Knowledge Discovery, Regression Impact & DevOps Readiness Audit
 Review **every layer** touched by this sprint (Infra, Data, Backend, Frontend/CLI, UX/UI, AI/Agents, Security, Legal, Docs):
-1. **Skills & Rules Check (+ Third-Party Skill Safety):** Do we have all needed global + project-local skills (`.agents/skills/`) for this sprint's stack? If an external skill is proposed, verify its SPDX license (`DF-007`) and audit its files for prompt injection, hidden shell commands, or credential reads (`DF-015`) before installing.
-2. **Zero-Cost Dependency Check:** Any new library/tool must be free/open-source, license-compatible (`DF-007`), and justified by the `ponytail-minimalism` ladder.
-3. **GitHub / CI / Release Workflow Check:**
+1. **Skills, Live Docs & Knowledge Discovery (`DF-017` + `DF-018`):**
+   - Check whether all needed global + project-local skills (`.agents/skills/`) exist for this sprint's stack.
+   - When discovering external skills (`skills.sh`), curated `awesome-*` OSS libraries, free APIs (`public-apis/public-apis`), or live library APIs (`upstash/context7` MCP with graceful `search_web` fallback), follow `skills/knowledge-discovery/SKILL.md`: verify SPDX license & ToS (`DF-007`) and audit external skill files for prompt injection, hidden shell commands, or credential reads (`DF-015`) before adopting.
+2. **Zero-Cost Dependency Check & Multi-Path Architecture Decision Matrix (`DF-017`):**
+   - Any new library/tool must be free/open-source, license-compatible (`DF-007`), and justified by the `ponytail-minimalism` ladder.
+   - For non-trivial architectural choices, score **2–3 viable free/OSS paths** against `docs/ai-context/ARCHITECTURE.md`'s **Project Priority Drivers** in `02_CONTRACT_AND_SECURITY.md` before locking the chosen approach.
+3. **Optional Critical-Domain TDD (`DF-017`):**
+   - If the sprint touches high-risk logic (auth/permissions, billing/ledger, parsers, state machines, cryptography, or destructive data migrations), mark `Critical-Domain TDD: ENABLED` in `02_CONTRACT_AND_SECURITY.md` so Stage 03 writes failing specification tests first (Red-Green-Refactor) for those modules.
+4. **GitHub / CI / Release Workflow & Optional Windows Shell Note (`DF-020`):**
    - Did this sprint introduce a new language, framework, container, or security requirement? If YES, include updating `.github/workflows/ci.yml` (confirming the **full cumulative regression suite** runs in CI), `.gitignore`, or branch protection recommendations in Stage 3.1.
    - If `Release Management: ENABLED` in `ARCHITECTURE.md` and `.github/workflows/release.yml` or `CHANGELOG*.md` do not exist yet, schedule initializing them from `templates/` in Stage 3.1.
-4. **Regression Impact Check (`DF-009`):** Inspect `docs/ai-context/REGRESSION_MATRIX.md` and explicitly list every previously shipped `Feature ID` sharing code, schemas, APIs, or UI paths with this sprint. Mark **`Shared Core Paths Changed = YES/NO`** (when `YES`, Stage 05 HITL MUST include an Existing-Flow Smoke Check).
-5. **Local LLM / Ollama Advisor Check (if project uses Ollama):** Run `python3 ~/.gemini/config/plugins/dev-factory/scripts/ollama_model_advisor.py` and record the safe memory budget and balanced model recommendation in `02_CONTRACT_AND_SECURITY.md`.
-6. **Sub-Stage Activation Plan:** Explicitly declare which Stage 03 sub-stages are needed (`3.1 Infra/Data`, `3.2 Backend`, `3.3 Frontend/CLI`, `3.4 Integration`, `3.5 Automated QA`). Skip sub-stages not touched by this sprint.
+   - **Optional Windows Shell Acceleration (`DF-020`):** On Windows workstations experiencing slow POSIX-style shell startup, developers may optionally evaluate `QwinkleTee/fastsh` after verifying its official release **SHA-256 checksum** (`Get-FileHash <file> -Algorithm SHA256`). **Security Warning:** Always keep `git` and `gh` commands routed through the standard shell/hook path so `hooks.json` (`scripts/secret_and_merge_guard.py`) guardrails remain 100% active.
+5. **Regression Impact Check (`DF-009`):** Inspect `docs/ai-context/REGRESSION_MATRIX.md` and explicitly list every previously shipped `Feature ID` sharing code, schemas, APIs, or UI paths with this sprint. Mark **`Shared Core Paths Changed = YES/NO`** (when `YES`, Stage 05 HITL MUST include an Existing-Flow Smoke Check).
+6. **Local LLM / Ollama Advisor Check (if project uses Ollama):** Run `python3 ~/.gemini/config/plugins/dev-factory/scripts/ollama_model_advisor.py` and record the safe memory budget and balanced model recommendation in `02_CONTRACT_AND_SECURITY.md`.
+7. **Sub-Stage Activation Plan:** Explicitly declare which Stage 03 sub-stages are needed (`3.1 Infra/Data`, `3.2 Backend`, `3.3 Frontend/CLI`, `3.4 Integration`, `3.5 Automated QA`). Skip sub-stages not touched by this sprint.
 
 ### 2.2a UX/UI Design Contract & Multi-Platform `DESIGN.md` (`DF-008`, only if sprint adds/changes UI)
 Engage `ux-ui-designer` to prevent generic AI-looking interfaces:
