@@ -1,0 +1,40 @@
+name: Dev Factory Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify and extract bilingual release notes
+        id: meta
+        run: |
+          VERSION="$(python3 scripts/release_notes_helper.py current-version)"
+          python3 scripts/release_notes_helper.py verify --version "$VERSION" --top-n 3
+          python3 scripts/humanizer_lint.py CHANGELOG.md CHANGELOG.pt-BR.md README.md README.pt-BR.md
+          python3 scripts/release_notes_helper.py extract --version "$VERSION" --output /tmp/release_notes.md
+          echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release if not already published
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          if gh release view "$TAG" >/dev/null 2>&1 || git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "Release or tag $TAG already exists; skipping."
+            exit 0
+          fi
+          gh release create "$TAG" \
+            --target "${{ github.sha }}" \
+            --title "Dev Factory $TAG" \
+            --notes-file /tmp/release_notes.md

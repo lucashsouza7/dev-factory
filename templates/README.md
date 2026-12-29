@@ -53,7 +53,7 @@ cd <repo>
 ## Configuration
 
 | Variable | Required | Default | Purpose |
-| :--- | :---: | :--- | :--- |
+| :--- | :--- | :--- | :--- |
 | `<ENV_VAR_NAME>` | No | `<default>` | <What it controls> |
 
 ## Project Layout
@@ -63,7 +63,8 @@ cd <repo>
 ├── docs/ai-context/   # AI-first project memory and regression matrix
 ├── src/               # Application source code
 ├── tests/             # Unit, integration, and cumulative regression tests
-└── .github/workflows/ # Free/open-source GitHub Actions CI
+├── CHANGELOG.md       # English release history (when Release Management is enabled)
+└── .github/workflows/ # Free/open-source GitHub Actions CI and optional release workflow
 ```
 
 ## Testing & Local CI
@@ -75,6 +76,15 @@ cd <repo>
 # Run linter / static checks
 <exact lint command>
 ```
+
+## Recent Releases
+
+<!-- Remove this section if Release Management is DISABLED for this project -->
+| Version | Date | Highlights |
+| :--- | :--- | :--- |
+| `v0.1.0` | `YYYY-MM-DD` | Initial project setup generated with Dev Factory Stage 00. |
+
+Full version history is available in [CHANGELOG.md](./CHANGELOG.md).
 
 ## Contributing & License
 
