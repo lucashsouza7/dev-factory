@@ -6,14 +6,19 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   validate-plugin:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate plugin, docs, links, SVG safety & anti-leak
+      - name: Validate plugin, docs, links & SVG safety
         run: |
           python3 - <<'EOF'
           import json
@@ -31,14 +36,20 @@ jobs:
               "rules/AGENTS.md",
               "README.md",
               "README.pt-BR.md",
+              "CHANGELOG.md",
+              "CHANGELOG.pt-BR.md",
               "LICENSE",
               "LEGAL_NOTICE.md",
               "LEGAL_NOTICE.pt-BR.md",
               "CONTRIBUTING.md",
               "SECURITY.md",
               "THIRD_PARTY_NOTICES.md",
+              ".github/workflows/release.yml",
               "templates/README.md",
               "templates/README.pt-BR.md",
+              "templates/CHANGELOG.md",
+              "templates/CHANGELOG.pt-BR.md",
+              "templates/github/workflows/release.yml",
               "templates/sprint/02_PROTOTYPE_REVIEW.md",
               "docs/ai-context/PRODUCT.md",
               "docs/ai-context/ARCHITECTURE.md",
@@ -59,6 +70,12 @@ jobs:
               first_line = (root / doc).read_text(encoding="utf-8").splitlines()[0]
               assert "[English](./LEGAL_NOTICE.md)" in first_line and "[Português](./LEGAL_NOTICE.pt-BR.md)" in first_line, (
                   f"{doc} missing bilingual legal cross-links on line 1"
+              )
+
+          for doc in ("CHANGELOG.md", "CHANGELOG.pt-BR.md", "templates/CHANGELOG.md", "templates/CHANGELOG.pt-BR.md"):
+              first_line = (root / doc).read_text(encoding="utf-8").splitlines()[0]
+              assert "[English](./CHANGELOG.md)" in first_line and "[Português](./CHANGELOG.pt-BR.md)" in first_line, (
+                  f"{doc} missing bilingual changelog cross-links on line 1"
               )
 
           # Validate skills frontmatter
@@ -92,7 +109,17 @@ jobs:
 
           # Validate relative markdown links in public root docs
           rel_link_re = re.compile(r"\]\(\./([^)#\s]+)")
-          for doc in ("README.md", "README.pt-BR.md", "LEGAL_NOTICE.md", "LEGAL_NOTICE.pt-BR.md", "CONTRIBUTING.md", "SECURITY.md", "THIRD_PARTY_NOTICES.md"):
+          for doc in (
+              "README.md",
+              "README.pt-BR.md",
+              "CHANGELOG.md",
+              "CHANGELOG.pt-BR.md",
+              "LEGAL_NOTICE.md",
+              "LEGAL_NOTICE.pt-BR.md",
+              "CONTRIBUTING.md",
+              "SECURITY.md",
+              "THIRD_PARTY_NOTICES.md",
+          ):
               content = (root / doc).read_text(encoding="utf-8")
               for target in rel_link_re.findall(content):
                   assert (root / target).exists(), f"Broken relative link in {doc}: ./{target}"
@@ -106,37 +133,28 @@ jobs:
               lowered = raw_svg.lower()
               assert "<script" not in lowered and "javascript:" not in lowered, f"Unsafe script content in {svg}"
 
-          # Anti-leak privacy & banned-reference check across all text files
-          personal_path_patterns = (
-              re.compile(r"/Users/(?!\.\.\.|<)[A-Za-z0-9._-]+"),
-              re.compile(r"/home/(?!\.\.\.|<)[A-Za-z0-9._-]+"),
-              re.compile(r"C:\\Users\\(?!\.\.\.|<)[A-Za-z0-9._-]+", re.IGNORECASE),
-              re.compile(r"fronteira" + r"\.ai", re.IGNORECASE),
-          )
-          for path in sorted(root.rglob("*")):
-              if not path.is_file() or ".git" in path.parts or path.as_posix() == ".github/workflows/ci.yml":
-                  continue
-              if path.suffix.lower() not in {".md", ".py", ".json", ".yml", ".yaml", ".svg", ".txt", ""}:
-                  continue
-              text = path.read_text(encoding="utf-8", errors="ignore")
-              for pat in personal_path_patterns:
-                  m = pat.search(text)
-                  assert m is None, f"Privacy/banned leak detected in {path}: {m.group(0)}"
-
           print(
               f"Validated plugin.json ({manifest['version']}), hooks.json, "
-              f"{len(skills)} skills, {len(agents)} agents, {len(svgs)} SVGs, links, and anti-leak checks."
+              f"{len(skills)} skills, {len(agents)} agents, {len(svgs)} SVGs, and doc links."
           )
           EOF
+
+      - name: Run privacy & local-path anti-leak gate
+        run: python3 scripts/git_privacy_hygiene.py audit
+
+      - name: Verify mirrored bilingual changelogs & README release parity
+        run: python3 scripts/release_notes_helper.py verify --top-n 3
 
       - name: Run automated Humanizer lint gate
         run: >-
           python3 scripts/humanizer_lint.py
           README.md README.pt-BR.md
+          CHANGELOG.md CHANGELOG.pt-BR.md
           LEGAL_NOTICE.md LEGAL_NOTICE.pt-BR.md
           CONTRIBUTING.md SECURITY.md
           docs/ai-context/BACKLOG.md
           templates/README.md templates/README.pt-BR.md
+          templates/CHANGELOG.md templates/CHANGELOG.pt-BR.md
 
       - name: Run cumulative unit test suite
         run: python3 -m unittest discover -s tests -v
