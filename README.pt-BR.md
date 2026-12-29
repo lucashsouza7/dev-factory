@@ -2,7 +2,7 @@
 
 # Dev Factory
 
-![Versão](https://img.shields.io/badge/version-1.0.0-0F172A)
+![Versão](https://img.shields.io/badge/version-1.0.1-0F172A)
 ![Licença: MIT](https://img.shields.io/badge/License-MIT-15803D)
 ![Python: 3.9+ stdlib](https://img.shields.io/badge/Python-3.9%2B%20stdlib-2563EB)
 ![CI: GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF)
@@ -181,9 +181,9 @@ No Windows PowerShell, use `python` (ou `py -3`) no lugar de `python3` se necess
 
 | Versão | Data | Destaques |
 | :--- | :--- | :--- |
+| `v1.0.1` | `2026-12-29` | Corrigido o corte de texto no card `FAST-TRACK` em `docs/assets/workflow-pipeline.svg`, adicionado o linter zero-dependência `scripts/svg_layout_lint.py` (+ testes) no CI e instituída a verificação visual obrigatória ("Visual Eyes") na Etapa 4.3, `archify-diagrams` e `ux-ui-designer`. |
 | `v1.0.0` | `2026-12-29` | Primeira versão pública estável: adicionados `knowledge-discovery` (`skills.sh`, `awesome-*`, `public-apis`), Priority Drivers + matrizes de decisão na Etapa 02, TDD opcional em domínios críticos e Session Handoffs (`DF-017`); busca opcional no Context7, disciplina de saída MIT e passo `Reflect` na Etapa 06 (`DF-018`); revisão UX/UI em 9 passagens (CC BY 4.0) + `Name the Default -> Anchor -> Pivot` + `agent-browser` opcional (`DF-019`); e nota opcional de `fastsh` no Windows com SHA-256 e aviso de hooks (`DF-020`). |
 | `v0.8.0` | `2026-12-29` | Adicionadas governança obrigatória `PUBLIC`/`PRIVATE` + `scripts/git_privacy_hygiene.py` (`DF-014`), `security-auditor` em 4 fases com Coverage Ledger e Refutação (`DF-015`) e `release-manager` na Etapa 07 com `CHANGELOG*.md` espelhados, últimos 3 releases nos READMEs e `release.yml` pós-merge (`DF-016`). |
-| `v0.7.0` | `2026-12-18` | Adicionados o subagente `ui-prototyper`, a skill `ui-prototyping`, o Portão de Aprovação de Protótipo na Etapa 2.2b (Checkpoint #1.5), Barra de Revisão HTML zero-build e arquivamento sob demanda do protótipo vencedor em `docs/ai-context/prototypes/`. |
 
 Consulte o histórico completo em [CHANGELOG.pt-BR.md](./CHANGELOG.pt-BR.md).
 
