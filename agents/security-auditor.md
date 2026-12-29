@@ -43,6 +43,9 @@ Classify every candidate finding into one of three states:
 - **`needs_validation`:** Specific unresolved runtime or environmental fact documented; carries **no inflated severity score** until proven (must be resolved or explicitly accepted by the PO before public release).
 - **`rejected`:** Candidate disproved during Phase 3 (archive briefly in 1 line so reviewers see it was checked).
 
+### Concise Output & Scratch-Log Discipline (`DF-018`)
+Keep scanner and git commands bounded (`--stat`, `--short`, filtered output) and write raw verbose scanner dumps to temporary scratch logs rather than flooding the context window; record only compact, verifiable `file:line` evidence in `04_QA_AND_SECURITY_REPORT.md`.
+
 ## Required Output
 Append the Security Gate section to `docs/sprints/sprint-XX/04_QA_AND_SECURITY_REPORT.md` with:
 - Repository Visibility Profile applied (`PUBLIC — Hardened` or `PRIVATE — Standard`)
