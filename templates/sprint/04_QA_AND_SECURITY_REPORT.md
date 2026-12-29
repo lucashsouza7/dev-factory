@@ -10,18 +10,26 @@
 | :--- | :--- | :---: | :--- |
 | `<BL-XXX>` | `<test path / command>` | `PASS` | `<concise verification>` |
 
-## Security, Legal & Spec Diff Gate (Stage 4.1)
-- **Security Gate Verdict (`security-auditor`):** `PASS` | `FAIL`
-- **Security Checks Run:** Secrets scan, OWASP review, Auth/Permissions, Log redaction, Free dependency audit.
+## 4-Phase Security, Privacy, Legal & Spec Diff Gate (Stage 4.1 — `security-auditor`)
+- **Repository Visibility Profile (`DF-014`):** `PUBLIC — Hardened` | `PRIVATE — Standard`
+- **Security Gate Verdict (`DF-015`):** `PASS` | `FAIL`
 - **Spec & Contract Diff Review (`git diff` vs. `02_CONTRACT_AND_SECURITY.md`):** `PASS` | `FAIL` *(zero scope drift or dead code)*
+- **Trust-Boundary Coverage Ledger:**
+  - **Audited Surfaces & Files:** `<exact endpoints, scripts, configs, skills inspected>`
+  - **Explicit Coverage Gaps:** `<out-of-diff modules, external systems, or runtime assumptions not audited>`
+- **Adversarial Verification Findings (3-State Verdicts):**
+  - **`confirmed`:** `<None | Severity + file:line source->sink trace + fix>`
+  - **`needs_validation`:** `<None | Unresolved runtime assumption (no severity score until proven)>`
+  - **`rejected`:** `<None | Disproved candidate(s) and why>`
+- **Security & Privacy Scanners Executed:** `<e.g., gitleaks, git_privacy_hygiene.py audit, pip-audit/npm audit>`
 - **Legal & Compliance Verdict (`DF-007`):** `N/A (no triggers)` | `PASS` | `PASS WITH NOTES` | `ESCALATE TO PO` | `FAIL`
-  - **Triggers Evaluated:** `<None / licenses, PII, ToS, IP, notices>`
+  - **Triggers Evaluated:** `<None / licenses, PII, ToS, IP, public notices>`
   - **Findings:** `<None / List by severity — preventive check only, not formal legal advice>`
 
 ## Humanizer, Locale/Timezone & Multi-Language (i18n) Gate (Stage 4.2)
 - **Humanizer Verdict:** `PASS` | `FAIL`
 - **Automated Linter (`scripts/humanizer_lint.py`):** `<exact command>` -> `EXIT 0 (0 findings)`
-- **Surfaces Checked:** `[ ] Frontend UI  [ ] CLI/Terminal  [ ] API Messages  [ ] README (EN/PT-BR)  [ ] BACKLOG.md`
+- **Surfaces Checked:** `[ ] Frontend UI  [ ] CLI/Terminal  [ ] API Messages  [ ] README (EN/PT-BR)  [ ] CHANGELOG (EN/PT-BR)  [ ] BACKLOG.md`
 - **Locale, Date/Time & Timezone Verdict (`DF-005`):** `PASS` | `FAIL` | `N/A`
   - `[ ] Zero mixed-language UI/date outputs  [ ] Explicit locale passed to formatters  [ ] Admin/technical timestamps use YYYY-MM-DD HH:MM:SS <TZ> in detected local timezone  [ ] Automated tests passing`
 - **Multi-Language (i18n) Parity Verdict (`DF-012`):** `PASS` | `FAIL` | `N/A (single-language)`

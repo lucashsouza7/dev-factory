@@ -2,8 +2,8 @@
 
 ## 2.1 Readiness & Regression Impact Audit
 - **Layers Touched:** `[ ] Infra/Data  [ ] Backend  [ ] Frontend/CLI  [ ] UX/UI  [ ] Integration  [ ] QA`
-- **Skills / Tools Gap Check:** <All present / New free OSS skill or tool added>
-- **GitHub Actions / `.gitignore` Updates Needed:** <None / Exact updates (confirm cumulative regression suite runs in CI)>
+- **Skills / Tools Gap Check (+ Third-Party Skill Safety Audit):** <All present / New free OSS skill audited for license & prompt-injection safety>
+- **GitHub Actions / Release / `.gitignore` Updates Needed:** <None / Exact updates (confirm cumulative regression suite runs in CI; check release.yml if Release Management is ENABLED)>
 - **Regression Impact Check (`REGRESSION_MATRIX.md`):**
   - **Existing Feature IDs Sharing Code/Schema/UI:** `<None / List IDs from REGRESSION_MATRIX.md>`
   - **Shared Core Paths Changed (triggers Stage 05 HITL Smoke Check)?** `YES` | `NO`
@@ -29,10 +29,13 @@
 - **Local LLM / Ollama Model (if applicable):** `<Host safe memory budget after OS+Docker headroom + recommended balanced model>`
 - **Files to Create / Modify:** `<Exact file paths>`
 
-## 2.4 Security & Legal Compliance by Design (`DF-007`)
-- [ ] Secrets handling verified (no hardcoded keys / `.env` leaks)
+## 2.4 Security, Visibility Profile & Legal Compliance by Design (`DF-007`, `DF-014` & `DF-015`)
+- **Repository Visibility Profile:** `PUBLIC (Hardened)` | `PRIVATE (Standard)`
+- **Trust Boundaries & Entrypoints Touched:** `<List HTTP/CLI/file/subprocess/skill boundaries>`
+- [ ] Secrets & privacy hygiene verified (no hardcoded keys / `.env` leaks; zero local paths/personal emails/real PII when `PUBLIC`)
 - [ ] Input validation & injection defenses specified
 - [ ] Auth / access control boundaries specified
+- [ ] Third-party agent skills / MCP configs audited against prompt injection & unauthorized execution (if applicable)
 - [ ] Structured log & error redaction verified (no secrets, PII, tokens, or raw stack traces)
 - [ ] **Legal Triggers Evaluated (`skills/legal-compliance/SKILL.md`):** `N/A (no triggers)` | `TRIGGERED -> checks below`
   - [ ] Open-source license compatibility (SPDX) & attribution verified
