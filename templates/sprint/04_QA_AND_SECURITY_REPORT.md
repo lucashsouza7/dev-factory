@@ -38,10 +38,15 @@
   - `[ ] Core interactive flows & live language switching verified identically across every supported locale`
 
 ## UX/UI Visual Compliance Gate (Stage 4.3 — `ux-ui-designer`)
-- **Visual Compliance Verdict (`DF-008` + `DF-013`):** `PASS` | `FAIL` | `N/A (no UI)`
-- **Checks Verified against `docs/ai-context/DESIGN.md` & `02_PROTOTYPE_REVIEW.md`:**
-  - `[ ] 100% color, typography, spacing, and radius tokens match DESIGN.md`
-  - `[ ] Built flows, skeletons (CLS=0), perceived performance, and layouts match approved prototype (or N/A)`
-  - `[ ] Zero generic AI-slop patterns (cliché gradients, low-contrast cards, emoji icons)`
-  - `[ ] All interactive states present (default, hover, focus-visible, disabled, loading, empty, error)`
-  - `[ ] WCAG AA contrast, keyboard navigation, and active platform surface constraints verified`
+- **Visual Compliance Verdict (`DF-008` + `DF-013` + `DF-019`):** `PASS` | `FAIL` | `N/A (no UI)`
+- **Optional CLI Visual QA (`vercel-labs/agent-browser`):** `EXECUTED (375px/768px/1280px+)` | `N/A (not installed — verified via CSS/tokens + UI tests)`
+- **Ordered 9-Pass UI Review Sequence (against `docs/ai-context/DESIGN.md` & `02_PROTOTYPE_REVIEW.md`):**
+  - `[ ] 1. Information Hierarchy & Focal Point`
+  - `[ ] 2. Layout, Grid, Spacing Rhythm & Multi-Platform Surface Compliance`
+  - `[ ] 3. Typography & Readability (100% DESIGN.md scale)`
+  - `[ ] 4. Color, Surface Roles & WCAG AA Contrast (>= 4.5:1)`
+  - `[ ] 5. Interactive States (default/hover/focus-visible/disabled/loading/empty/error) & Perceived Performance`
+  - `[ ] 6. Copy, Microcopy & Humanizer Alignment (zero Lorem Ipsum / AI clichés)`
+  - `[ ] 7. Responsive & Longest-Locale Resilience (375px / 768px / 1280px+)`
+  - `[ ] 8. Accessibility & Keyboard Ergonomics (Tab/Enter/Esc, touch targets)`
+  - `[ ] 9. Structural Anti-Slop & Hardening (no generic AI clichés, CLS=0 skeletons, GPU-only reduced-motion)`

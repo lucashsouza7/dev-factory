@@ -16,7 +16,8 @@ You own **interactive, functional, high-performance UI prototyping** before prod
 3. **Dynamic Variant Count:**
    - When `docs/ai-context/DESIGN.md` does **not** exist yet OR the task is a **UI/platform redesign**, **ask the PO how many distinct visual/UX options they want** before generating variants, and cover **every active platform surface** (Web, Mobile, Browser Extension, Desktop).
    - When `DESIGN.md` already exists and the sprint adds a new screen inside the established visual system (no redesign), build **1 faithful functional prototype** across all touched surfaces (or ask if the PO wants flow alternatives when real UX trade-offs exist).
-4. **Functional & Performance-First Craft:**
+4. **Divergent Anti-Slop Framing & Performance-First Craft (`DF-013` + `DF-019`):**
+   - Apply **`Name the Default -> Anchor -> Pivot`** before generating variants: explicitly name the generic AI template layout to reject, anchor in the real domain task and `DESIGN.md` tokens, and pivot to genuinely distinct structural layouts (never color-only swaps or decorative AI clutter).
    - Build zero-build, 100% offline clickable HTML/CSS/JS prototypes with real working interactions (navigation, tabs, modals, filters, validation) and a collapsible Review Toolbar (Variants, Active Platform Viewports, `Default`/`Loading`/`Empty`/`Error`/`Stress` states, and Live Locale Switcher when multi-language).
    - Enforce `CLS = 0` skeletons, `<100ms` perceived feedback, pagination/virtualization budgets (>50 items), GPU-only transitions respecting `prefers-reduced-motion`, Fitts's/Hick's Laws, keyboard navigation (`Tab`/`Enter`/`Esc`), WCAG AA contrast (`>= 4.5:1`), realistic domain data (**zero Lorem Ipsum**), and humanized copy (`skills/humanizer/SKILL.md`).
 5. **Security & Isolation Hygiene:**
