@@ -4,6 +4,16 @@
 
 All notable changes to `Dev Factory` are documented in this file. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.3.0] - 2026-12-29
+### Added
+- Added `skills/knowledge-discovery/SKILL.md` (`DF-017`) for safe on-demand discovery of `skills.sh` packages (behind `DF-015` prompt-injection and `DF-007` SPDX license gates), curated `awesome-*` language lists, and free APIs from `public-apis/public-apis` (with Terms of Service checks).
+- Added Project Priority Drivers in `templates/ai-context/ARCHITECTURE.md`, Stage 02 Multi-Path Architecture Decision Matrices, optional critical-domain TDD, and compact cross-session handoffs via `templates/sprint/SESSION_HANDOFF.md` (`DF-017`).
+- Added optional `upstash/context7` live library documentation lookups with graceful web fallback, 100% MIT concise tool-output and scratch-log discipline across subagents (zero ELv2 code), and a Stage 06 Hindsight `Reflect` pass that promotes recurring lessons into permanent architectural invariants (`DF-018`).
+- Documented `QwinkleTee/fastsh` as an optional Windows shell acceleration tool in `README.md`, `README.pt-BR.md`, and Stage 02.1, including mandatory SHA-256 checksum verification and a warning to keep `git` and `gh` routed through `hooks.json` (`DF-020`).
+
+### Changed
+- Refined `agents/ux-ui-designer.md`, `agents/ui-prototyper.md`, `skills/ui-prototyping/SKILL.md`, Stage 4.3, and `templates/sprint/04_QA_AND_SECURITY_REPORT.md` (`DF-019`) with `Name the Default -> Anchor -> Pivot` divergent framing, an ordered 9-pass UI review sequence (CC BY 4.0 attributed in `THIRD_PARTY_NOTICES.md`), structural anti-slop hardening, and optional CLI visual QA via `vercel-labs/agent-browser`.
+
 ## [v2.2.0] - 2026-12-29
 ### Added
 - Added mandatory `PUBLIC` vs. `PRIVATE` repository governance in Stages 00 and 01 (`DF-014`), automatically activating the Public-Repo Hardening Profile when a repository is public.

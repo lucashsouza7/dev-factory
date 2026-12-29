@@ -4,6 +4,16 @@
 
 Todas as mudanças relevantes do `Dev Factory` são documentadas neste arquivo. O formato segue o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/spec/v2.0.0.html).
 
+## [v2.3.0] - 2026-12-29
+### Adicionado
+- Adicionada a skill `skills/knowledge-discovery/SKILL.md` (`DF-017`) para descoberta segura sob demanda de pacotes em `skills.sh` (atrás dos portões `DF-015` contra prompt injection e `DF-007` de licença SPDX), listas curadas `awesome-*` e APIs gratuitas em `public-apis/public-apis` (com checagem de Termos de Uso).
+- Adicionados Project Priority Drivers em `templates/ai-context/ARCHITECTURE.md`, matrizes de decisão arquitetural multicaminho na Etapa 02, TDD opcional para domínios críticos e handoffs compactos entre sessões com `templates/sprint/SESSION_HANDOFF.md` (`DF-017`).
+- Adicionada busca opcional de documentação viva via `upstash/context7` com fallback automático para busca web, disciplina concisa de saída e scratch-logs nos subagentes (100% MIT, zero código ELv2) e o passo Hindsight `Reflect` na Etapa 06 para consolidar lições recorrentes em invariantes arquiteturais permanentes (`DF-018`).
+- Documentado o `QwinkleTee/fastsh` como aceleração opcional de shell no Windows em `README.md`, `README.pt-BR.md` e Etapa 02.1, incluindo verificação obrigatória de checksum SHA-256 e aviso para manter `git` e `gh` roteados pelo `hooks.json` (`DF-020`).
+
+### Alterado
+- Evoluídos `agents/ux-ui-designer.md`, `agents/ui-prototyper.md`, `skills/ui-prototyping/SKILL.md`, Etapa 4.3 e `templates/sprint/04_QA_AND_SECURITY_REPORT.md` (`DF-019`) com enquadramento divergente `Name the Default -> Anchor -> Pivot`, sequência ordenada de revisão de UI em 9 passagens (atribuição CC BY 4.0 em `THIRD_PARTY_NOTICES.md`), endurecimento anti-slop estrutural e QA visual opcional por CLI via `vercel-labs/agent-browser`.
+
 ## [v2.2.0] - 2026-12-29
 ### Adicionado
 - Adicionada pergunta obrigatória de visibilidade do repositório (`PUBLIC` ou `PRIVATE`) nas Etapas 00 e 01 (`DF-014`), ativando automaticamente o perfil de endurecimento para repositórios públicos.

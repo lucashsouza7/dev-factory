@@ -10,13 +10,25 @@
 - **Repository Visibility (`DF-014`):** `PUBLIC` (Public-Repo Hardening active)
 - **Release Management (`DF-016`):** `ENABLED` (mirrored `CHANGELOG.md` + `CHANGELOG.pt-BR.md`, top-3 releases in `README*.md`, `release-manager` at Stage 07, and post-merge `release.yml`)
 
+## Project Priority Drivers (`DF-017`)
+1. **Zero-Cost & Zero-Dependency Core:** Python 3 stdlib only; no paid SaaS or mandatory third-party binaries.
+2. **Security, Privacy & Human Control:** Human-only merge, local PreToolUse hooks, Public-Repo Hardening, and gated external discovery.
+3. **Low Token Overhead & High Signal:** Compact AI-first memory, bounded tool outputs, and on-demand skill loading.
+4. **Cross-Platform Ergonomics:** Works cleanly on macOS, Linux, and Windows PowerShell.
+
+## Architectural Invariants (`DF-018` — Promoted via Stage 06 `Reflect`)
+- Every GitHub Actions job running `gitleaks-action@v2` MUST declare explicit `permissions: { contents: read, pull-requests: read }`.
+- Stage 07 MUST open the PR and wait for 100% green CI automatically (falling back to `scripts/github_pr_helper.py` when `gh` is absent) before Checkpoint #3.
+- Every user-facing Markdown surface MUST pass deterministic `scripts/humanizer_lint.py` (exit code `0`) locally and in CI.
+- All subprocess invocations across `scripts/` MUST use argument lists with `shell=False` and zero credential logging.
+
 ## Repository Layout
 ```text
 dev-factory/
 ├── plugin.json                  # Plugin manifest & suggested prompts
 ├── hooks.json                   # PreToolUse hook binding -> scripts/secret_and_merge_guard.py
 ├── rules/AGENTS.md              # Global operating laws
-├── skills/                      # 16 on-demand SKILL.md modules
+├── skills/                      # 17 on-demand SKILL.md modules
 ├── agents/                      # 8 subagent definitions with explicit tool grants
 ├── scripts/                     # github_pr_helper, git_privacy_hygiene, release_notes_helper, humanizer_lint, ollama_model_advisor, secret_and_merge_guard
 ├── tests/                       # Cumulative unittest suite (1:1 coverage for scripts/)
@@ -48,3 +60,4 @@ dev-factory/
 | 2026-12-18 | Interactive `ui-prototyper` (`Stage 2.2b` HARD STOP) + `docs/ai-context/prototypes/` on-demand archive | Validates real UX ergonomics, performance budgets, and multi-platform layouts in zero-build HTML before coding, keeping only the winning prototype indexed in `DESIGN.md` with zero default token bloat. |
 | 2026-12-29 | Mandatory `PUBLIC`/`PRIVATE` visibility prompt + `git_privacy_hygiene.py` (`DF-014`) & 4-phase Cloudflare-style `security-auditor` (`DF-015`) | Enforces generic PII/path anti-leak hygiene without exposing private project names in CI, adds backup-first commit-history scrubbing, and cuts false positives via Trust-Boundary Coverage Ledgers and Adversarial Disprove validation. |
 | 2026-12-29 | Stage-07-only `release-manager` + 100% mirrored `CHANGELOG.md` & `CHANGELOG.pt-BR.md` + post-merge `release.yml` (`DF-016`) | Ensures SemVer and bilingual release notes reflect 100% of final HITL changes, pass `humanizer_lint.py`, feed each README's top-3 table, and publish GitHub Releases automatically only after human PR merge. |
+| 2026-12-29 | Wave 2 (`DF-017`–`DF-020`): gated `knowledge-discovery`, MIT-only Context Engineering v2 + Stage 06 `Reflect`, 9-pass UX/UI review (CC BY 4.0) + optional `agent-browser`, and optional Windows `fastsh` note | Expands discovery, decision rigor, token discipline, and visual craft while keeping core runtime 100% stdlib, zero ELv2 code, and `hooks.json` guardrails intact. |

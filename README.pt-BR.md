@@ -2,7 +2,7 @@
 
 # Dev Factory
 
-![Versão](https://img.shields.io/badge/version-2.2.0-0F172A)
+![Versão](https://img.shields.io/badge/version-2.3.0-0F172A)
 ![Licença: MIT](https://img.shields.io/badge/License-MIT-15803D)
 ![Python: 3.9+ stdlib](https://img.shields.io/badge/Python-3.9%2B%20stdlib-2563EB)
 ![CI: GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF)
@@ -22,7 +22,7 @@ Agentes de código geram alterações rápido, mas sem travas claras eles escapa
 | :--- | :--- | :--- | :---: |
 | **00 Bootstrap** | Confirma repositório `PUBLIC`/`PRIVATE` e controle de Releases, checagem Grill-Me, `docs/ai-context/`, `DESIGN.md`, `REGRESSION_MATRIX.md`, CI (+ `release.yml` e `CHANGELOG*.md`), READMEs bilíngues | `docs/ai-context/*`, `.github/workflows/*` | Próxima: Etapa 01 |
 | **01 Intake e Backlog** | Preflight automático de Git/PR, checagem de governança, comitê de 5 áreas (Produto, Eng, Seg, UX/UI, Legal) e análise de conflitos | `01_SCOPE.md`, `BACKLOG.md` atualizado | **Checkpoint #1** |
-| **02 Contratos e Design** | Auditoria de camadas/CI/Ollama, impacto de regressão, `DESIGN.md` multiplataforma, protótipos interativos (`ui-prototyper`), example-projects de confiança AppSec/Legal | `02_CONTRACT_AND_SECURITY.md`, `DESIGN.md`, `02_PROTOTYPE_REVIEW.md` | **Checkpoint #1.5 (Protótipo)** |
+| **02 Contratos e Design** | Auditoria de camadas/CI/Ollama, matriz de decisão arquitetural, impacto de regressão, `DESIGN.md` multiplataforma, protótipos interativos (`ui-prototyper`), fronteiras de confiança AppSec/Legal | `02_CONTRACT_AND_SECURITY.md`, `DESIGN.md`, `02_PROTOTYPE_REVIEW.md` | **Checkpoint #1.5 (Protótipo)** |
 | **03 Build Multiagente** | Confirma protótipo aprovado, branch via preflight, Infra/Backend/Frontend no contrato e protótipo, regressão cumulativa completa e QA de i18n | `03_HANDOFF_*.md`, seção QA do `04_REPORT` | Automático |
 | **04 Quality Gates** | AppSec em 4 fases (Coverage Ledger + Refutação + auditoria Public-Repo) + Legal + Spec Diff (`4.1`), `humanizer_lint.py` + locale/i18n (`4.2`), conformidade visual UX/UI (`4.3`) | `04_QA_AND_SECURITY_REPORT.md` (100% PASS) | Automático |
 | **05 HITL Guiado e Retro** | Início e logs em 1 comando, smoke check de fluxos antigos, troca de idioma ao vivo, correção Red-Green e lições aprendidas | `05_HITL_TEST_GUIDE.md`, `LESSONS_LEARNED.md` | **Checkpoint #2** |
@@ -31,7 +31,7 @@ Agentes de código geram alterações rápido, mas sem travas claras eles escapa
 
 Duas trilhas auxiliares complementam o fluxo principal:
 - **Fast-Track Hotfix (`skills/fast-track-hotfix`):** Trilha rápida para bugs urgentes com branch `fix/` criada via preflight, teste de regressão Red-Green antes da correção, trava de 3 tentativas na causa raiz, HITL enxuto, atualização `PATCH` de release (se ativo) e abertura automática de PR.
-- **Especialistas sob Demanda:** Você pode chamar `ui-prototyping` (protótipos HTML interativos multiplataforma antes de codar), `release-management` (notas de versão SemVer bilíngues), `legal-compliance` (licenças SPDX, IP, LGPD/GDPR, Termos de Uso), `ollama-model-advisor` (cálculo de RAM/VRAM com folga para SO e Docker) ou `archify-diagrams` (diagramas SVG/PNG com fallback para Mermaid) a qualquer momento fora de uma sprint.
+- **Especialistas sob Demanda:** Você pode chamar `knowledge-discovery` (`skills.sh`, `awesome-*`, `public-apis`, `upstash/context7` opcional), `ui-prototyping` (protótipos HTML interativos multiplataforma antes de codar), `release-management` (notas de versão SemVer bilíngues), `legal-compliance` (licenças SPDX, IP, LGPD/GDPR, Termos de Uso), `ollama-model-advisor` (cálculo de RAM/VRAM com folga para SO e Docker) ou `archify-diagrams` (diagramas SVG/PNG com fallback para Mermaid) a qualquer momento fora de uma sprint.
 
 ## Arquitetura Multiagente e Travas
 
@@ -98,6 +98,10 @@ git -C "$HOME\.gemini\config\plugins\dev-factory" pull
 
 *(Observação para Windows: se `python3` não estiver no `PATH`, substitua `python3` por `python` ou `py -3` ao rodar os scripts manualmente.)*
 
+#### Aceleração Opcional de Shell no Windows (`fastsh`)
+
+Se a inicialização de comandos estilo POSIX estiver lenta no Windows, você pode avaliar opcionalmente o [QwinkleTee/fastsh](https://github.com/QwinkleTee/fastsh). Sempre valide o checksum SHA-256 oficial antes de executar qualquer binário baixado (`Get-FileHash <arquivo-baixado> -Algorithm SHA256`). Mantenha os comandos `git` e `gh` roteados pelo shell padrão para que os guardrails de `hooks.json` (`scripts/secret_and_merge_guard.py`) continuem ativos contra pushes diretos, merges automáticos e vazamento de segredos.
+
 ## Início Rápido: Comandos do Dia a Dia
 
 Com o plugin instalado, abra qualquer projeto no Antigravity e use pedidos diretos:
@@ -133,7 +137,7 @@ dev-factory/
 ├── plugin.json                  # Manifesto do plugin Antigravity
 ├── hooks.json                   # Vínculo da trava local PreToolUse (segredos e merge)
 ├── rules/AGENTS.md              # Leis globais de operação e mapa do ciclo de vida
-├── skills/                      # 16 skills sob demanda (Etapas 00-07, Fast-Track, Prototipação, Release, Legal, Humanizer, Archify, Minimalism, Ollama)
+├── skills/                      # 17 skills sob demanda (Etapas 00-07, Fast-Track, Knowledge Discovery, Prototipação, Release, Legal, Humanizer, Archify, Minimalism, Ollama)
 ├── agents/                      # 8 subagentes especializados (Prototyper, Release, Backend, Frontend, UX/UI, QA, Security, Legal)
 ├── scripts/                     # CLIs e travas em Python 3 stdlib (zero dependências)
 ├── tests/                       # Suíte cumulativa de testes unitários (unittest)
@@ -177,9 +181,9 @@ No Windows PowerShell, use `python` (ou `py -3`) no lugar de `python3` se necess
 
 | Versão | Data | Destaques |
 | :--- | :--- | :--- |
+| `v2.3.0` | `2026-12-29` | Adicionados `knowledge-discovery` (`skills.sh`, `awesome-*`, `public-apis`), Priority Drivers + matrizes de decisão na Etapa 02, TDD opcional em domínios críticos e Session Handoffs (`DF-017`); busca opcional no Context7, disciplina de saída MIT e passo `Reflect` na Etapa 06 (`DF-018`); revisão UX/UI em 9 passagens (CC BY 4.0) + `Name the Default -> Anchor -> Pivot` + `agent-browser` opcional (`DF-019`); e nota opcional de `fastsh` no Windows com SHA-256 e aviso de hooks (`DF-020`). |
 | `v2.2.0` | `2026-12-29` | Adicionadas governança obrigatória `PUBLIC`/`PRIVATE` + `scripts/git_privacy_hygiene.py` (`DF-014`), `security-auditor` em 4 fases com Coverage Ledger e Refutação (`DF-015`) e `release-manager` na Etapa 07 com `CHANGELOG*.md` espelhados, últimos 3 releases nos READMEs e `release.yml` pós-merge (`DF-016`). |
 | `v2.1.0` | `2026-12-18` | Adicionados o subagente `ui-prototyper`, a skill `ui-prototyping`, o Portão de Aprovação de Protótipo na Etapa 2.2b (Checkpoint #1.5), Barra de Revisão HTML zero-build e arquivamento sob demanda do protótipo vencedor em `docs/ai-context/prototypes/`. |
-| `v2.0.0` | `2026-12-18` | Lançamento do linter determinístico `scripts/humanizer_lint.py` (EN/PT-BR), `archify-diagrams` + SVGs estáticos sem JS, templates bilíngues `templates/README*.md`, `LICENSE` MIT, `LEGAL_NOTICE*.md` bilíngues e CI endurecido. |
 
 Consulte o histórico completo em [CHANGELOG.pt-BR.md](./CHANGELOG.pt-BR.md).
 

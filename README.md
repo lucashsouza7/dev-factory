@@ -2,7 +2,7 @@
 
 # Dev Factory
 
-![Version](https://img.shields.io/badge/version-2.2.0-0F172A)
+![Version](https://img.shields.io/badge/version-2.3.0-0F172A)
 ![License: MIT](https://img.shields.io/badge/License-MIT-15803D)
 ![Python: 3.9+ stdlib](https://img.shields.io/badge/Python-3.9%2B%20stdlib-2563EB)
 ![CI: GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF)
@@ -31,7 +31,7 @@ AI coding agents move fast, but without clear guardrails they drift out of scope
 
 Two auxiliary lanes complement the main lifecycle:
 - **Fast-Track Hotfix (`skills/fast-track-hotfix`):** Urgent bug lane with automatic preflight `fix/` branch, Bug-First Red-Green regression test, 3-Strike root-cause circuit breaker, quick HITL, `PATCH` release update (if enabled), and automated PR creation.
-- **On-Demand Specialists:** Users can invoke `ui-prototyping` (zero-build interactive multi-platform HTML prototypes before coding), `release-management` (bilingual SemVer release notes), `legal-compliance` (SPDX licenses, IP, LGPD/GDPR, ToS), `ollama-model-advisor` (host RAM/VRAM and OS+Docker headroom advisor), or `archify-diagrams` (SVG/PNG architecture diagrams with Mermaid fallback) at any time outside a sprint.
+- **On-Demand Specialists:** Users can invoke `knowledge-discovery` (`skills.sh`, `awesome-*`, `public-apis`, optional `upstash/context7`), `ui-prototyping` (zero-build interactive multi-platform HTML prototypes before coding), `release-management` (bilingual SemVer release notes), `legal-compliance` (SPDX licenses, IP, LGPD/GDPR, ToS), `ollama-model-advisor` (host RAM/VRAM and OS+Docker headroom advisor), or `archify-diagrams` (SVG/PNG architecture diagrams with Mermaid fallback) at any time outside a sprint.
 
 ## Multi-Agent Architecture & Guardrails
 
@@ -98,6 +98,10 @@ git -C "$HOME\.gemini\config\plugins\dev-factory" pull
 
 *(Note for Windows: if `python3` is not mapped in your `PATH`, replace `python3` with `python` or `py -3` when invoking helper scripts manually.)*
 
+#### Optional Windows Shell Acceleration (`fastsh`)
+
+If POSIX-style shell startup feels slow on Windows, you can optionally evaluate [QwinkleTee/fastsh](https://github.com/QwinkleTee/fastsh) for faster command execution. Always verify the official release SHA-256 checksum before running any downloaded binary (`Get-FileHash <downloaded-file> -Algorithm SHA256`). Keep `git` and `gh` commands routed through the standard shell path so `hooks.json` (`scripts/secret_and_merge_guard.py`) continues to block unsafe pushes, merges, and secret leaks.
+
 ## Quick Start: Everyday Prompts
 
 Once installed, open any software workspace in Antigravity and start with direct commands:
@@ -133,7 +137,7 @@ dev-factory/
 ├── plugin.json                  # Antigravity plugin manifest
 ├── hooks.json                   # PreToolUse secret and merge guardrail binding
 ├── rules/AGENTS.md              # Global operating laws and lifecycle map
-├── skills/                      # 16 on-demand skills (Stages 00-07, Fast-Track, Prototyping, Release, Legal, Humanizer, Archify, Minimalism, Ollama)
+├── skills/                      # 17 on-demand skills (Stages 00-07, Fast-Track, Knowledge Discovery, Prototyping, Release, Legal, Humanizer, Archify, Minimalism, Ollama)
 ├── agents/                      # 8 specialized subagents (Prototyper, Release, Backend, Frontend, UX/UI, QA, Security, Legal)
 ├── scripts/                     # Zero-dependency Python 3 stdlib CLIs & hook guardrail
 ├── tests/                       # Cumulative unittest suite covering all scripts and guardrails
@@ -177,9 +181,9 @@ On Windows PowerShell, replace `python3` with `python` (or `py -3`) if needed.
 
 | Version | Date | Highlights |
 | :--- | :--- | :--- |
+| `v2.3.0` | `2026-12-29` | Added `knowledge-discovery` (`skills.sh`, `awesome-*`, `public-apis`), Priority Drivers + Stage 02 Multi-Path Decision Matrices, optional critical-domain TDD, and compact Session Handoffs (`DF-017`); Context7 live docs fallback, MIT output discipline, and Stage 06 `Reflect` (`DF-018`); 9-pass UX/UI review (CC BY 4.0) + `Name the Default -> Anchor -> Pivot` + optional `agent-browser` (`DF-019`); and optional Windows `fastsh` note with SHA-256 and hook-safety guardrails (`DF-020`). |
 | `v2.2.0` | `2026-12-29` | Added mandatory `PUBLIC`/`PRIVATE` repo governance + `scripts/git_privacy_hygiene.py` (`DF-014`), 4-phase Cloudflare-inspired `security-auditor` with Coverage Ledger and Disprove Pass (`DF-015`), and Stage 07 `release-manager` with mirrored `CHANGELOG*.md`, top-3 README summaries, and post-merge `release.yml` (`DF-016`). |
 | `v2.1.0` | `2026-12-18` | Added the `ui-prototyper` subagent, `ui-prototyping` skill, Stage 2.2b Prototype Approval Gate (Checkpoint #1.5), zero-build HTML Review Toolbar, and on-demand winning prototype archival in `docs/ai-context/prototypes/`. |
-| `v2.0.0` | `2026-12-18` | Shipped deterministic `scripts/humanizer_lint.py` (EN/PT-BR), `archify-diagrams` + static zero-JS SVGs, reusable bilingual `templates/README*.md`, MIT `LICENSE`, bilingual `LEGAL_NOTICE*.md`, and hardened CI checks. |
 
 Read the complete release history in [CHANGELOG.md](./CHANGELOG.md).
 
