@@ -2,7 +2,7 @@
 
 # Dev Factory
 
-![Version](https://img.shields.io/badge/version-2.3.0-0F172A)
+![Version](https://img.shields.io/badge/version-1.0.0-0F172A)
 ![License: MIT](https://img.shields.io/badge/License-MIT-15803D)
 ![Python: 3.9+ stdlib](https://img.shields.io/badge/Python-3.9%2B%20stdlib-2563EB)
 ![CI: GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF)
@@ -181,9 +181,9 @@ On Windows PowerShell, replace `python3` with `python` (or `py -3`) if needed.
 
 | Version | Date | Highlights |
 | :--- | :--- | :--- |
-| `v2.3.0` | `2026-12-29` | Added `knowledge-discovery` (`skills.sh`, `awesome-*`, `public-apis`), Priority Drivers + Stage 02 Multi-Path Decision Matrices, optional critical-domain TDD, and compact Session Handoffs (`DF-017`); Context7 live docs fallback, MIT output discipline, and Stage 06 `Reflect` (`DF-018`); 9-pass UX/UI review (CC BY 4.0) + `Name the Default -> Anchor -> Pivot` + optional `agent-browser` (`DF-019`); and optional Windows `fastsh` note with SHA-256 and hook-safety guardrails (`DF-020`). |
-| `v2.2.0` | `2026-12-29` | Added mandatory `PUBLIC`/`PRIVATE` repo governance + `scripts/git_privacy_hygiene.py` (`DF-014`), 4-phase Cloudflare-inspired `security-auditor` with Coverage Ledger and Disprove Pass (`DF-015`), and Stage 07 `release-manager` with mirrored `CHANGELOG*.md`, top-3 README summaries, and post-merge `release.yml` (`DF-016`). |
-| `v2.1.0` | `2026-12-18` | Added the `ui-prototyper` subagent, `ui-prototyping` skill, Stage 2.2b Prototype Approval Gate (Checkpoint #1.5), zero-build HTML Review Toolbar, and on-demand winning prototype archival in `docs/ai-context/prototypes/`. |
+| `v1.0.0` | `2026-12-29` | First public stable release: added `knowledge-discovery` (`skills.sh`, `awesome-*`, `public-apis`), Priority Drivers + Stage 02 Multi-Path Decision Matrices, optional critical-domain TDD, and compact Session Handoffs (`DF-017`); Context7 live docs fallback, MIT output discipline, and Stage 06 `Reflect` (`DF-018`); 9-pass UX/UI review (CC BY 4.0) + `Name the Default -> Anchor -> Pivot` + optional `agent-browser` (`DF-019`); and optional Windows `fastsh` note with SHA-256 and hook-safety guardrails (`DF-020`). |
+| `v0.8.0` | `2026-12-29` | Added mandatory `PUBLIC`/`PRIVATE` repo governance + `scripts/git_privacy_hygiene.py` (`DF-014`), 4-phase Cloudflare-inspired `security-auditor` with Coverage Ledger and Disprove Pass (`DF-015`), and Stage 07 `release-manager` with mirrored `CHANGELOG*.md`, top-3 README summaries, and post-merge `release.yml` (`DF-016`). |
+| `v0.7.0` | `2026-12-18` | Added the `ui-prototyper` subagent, `ui-prototyping` skill, Stage 2.2b Prototype Approval Gate (Checkpoint #1.5), zero-build HTML Review Toolbar, and on-demand winning prototype archival in `docs/ai-context/prototypes/`. |
 
 Read the complete release history in [CHANGELOG.md](./CHANGELOG.md).
 

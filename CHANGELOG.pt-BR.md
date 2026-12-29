@@ -4,8 +4,9 @@
 
 Todas as mudanças relevantes do `Dev Factory` são documentadas neste arquivo. O formato segue o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/spec/v2.0.0.html).
 
-## [v2.3.0] - 2026-12-29
+## [v1.0.0] - 2026-12-29
 ### Adicionado
+- Primeira versão pública estável do `Dev Factory`, consolidando o ciclo completo em 8 etapas (`00` a `07`), 8 subagentes sincronizados por contrato, 17 skills sob demanda, guardrails locais em `hooks.json`, endurecimento para repositórios públicos e gestão de releases bilíngue.
 - Adicionada a skill `skills/knowledge-discovery/SKILL.md` (`DF-017`) para descoberta segura sob demanda de pacotes em `skills.sh` (atrás dos portões `DF-015` contra prompt injection e `DF-007` de licença SPDX), listas curadas `awesome-*` e APIs gratuitas em `public-apis/public-apis` (com checagem de Termos de Uso).
 - Adicionados Project Priority Drivers em `templates/ai-context/ARCHITECTURE.md`, matrizes de decisão arquitetural multicaminho na Etapa 02, TDD opcional para domínios críticos e handoffs compactos entre sessões com `templates/sprint/SESSION_HANDOFF.md` (`DF-017`).
 - Adicionada busca opcional de documentação viva via `upstash/context7` com fallback automático para busca web, disciplina concisa de saída e scratch-logs nos subagentes (100% MIT, zero código ELv2) e o passo Hindsight `Reflect` na Etapa 06 para consolidar lições recorrentes em invariantes arquiteturais permanentes (`DF-018`).
@@ -14,23 +15,23 @@ Todas as mudanças relevantes do `Dev Factory` são documentadas neste arquivo. 
 ### Alterado
 - Evoluídos `agents/ux-ui-designer.md`, `agents/ui-prototyper.md`, `skills/ui-prototyping/SKILL.md`, Etapa 4.3 e `templates/sprint/04_QA_AND_SECURITY_REPORT.md` (`DF-019`) com enquadramento divergente `Name the Default -> Anchor -> Pivot`, sequência ordenada de revisão de UI em 9 passagens (atribuição CC BY 4.0 em `THIRD_PARTY_NOTICES.md`), endurecimento anti-slop estrutural e QA visual opcional por CLI via `vercel-labs/agent-browser`.
 
-## [v2.2.0] - 2026-12-29
+## [v0.8.0] - 2026-12-29
 ### Adicionado
 - Adicionada pergunta obrigatória de visibilidade do repositório (`PUBLIC` ou `PRIVATE`) nas Etapas 00 e 01 (`DF-014`), ativando automaticamente o perfil de endurecimento para repositórios públicos.
 - Adicionado `scripts/git_privacy_hygiene.py` (com testes unitários) para auditoria de privacidade em arquivos e histórico Git, limpeza de branches remotas já mergeadas e reescrita segura de histórico com backup prévio em `.bundle`.
 - Adicionados o 8º subagente `agents/release-manager.md`, `skills/release-management/SKILL.md`, `scripts/release_notes_helper.py` (com testes unitários), changelogs bilíngues espelhados `CHANGELOG.md` e `CHANGELOG.pt-BR.md`, tabela dos últimos 3 releases nos dois READMEs e workflow pós-merge `.github/workflows/release.yml` (`DF-016`).
 
 ### Segurança
-- Evoluídos `agents/security-auditor.md` e as Etapas 02.4 e 04.1 (`DF-015`) com auditoria em 4 fases: Coverage Ledger de example-projects de confiança, lacunas explícitas de cobertura, validação adversarial independente, vereditos em 3 estados (`confirmed`, `needs_validation`, `rejected`) e checagem de *prompt injection* em skills de terceiros.
+- Evoluídos `agents/security-auditor.md` e as Etapas 02.4 e 04.1 (`DF-015`) com auditoria em 4 fases: Coverage Ledger de fronteiras de confiança, lacunas explícitas de cobertura, validação adversarial independente, vereditos em 3 estados (`confirmed`, `needs_validation`, `rejected`) e checagem de *prompt injection* em skills de terceiros.
 - Removidas referências privadas fixas do `.github/workflows/ci.yml` e ativada checagem genérica anti-leak de caminhos locais, e-mails pessoais e IPs de rede privada com `permissions:` mínimas no CI.
 
-## [v2.1.0] - 2026-12-18
+## [v0.7.0] - 2026-12-18
 ### Adicionado
 - Adicionados o subagente `ui-prototyper` e a skill `skills/ui-prototyping/SKILL.md` (`DF-013`) com o Portão de Aprovação de Protótipo na Etapa 2.2b (Checkpoint #1.5) antes do código de produção na Etapa 03.
 - Adicionadas regras para protótipos HTML clicáveis offline e zero-build com Barra de Revisão integrada (variantes, viewports por plataforma, estados `Default`/`Loading`/`Empty`/`Error`/`Stress` e seletor de idioma ao vivo).
 - Adicionado arquivamento sob demanda apenas do protótipo vencedor em `docs/ai-context/prototypes/`, indexado no `DESIGN.md` para não inflar o consumo de tokens nas sprints seguintes.
 
-## [v2.0.0] - 2026-12-18
+## [v0.6.0] - 2026-12-18
 ### Adicionado
 - Adicionado o linter determinístico `scripts/humanizer_lint.py` (EN e PT-BR) com testes unitários aplicados nas Etapas 00, 04, 06, 07, Fast-Track e GitHub Actions CI (`DF-011`).
 - Adicionados `skills/archify-diagrams/SKILL.md`, diagramas SVG estáticos sem JavaScript em `docs/assets/` e templates bilíngues reutilizáveis em `templates/README*.md`.
@@ -39,30 +40,30 @@ Todas as mudanças relevantes do `Dev Factory` são documentadas neste arquivo. 
 ### Segurança
 - Reforçado o `.github/workflows/ci.yml` com bloqueio de caminhos locais de máquina, validação XML sem scripts em SVGs e verificação de integridade de links Markdown.
 
-## [v1.4.0] - 2026-12-18
+## [v0.5.0] - 2026-12-18
 ### Adicionado
 - Adicionados a skill e o subagente `legal-compliance` (`DF-007`), o subagente `ux-ui-designer` com `DESIGN.md` multiplataforma (`DF-008`) e a matriz viva `REGRESSION_MATRIX.md` mapeada 1:1 com o `DELIVERIES.md` (`DF-009`).
 - Adicionados o preflight automático de Git e PR em `scripts/github_pr_helper.py` (`DF-010`) e o QA de paridade multilíngue i18n e troca de idioma ao vivo (`DF-012`).
 - Incorporados a trava de 3 tentativas na causa raiz, verificação real antes de concluir, correção Red-Green orientada a testes, modo opcional `Grill-Me` e revisão de diff contra contrato na Etapa 4.1.
 
-## [v1.3.0] - 2026-12-16
+## [v0.4.0] - 2026-12-16
 ### Adicionado
 - Adicionados `scripts/ollama_model_advisor.py` e `skills/ollama-model-advisor/SKILL.md` (`DF-004`) para calcular RAM/VRAM disponível com folga para SO e Docker em modelos locais no Ollama.
 - Exigida consistência de locale na interface e padrão `YYYY-MM-DD HH:MM:SS <TZ>` no fuso local detectado (`DF-005`), além de reconciliação completa pós-HITL na Etapa 06 (`DF-006`).
 - Adicionados `create-pr` e `wait-checks` ao `scripts/github_pr_helper.py` para abertura automática de PR e monitoramento de CI verde na Etapa 07.
 
-## [v1.2.1] - 2026-12-16
+## [v0.3.1] - 2026-12-16
 ### Corrigido
 - Declarados `subagent: true`, `mainAgent: false` e permissões explícitas `tools:` de escrita e terminal em todos os subagentes do plugin (`DF-003`), com validação automática no CI.
 
-## [v1.2.0] - 2026-12-16
+## [v0.3.0] - 2026-12-16
 ### Adicionado
 - Adicionado o padrão de observabilidade e logs estruturados (`correlation_id`, níveis padronizados, redação de segredos e leitura local em 1 comando) nas Etapas 00 a 05 e nos templates (`DF-002`).
 
-## [v1.1.0] - 2026-12-15
+## [v0.2.0] - 2026-12-15
 ### Segurança
 - Adicionados `hooks.json` e `scripts/secret_and_merge_guard.py` (`DF-001`) para bloquear merges e aprovações automáticas de PR, pushes diretos na `main`/`master`, `--force`/`-f` e vazamento de segredos no stage.
 
-## [v1.0.0] - 2026-12-15
+## [v0.1.0] - 2026-12-15
 ### Adicionado
-- Lançamento inicial do `Dev Factory` (`DF-000`) com `rules/AGENTS.md`, Etapas 00 a 07, `fast-track-hotfix`, `humanizer`, `ponytail-minimalism`, 4 subagentes sincronizados por contrato, templates AI-first e CI no GitHub Actions.
+- Pré-lançamento inicial do `Dev Factory` (`DF-000`) com `rules/AGENTS.md`, Etapas 00 a 07, `fast-track-hotfix`, `humanizer`, `ponytail-minimalism`, 4 subagentes sincronizados por contrato, templates AI-first e CI no GitHub Actions.
