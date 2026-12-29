@@ -42,7 +42,9 @@ When `archify` or Node.js 18+ is not installed:
 2. Quote any node labels containing parentheses or brackets (`A["Stage 01 (Intake)"]`) to avoid GitHub Mermaid parse errors.
 3. Keep diagrams scannable (6 to 12 focused nodes; split into two diagrams rather than creating spaghetti graphs).
 
-## Quality Checklist
+## Quality Checklist & Mandatory Visual Eyes Verification
 - [ ] Every node matches real files, modules, or stages in the current branch diff.
 - [ ] Exported SVGs have explicit readable backgrounds (safe in light & dark GitHub themes) and zero embedded JavaScript.
+- [ ] **Deterministic SVG Layout Lint:** Run `python3 ~/.gemini/config/plugins/dev-factory/scripts/svg_layout_lint.py docs/assets/*.svg` and confirm exit code `0` (zero text-to-container or canvas overflows).
+- [ ] **Rendered Visual Inspection ("Visual Eyes"):** Never approve an SVG from raw XML alone. Render the SVG to PNG (e.g., `qlmanage -t -s 1600 -o <scratch_dir> <file.svg>` on macOS, `rsvg-convert`/`inkscape` on Linux, or browser screenshot) and visually inspect the rendered image with `read_file` to verify zero clipping, overlaps, or cramped labels.
 - [ ] Both `README.md` and `README.pt-BR.md` reference valid existing asset paths in `docs/assets/`.

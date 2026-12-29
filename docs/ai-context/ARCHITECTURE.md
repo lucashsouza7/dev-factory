@@ -21,6 +21,7 @@
 - Stage 07 MUST open the PR and wait for 100% green CI automatically (falling back to `scripts/github_pr_helper.py` when `gh` is absent) before Checkpoint #3.
 - Every user-facing Markdown surface MUST pass deterministic `scripts/humanizer_lint.py` (exit code `0`) locally and in CI.
 - All subprocess invocations across `scripts/` MUST use argument lists with `shell=False` and zero credential logging.
+- Every added or modified SVG diagram or UI surface MUST pass "Visual Eyes" verification (`scripts/svg_layout_lint.py` in CI for SVGs + rendered PNG/screenshot inspection via `read_file`) before approval.
 
 ## Repository Layout
 ```text
@@ -30,7 +31,7 @@ dev-factory/
 ├── rules/AGENTS.md              # Global operating laws
 ├── skills/                      # 17 on-demand SKILL.md modules
 ├── agents/                      # 8 subagent definitions with explicit tool grants
-├── scripts/                     # github_pr_helper, git_privacy_hygiene, release_notes_helper, humanizer_lint, ollama_model_advisor, secret_and_merge_guard
+├── scripts/                     # github_pr_helper, git_privacy_hygiene, release_notes_helper, humanizer_lint, svg_layout_lint, ollama_model_advisor, secret_and_merge_guard
 ├── tests/                       # Cumulative unittest suite (1:1 coverage for scripts/)
 ├── templates/                   # Reusable ai-context/, sprint/, github/workflows/, and bilingual README & CHANGELOG templates
 ├── CHANGELOG.md                 # English release history (mirrored 1:1 with CHANGELOG.pt-BR.md)
@@ -43,7 +44,7 @@ dev-factory/
 ## Key Entrypoints & Boundaries
 - **Manifest Entrypoint:** `plugin.json`
 - **Hook Entrypoint:** `hooks.json` -> `scripts/secret_and_merge_guard.py`
-- **One-Command Cumulative Regression Suite:** `python3 -m unittest discover -s tests -v && python3 scripts/git_privacy_hygiene.py audit && python3 scripts/release_notes_helper.py verify --top-n 3 && python3 scripts/humanizer_lint.py README.md README.pt-BR.md CHANGELOG.md CHANGELOG.pt-BR.md LEGAL_NOTICE.md LEGAL_NOTICE.pt-BR.md CONTRIBUTING.md SECURITY.md docs/ai-context/BACKLOG.md templates/README.md templates/README.pt-BR.md templates/CHANGELOG.md templates/CHANGELOG.pt-BR.md`
+- **One-Command Cumulative Regression Suite:** `python3 -m unittest discover -s tests -v && python3 scripts/git_privacy_hygiene.py audit && python3 scripts/svg_layout_lint.py docs/assets/*.svg && python3 scripts/release_notes_helper.py verify --top-n 3 && python3 scripts/humanizer_lint.py README.md README.pt-BR.md CHANGELOG.md CHANGELOG.pt-BR.md LEGAL_NOTICE.md LEGAL_NOTICE.pt-BR.md CONTRIBUTING.md SECURITY.md docs/ai-context/BACKLOG.md templates/README.md templates/README.pt-BR.md templates/CHANGELOG.md templates/CHANGELOG.pt-BR.md`
 
 ## Observability, Privacy & Locale Standard
 - **CLI Output:** Deterministic plain-text human messages by default and `--json` structured output across helper CLIs; zero credential/token logging.

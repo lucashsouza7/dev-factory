@@ -131,13 +131,13 @@
   <text class="pill-text" x="856" y="360">HARD STOP: CHECKPOINT #3 (MERGE)</text>
 
   <!-- Bottom Auxiliary Lanes -->
-  <rect class="card-aux" x="36" y="394" width="464" height="46"/>
+  <rect class="card-aux" x="36" y="394" width="484" height="46"/>
   <rect class="badge-green" x="48" y="407" width="88" height="19"/>
   <text class="badge-text" x="55" y="420">FAST-TRACK</text>
-  <text class="card-p" x="146" y="421">Urgent bugs: Preflight fix/ -&gt; Red-Green -&gt; Gates -&gt; HITL -&gt; PATCH PR</text>
+  <text class="card-p" x="146" y="421">Urgent fix/: Preflight -&gt; Red-Green -&gt; Gates -&gt; HITL -&gt; PATCH</text>
 
-  <rect class="card-aux" x="512" y="394" width="572" height="46"/>
-  <rect class="badge-green" x="522" y="407" width="88" height="19"/>
-  <text class="badge-text" x="531" y="420">ON-DEMAND</text>
-  <text class="card-p" x="618" y="421">ui-prototyping | release-management | legal-compliance | ollama-advisor | archify</text>
+  <rect class="card-aux" x="532" y="394" width="552" height="46"/>
+  <rect class="badge-green" x="544" y="407" width="88" height="19"/>
+  <text class="badge-text" x="553" y="420">ON-DEMAND</text>
+  <text class="card-p" x="642" y="421">knowledge-discovery | ui-prototyping | release | legal | ollama | archify</text>
 </svg>

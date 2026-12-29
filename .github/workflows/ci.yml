@@ -144,6 +144,9 @@ jobs:
       - name: Run privacy & local-path anti-leak gate
         run: python3 scripts/git_privacy_hygiene.py audit
 
+      - name: Run SVG safety & text-overflow layout lint
+        run: python3 scripts/svg_layout_lint.py docs/assets/*.svg
+
       - name: Verify mirrored bilingual changelogs & README release parity
         run: python3 scripts/release_notes_helper.py verify --top-n 3
 
