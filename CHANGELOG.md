@@ -4,6 +4,14 @@
 
 All notable changes to `Dev Factory` are documented in this file. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.0.1] - 2026-12-29
+### Fixed
+- Fixed text overflow in the `FAST-TRACK` lane of `docs/assets/workflow-pipeline.svg` so both bottom cards (`FAST-TRACK` and `ON-DEMAND`) fit with generous right-edge padding and zero border collision.
+
+### Added
+- Added zero-dependency `scripts/svg_layout_lint.py` (with unit tests in `tests/test_svg_layout_lint.py`) wired into `.github/workflows/ci.yml` to detect SVG text-to-container and canvas overflows automatically alongside XML/XSS checks.
+- Enforced mandatory "Visual Eyes" verification across `skills/archify-diagrams/SKILL.md`, `skills/stage-04-quality-gates/SKILL.md`, `agents/ux-ui-designer.md`, `docs/ai-context/ARCHITECTURE.md`, and `docs/ai-context/LESSONS_LEARNED.md` requiring rendered PNG/screenshot inspection via `read_file` plus automated layout linting before approving SVGs or UI surfaces.
+
 ## [v1.0.0] - 2026-12-29
 ### Added
 - First public stable release of `Dev Factory`, consolidating the full 8-stage gated lifecycle (`00`–`07`), 8 contract-synced subagents, 17 on-demand skills, local `hooks.json` guardrails, Public-Repo Hardening, and bilingual release management.

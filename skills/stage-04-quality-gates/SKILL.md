@@ -65,7 +65,7 @@ Verify built screens against `docs/ai-context/DESIGN.md` AND the PO-approved pro
 7. **Responsive & Longest-Locale Resilience (`DF-012`):** Clean rendering across `375px`, `768px`, and `1280px+` with zero clipping or overflow under text expansion.
 8. **Accessibility & Keyboard Ergonomics:** Semantic landmarks, full `Tab`/`Enter`/`Esc` keyboard navigation, visible `:focus-visible`, and `>= 44x44px` mobile touch targets.
 9. **Structural Anti-Slop & Hardening (`DF-019`):** Zero generic AI visual clichés (gratuitous purple/blue gradients, low-contrast grey cards everywhere, emoji icons, decorative blobs, orphaned DOM wrappers), and GPU-only transitions respecting `prefers-reduced-motion`.
-- **Optional CLI Visual QA (`vercel-labs/agent-browser`):** When `agent-browser` (Apache-2.0) is installed locally, run headless CLI viewport/DOM verification across `375px`, `768px`, and `1280px+` and cite the output; otherwise fall back cleanly to code/CSS inspection + existing UI tests.
+- **Mandatory Visual Eyes & Optional CLI Visual QA (`vercel-labs/agent-browser`):** Never approve UI screens, HTML prototypes, or SVG diagrams from source markup alone. Run `python3 ~/.gemini/config/plugins/dev-factory/scripts/svg_layout_lint.py` on any added/modified SVGs, render SVGs or live UI screens to PNG/screenshots (via `agent-browser` when installed, browser subagent, or `qlmanage`/`rsvg-convert`), and inspect the rendered image directly via `read_file` across `375px`, `768px`, and `1280px+` to confirm zero clipping, text overflow, or element collision.
 - Record Verdict (`PASS`/`FAIL`) in `04_QA_AND_SECURITY_REPORT.md`. If `FAIL`, return to Stage 3.3 before HITL.
 
 ## Exit Gate
