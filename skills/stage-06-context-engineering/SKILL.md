@@ -27,18 +27,22 @@ Keep the project's compressed "source of truth" in `docs/ai-context/` 100% accur
    - `docs/ai-context/DESIGN.md` & `docs/ai-context/prototypes/` (if UI): Sync any finalized visual tokens, component patterns, or new platform surface overrides (`DF-008`). Whenever Stage `2.2b` produced an approved prototype (`DF-013`), archive **ONLY the winning approved prototype** cleanly into `docs/ai-context/prototypes/<surface-or-flow>.html` (verifying zero external tracking scripts, real secrets, or PII), delete rejected draft files from `docs/sprints/sprint-XX/prototypes/`, and update the `## 10. Approved Living Prototypes` index table in `DESIGN.md`.
    - `docs/ai-context/SECURITY.md`: Update `Repository Visibility` (`PUBLIC`/`PRIVATE`), auth model, secrets storage, security controls, and Legal & Compliance baseline (`DF-007`).
    - `docs/ai-context/LESSONS_LEARNED.md`: Confirm all Stage 05 HITL bug root causes and lessons are recorded concisely and accurately.
-3. **Reconcile Past-State Ledger & Living Regression Matrix (1:1 Parity):**
+3. **Hindsight `Reflect` Pass (`DF-018` — Promote Recurring Lessons to Permanent Invariants):**
+   - Review `docs/ai-context/LESSONS_LEARNED.md` alongside this sprint's fix history to identify **recurring failure classes** (2+ occurrences or high-severity root causes).
+   - Consolidate those recurring lessons into permanent, actionable **Architectural Invariants** in `docs/ai-context/ARCHITECTURE.md` (or `SECURITY.md` / `DESIGN.md` when security or visual), and promote any Stage 02 Multi-Path Decision Matrix winner (`DF-017`) into the `ADR Log`.
+   - Prune obsolete or superseded lessons so `LESSONS_LEARNED.md` stays crisp and high-signal.
+4. **Reconcile Past-State Ledger & Living Regression Matrix (1:1 Parity):**
    - `docs/ai-context/DELIVERIES.md`: Append a compact entry for Sprint XX reflecting the exact final shipped state (date, branch, shipped features, key files, major decisions).
    - `docs/ai-context/REGRESSION_MATRIX.md` (`DF-009`): Append a row for **every** newly shipped feature in `DELIVERIES.md` with its permanent automated test file/command, CI job, and verification date, plus any Bug-First Red-Green regression tests added during HITL. Verify **strict 1:1 parity** between `DELIVERIES.md` and `REGRESSION_MATRIX.md`.
-4. **Reconcile Future-State Queues:**
+5. **Reconcile Future-State Queues:**
    - `docs/ai-context/BACKLOG.md`: Mark Sprint XX items as `DONE` (do NOT add unapproved items or reorder remaining items; pass any new text through `humanizer`).
    - `docs/ai-context/AI_PROPOSALS.md`: Consolidate any new ideas/refactors captured during Sprint XX (ready for Stage 01 committee review next cycle).
-5. **Reconcile Professional Bilingual READMEs (`DF-011` + `archify-diagrams` + Mandatory `humanizer_lint.py`):**
+6. **Reconcile Professional Bilingual READMEs (`DF-011` + `archify-diagrams` + Mandatory `humanizer_lint.py`):**
    - Update `README.md` (English, primary) and `README.pt-BR.md` (Portuguese, secondary) to reflect every final user-visible feature, multi-OS Quick Start command, config/env variable, project layout, test/CI command, and license/contributing footer. *(Note: final SemVer bump, `CHANGELOG.md` / `CHANGELOG.pt-BR.md`, and the latest-3 `Recent Releases` / `Versões Recentes` entries are finalized immediately next in **Stage 07** by `release-manager` when `Release Management: ENABLED`.)*
    - Update architecture or workflow diagrams via `skills/archify-diagrams/SKILL.md` (exported SVG/PNG in `docs/assets/` or clean GitHub-native Mermaid fallback) whenever architecture changed.
    - Ensure cross-language links remain intact at the top of both files, apply the 2-pass `humanizer` skill, and run `python3 ~/.gemini/config/plugins/dev-factory/scripts/humanizer_lint.py README.md README.pt-BR.md docs/ai-context/BACKLOG.md` verifying exit code `0`.
-6. **Token Hygiene:**
-   - Keep `docs/ai-context/*.md` crisp and non-redundant. Remove scratch/temporary files that don't belong in version control.
+7. **Token Hygiene & Optional Session Handoff (`DF-017`):**
+   - Keep `docs/ai-context/*.md` crisp and non-redundant. Remove scratch/temporary files that don't belong in version control. If pausing before Stage 07 or handing off to a new conversation, generate a compact `SESSION_HANDOFF.md` from `templates/sprint/SESSION_HANDOFF.md`.
 
 ## Exit Gate
 - [ ] Full conversation fix history and final branch git diff (`origin/main...HEAD`) were reviewed before finalizing docs.

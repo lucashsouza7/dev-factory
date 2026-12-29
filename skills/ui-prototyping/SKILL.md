@@ -26,7 +26,7 @@ Build functional, high-performance, clickable HTML prototypes **before Stage 03 
 Never hardcode a fixed number of variants when exploring visual identity:
 1. **Mode A — No `docs/ai-context/DESIGN.md` yet OR Redesigning the UI/Platform:**
    - **Ask the user first how many distinct visual/UX versions they want** (for example: 2, 3, or 4 options) before generating prototypes.
-   - Make every variant **genuinely distinct** in layout hierarchy, navigation architecture, information density, or interaction flow (never just swapping an accent color).
+   - Apply **`Name the Default -> Anchor -> Pivot` (`DF-019`)**: explicitly name the generic AI default layout for the domain, anchor in real user tasks and constraints, and pivot so every variant is **genuinely distinct** in layout hierarchy, navigation architecture, information density, or interaction flow (never just swapping an accent color or adding decorative AI clutter).
    - **Cover EVERY active platform surface** where the product runs (Web App, Mobile iOS/Android, Browser Extension popup/sidepanel, Desktop App) so the user validates the full cross-platform experience cohesively.
 2. **Mode B — `DESIGN.md` Already Exists & Adding a New Screen/Flow (No Redesign):**
    - Inherit 100% of the locked tokens and platform adapters from `docs/ai-context/DESIGN.md`.

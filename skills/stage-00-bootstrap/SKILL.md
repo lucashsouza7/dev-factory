@@ -26,7 +26,7 @@ description: >-
 2. **Initialize AI-First Memory (`docs/ai-context/`):**
    Copy and populate the templates from this plugin's `templates/ai-context/` directory:
    - `PRODUCT.md` (vision, core business rules, scope boundaries — AI-first, English)
-   - `ARCHITECTURE.md` (stack, active platform surfaces, `Release Management: ENABLED | DISABLED`, planned folder map, data/service boundaries, Observability & Logging Standard, and Locale / Multi-Language i18n / Date-Time / Timezone Standard — AI-first, English)
+   - `ARCHITECTURE.md` (stack, active platform surfaces, **Project Priority Drivers (`DF-017`)**, `Release Management: ENABLED | DISABLED`, planned folder map, data/service boundaries, Architectural Invariants, Observability & Logging Standard, and Locale / Multi-Language i18n / Date-Time / Timezone Standard — AI-first, English)
    - `SECURITY.md` (`Repository Visibility: PUBLIC | PRIVATE` + Public-Repo Hardening baseline when `PUBLIC`, secrets model, auth, threat surface, privacy/LGPD-GDPR baseline, project `LICENSE`, and dependency license policy — AI-first, English)
    - `DESIGN.md` (**only if the project has UI** — multi-platform visual source of truth with Core Brand Tokens + Platform Surface Adapters; skip for pure CLI/backend libs)
    - `REGRESSION_MATRIX.md` (empty living regression & smoke matrix ready to map 1:1 to `DELIVERIES.md`, including the 1-command cumulative regression command)

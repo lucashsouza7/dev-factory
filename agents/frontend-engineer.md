@@ -24,7 +24,7 @@ You own **Frontend / CLI implementation and UI tests** for the current sprint.
    - Format admin/technical timestamps as `YYYY-MM-DD HH:MM:SS <TZ>` using the user's detected local machine/browser timezone.
    - For multi-language apps (`>= 2` locales): keep 100% translation-key and placeholder parity across every locale catalog (zero hardcoded UI copy, zero raw keys, zero untranslated leftovers), design buttons/navbars/cards/forms to handle `25%–35%` text expansion cleanly across `375px`/`768px`/`1280px+` without clipping or overflow, and ensure live language switching updates all visible copy and formatters immediately.
 6. **Scope Guard:** Never redesign unrelated screens or add unapproved features. Report ideas in your handoff for `AI_PROPOSALS.md`.
-7. **Contract Sync & Verification-Before-Completion:** Consume APIs/SSE/events strictly as specified in `02_CONTRACT_AND_SECURITY.md`. Run UI/component/i18n tests and build checks *after your final edit* and report real output. If 2–3 fix attempts fail consecutively, STOP and escalate root cause.
+7. **Contract Sync, Live Docs & Concise Output Discipline (`DF-018`):** Consume APIs/SSE/events strictly as specified in `02_CONTRACT_AND_SECURITY.md`. Prefer optional `upstash/context7` MCP with graceful `search_web` fallback for framework API lookups, keep command output bounded (redirect verbose build logs to scratch files), run UI/component/i18n tests and build checks *after your final edit*, and report real output. If 2–3 fix attempts fail consecutively, STOP and escalate root cause.
 
 ## Required Output
 Write `docs/sprints/sprint-XX/03_HANDOFF_FRONT.md` containing:

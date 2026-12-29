@@ -54,14 +54,19 @@ Verify with real test/code evidence:
    - **Layout Resilience:** Longest supported language renders cleanly across mobile (`375px`), tablet (`768px`), and desktop (`1280px+`) with zero broken wrapping, clipping, or overflow on buttons, navbars, cards, or forms.
    - **Functional & Live-Switch Parity:** Core interactive flows and live language switching work identically across every supported locale.
 
-## 4.3 UX/UI Visual Compliance Gate (`ux-ui-designer`, `DF-008` + `DF-013` — skip if sprint has no UI)
-Verify built screens against `docs/ai-context/DESIGN.md` AND the PO-approved prototype in `02_PROTOTYPE_REVIEW.md` (when Stage `2.2b` ran):
-1. **Token Adherence:** 100% of colors, typography, spacing, grid rhythm, and border radii come from `DESIGN.md` (zero off-palette values).
-2. **Approved Prototype & UX Performance Fidelity (`DF-013`):** Built flows, hierarchy, skeletons (`CLS = 0`), interaction feedback (`<100ms` perceived response), pagination/debounce budgets, and reduced-motion rules match `02_PROTOTYPE_REVIEW.md`.
-3. **Zero Generic AI Look:** No anti-AI-slop violations (gratuitous purple/blue gradients, low-contrast grey cards, emoji icons, missing hierarchy).
-4. **State & Accessibility Completeness:** `default`, `hover`, `focus-visible`, `disabled`, `loading`, `empty`, and `error` states exist; WCAG AA contrast and keyboard navigation pass.
-5. **Multi-Platform Surface Compliance:** Active platform surface rules (Web, Mobile, Browser Extension, Desktop) are respected.
-6. Record Verdict (`PASS`/`FAIL`) in `04_QA_AND_SECURITY_REPORT.md`. If `FAIL`, return to Stage 3.3 before HITL.
+## 4.3 UX/UI Visual Compliance Gate (`ux-ui-designer`, `DF-008` + `DF-013` + `DF-019` — skip if sprint has no UI)
+Verify built screens against `docs/ai-context/DESIGN.md` AND the PO-approved prototype in `02_PROTOTYPE_REVIEW.md` (when Stage `2.2b` ran) using the **Ordered 9-Pass UI Review Sequence** (CC BY 4.0 attributed in `THIRD_PARTY_NOTICES.md`):
+1. **Information Hierarchy & Focal Point:** Primary task is unmistakable; visual weight follows real user priority.
+2. **Layout, Grid & Spacing Rhythm:** Consistent spacing tokens, alignment, and multi-platform surface rules (Web, Mobile, Browser Extension, Desktop).
+3. **Typography & Readability:** 100% `DESIGN.md` type scale, readable measure, line-height, and clean truncation rules.
+4. **Color, Surface Roles & Contrast:** Zero off-palette hex values; WCAG AA contrast (`>= 4.5:1`) verified.
+5. **Interactive States & Perceived Performance (`DF-013`):** `default`, `hover`, `focus-visible`, `disabled`, `loading` (`CLS = 0` skeletons), `empty`, and `error` states exist; `<100ms` interaction feedback and pagination/debounce budgets match `02_PROTOTYPE_REVIEW.md`.
+6. **Copy & Humanizer Alignment:** Direct, natural UI microcopy (zero Lorem Ipsum, zero AI clichés).
+7. **Responsive & Longest-Locale Resilience (`DF-012`):** Clean rendering across `375px`, `768px`, and `1280px+` with zero clipping or overflow under text expansion.
+8. **Accessibility & Keyboard Ergonomics:** Semantic landmarks, full `Tab`/`Enter`/`Esc` keyboard navigation, visible `:focus-visible`, and `>= 44x44px` mobile touch targets.
+9. **Structural Anti-Slop & Hardening (`DF-019`):** Zero generic AI visual clichés (gratuitous purple/blue gradients, low-contrast grey cards everywhere, emoji icons, decorative blobs, orphaned DOM wrappers), and GPU-only transitions respecting `prefers-reduced-motion`.
+- **Optional CLI Visual QA (`vercel-labs/agent-browser`):** When `agent-browser` (Apache-2.0) is installed locally, run headless CLI viewport/DOM verification across `375px`, `768px`, and `1280px+` and cite the output; otherwise fall back cleanly to code/CSS inspection + existing UI tests.
+- Record Verdict (`PASS`/`FAIL`) in `04_QA_AND_SECURITY_REPORT.md`. If `FAIL`, return to Stage 3.3 before HITL.
 
 ## Exit Gate
 - [ ] 4-Phase Security, Privacy, Spec Diff & Legal Gate = **PASS** (or Legal `N/A`) with Coverage Ledger and 3-state verdicts recorded in `04_QA_AND_SECURITY_REPORT.md`.

@@ -25,9 +25,13 @@ description: >-
 2. **Apply `ponytail-minimalism`:** Write the smallest, cleanest diff that fulfills `02_CONTRACT_AND_SECURITY.md`.
 3. **Enforce Scope Guard:** If any subagent spots a nice-to-have refactor or extra feature outside `01_SCOPE.md`, **do NOT implement it**. Append it to `docs/ai-context/AI_PROPOSALS.md` with category, rationale, and suggested sprint timing.
 4. **English-Only:** All code, identifiers, comments, logs, and tests in English.
-5. **3-Strike Root-Cause Circuit Breaker & Verification-Before-Completion:**
+5. **3-Strike Root-Cause Circuit Breaker, Optional Critical-Domain TDD & Verification-Before-Completion:**
    - Never claim a sub-stage, build, or test passes without executing the actual command *after the final edit* and recording real output.
+   - If `02_CONTRACT_AND_SECURITY.md` enables **Critical-Domain TDD (`DF-017`)** for high-risk modules (auth, billing, parsers, state machines, migrations), write failing specification tests first (Red -> Green -> Refactor) before implementing those modules.
    - If a bug or failing test persists after 2–3 fix attempts, **STOP** blind patching, trace the root cause systematically, and re-evaluate `02_CONTRACT_AND_SECURITY.md` before writing another edit.
+6. **Live Docs & Concise Tool-Output Discipline (`DF-018` — 100% MIT, Zero ELv2):**
+   - For library/framework API lookups, prefer optional `upstash/context7` MCP (`resolve-library-id` -> `query-docs` with tight queries) with automatic graceful fallback to `search_web` / official docs when Context7 is unavailable.
+   - Keep command outputs compact: use bounded flags (`--short`, `-q`, `--stat`, `tail -n`), redirect verbose test/build dumps to temporary scratch logs rather than flooding the context window, and return crisp structured summaries in `03_HANDOFF_*.md`.
 
 ## Sub-Stages (Run Only Those Declared in Stage 02.1)
 

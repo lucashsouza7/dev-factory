@@ -8,6 +8,16 @@
 - **Infra / CI:** <Docker, GitHub Actions>
 - **Release Management (`DF-016`):** `ENABLED` | `DISABLED` *(when `ENABLED`: SemVer + mirrored `CHANGELOG.md` & `CHANGELOG.pt-BR.md` + latest 3 releases in `README*.md` + `.github/workflows/release.yml` prepared at Stage 07)*
 
+## Project Priority Drivers (`DF-017`)
+> Ranked top 3–5 drivers used by Stage 02 Multi-Path Architecture Decision Matrices (e.g., Security/Compliance, Simplicity/Zero-Cost, Latency/Performance, Maintainability, Time-to-Market).
+1. `<Primary Driver>` — `<concise constraint>`
+2. `<Secondary Driver>` — `<concise constraint>`
+3. `<Tertiary Driver>` — `<concise constraint>`
+
+## Architectural Invariants (`DF-018` — Promoted via Stage 06 `Reflect`)
+> Permanent rules consolidated from recurring `LESSONS_LEARNED.md` patterns so past failure classes never recur.
+- `<Invariant — e.g., Every subprocess call uses shell=False and explicit argument lists>`
+
 ## Repository Layout
 ```text
 <root>/
