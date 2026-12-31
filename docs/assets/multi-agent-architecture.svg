@@ -102,19 +102,19 @@
 
   <!-- Right Column: Mechanical Guardrails & CI -->
   <rect class="zone-red" x="840" y="92" width="244" height="162"/>
-  <text class="zone-h" x="856" y="116">Local PreToolUse Hook</text>
-  <text class="sub-p" x="856" y="140">• Blocks gh pr merge / approve</text>
-  <text class="sub-p" x="856" y="162">• Blocks direct push to main</text>
-  <text class="sub-p" x="856" y="184">• Blocks git push --force / -f</text>
+  <text class="zone-h" x="856" y="116">Local Hook (macOS/Linux/Win)</text>
+  <text class="sub-p" x="856" y="140">• Blocks gh pr/api merge &amp; approve</text>
+  <text class="sub-p" x="856" y="162">• Blocks main, --force &amp; --all push</text>
+  <text class="sub-p" x="856" y="184">• Blocks staged, add &amp; -a secrets</text>
   <text class="sub-p" x="856" y="206">• Blocks .env, keys &amp; 9 secret</text>
-  <text class="sub-p" x="856" y="224">  patterns on commit/push</text>
+  <text class="sub-p" x="856" y="224">  patterns across POSIX &amp; Win</text>
 
   <rect class="zone" x="840" y="270" width="244" height="176"/>
-  <text class="zone-h" x="856" y="294">Deterministic CLI &amp; CI</text>
+  <text class="zone-h" x="856" y="294">Deterministic CLI &amp; 3-OS CI</text>
   <text class="sub-p" x="856" y="317">• github_pr_helper.py preflight</text>
   <text class="sub-p" x="856" y="338">• git_privacy_hygiene.py audit</text>
   <text class="sub-p" x="856" y="359">• release_notes_helper.py verify</text>
-  <text class="sub-p" x="856" y="380">• humanizer_lint.py (EN/PT-BR)</text>
-  <text class="sub-p" x="856" y="401">• Unit tests + Gitleaks history</text>
+  <text class="sub-p" x="856" y="380">• humanizer_lint + svg_layout_lint</text>
+  <text class="sub-p" x="856" y="401">• 3-OS unit tests + Gitleaks CI</text>
   <text class="sub-p" x="856" y="422">• release.yml post-merge publish</text>
 </svg>

@@ -42,8 +42,9 @@ Execute stages in order. Never enter Stage N+1 until Stage N's required artifact
 - **Fast-Track (`fast-track-hotfix`):** For urgent bugs or micro-fixes: Auto Git/PR Preflight + `fix/...` branch -> Bug-First Red-Green fix + cumulative regression tests -> Security & Humanizer -> quick HITL -> update context, `REGRESSION_MATRIX.md` & `PATCH` release notes (if Release Management is enabled) -> PR waiting for human merge.
 - **On-Demand Specialists:** Users can also invoke `knowledge-discovery` (`skills.sh`, `awesome-*`, `public-apis`, optional `context7`), `ui-prototyping` / `ui-prototyper` (interactive clickable HTML prototypes before coding), `release-management` / `release-manager` (bilingual SemVer release notes), `legal-compliance` (license/IP/LGPD/GDPR/ToS review), `ollama-model-advisor` (host hardware & headroom model advisor), or `archify-diagrams` (professional SVG/PNG/HTML architecture diagrams with Mermaid fallback) manually at any time outside a sprint ceremony.
 
-## 3. Session Hygiene
+## 3. Session Hygiene & Cross-OS CLI Note
 - Prefer starting a fresh conversation per sprint (or `/compact` on long runs) and hydrating context solely from `docs/ai-context/*.md` (open `docs/ai-context/prototypes/*.html` strictly on demand when designing or modifying that UI surface) to keep token usage minimal. When pausing mid-sprint or handing off across sessions, use `templates/sprint/SESSION_HANDOFF.md` (`DF-017`).
+- **Cross-OS Script Invocation (macOS, Linux & Windows):** Examples in skills use `python3 ~/.gemini/config/plugins/dev-factory/scripts/<script>.py`. On Windows (PowerShell or `cmd`), substitute `python` or `py -3` if `python3` is unavailable and `%USERPROFILE%\.gemini\config\plugins\dev-factory\scripts\<script>.py` (or `$HOME\.gemini\...` in PowerShell).
 
 ## 4. Evolving Dev Factory Itself
 - Treat `~/.gemini/config/plugins/dev-factory/` as a living product governed by these same rules (`Repository Visibility: PUBLIC`, `Release Management: ENABLED`).

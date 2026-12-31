@@ -164,6 +164,46 @@ class GitPrivacyHygieneTests(unittest.TestCase):
         self.assertIn("origin/feat/still-open", remotes_left)
         self.assertIn("origin/main", remotes_left)
 
+    def test_audit_scans_tsx_sql_example_and_all_windows_path_variants(self) -> None:
+        win_slash = "C:" + "/Users/" + "bob_win/work"
+        win_escaped = "C:" + "\\\\Users\\\\" + "carol_win\\\\repo"
+        linux_path = "/" + "home/" + "dave_dev/src"
+
+        (self.local / "App.tsx").write_text(f'const p = "{win_slash}";\n', encoding="utf-8")
+        (self.local / "schema.sql").write_text(f"-- exported from {linux_path}\n", encoding="utf-8")
+        (self.local / ".env.example").write_text(f'WIN_PATH="{win_escaped}"\n', encoding="utf-8")
+        _git(self.local, "add", "App.tsx", "schema.sql", ".env.example")
+        _git(self.local, "commit", "-m", "feat: add tsx sql and env example")
+
+        findings = hygiene.audit_repository(self.local, include_history=False)
+        locations = {f.location.split(":")[0] for f in findings}
+        rules = {f.rule for f in findings}
+        self.assertIn("App.tsx", locations)
+        self.assertIn("schema.sql", locations)
+        self.assertIn(".env.example", locations)
+        self.assertIn("local_windows_path", rules)
+        self.assertIn("local_linux_path", rules)
+
+    def test_audit_and_rewrite_history_scrub_author_and_committer_emails(self) -> None:
+        personal_email = "real.person" + "@" + "gmail.com"
+        _git(self.local, "config", "user.email", personal_email)
+        (self.local / "clean.md").write_text("Clean file body.\n", encoding="utf-8")
+        _git(self.local, "add", "clean.md")
+        _git(self.local, "commit", "-m", "docs: clean commit message")
+
+        hist_before = hygiene.audit_repository(self.local, include_history=True)
+        self.assertTrue(any(f.rule == "personal_email" for f in hist_before))
+
+        backup_file = self.root / "author-backup.bundle"
+        applied = hygiene.rewrite_git_history(
+            self.local,
+            replacements=[(personal_email, "bot@users.noreply.github.com")],
+            backup_bundle=backup_file,
+            apply=True,
+        )
+        self.assertGreaterEqual(int(applied["replacements_applied"]), 2)
+        self.assertEqual(hygiene.audit_repository(self.local, include_history=True), [])
+
 
 if __name__ == "__main__":
     unittest.main()

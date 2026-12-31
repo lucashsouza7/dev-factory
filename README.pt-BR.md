@@ -2,10 +2,10 @@
 
 # Dev Factory
 
-![Versão](https://img.shields.io/badge/version-1.0.1-0F172A)
+![Versão](https://img.shields.io/badge/version-1.1.0-0F172A)
 ![Licença: MIT](https://img.shields.io/badge/License-MIT-15803D)
 ![Python: 3.9+ stdlib](https://img.shields.io/badge/Python-3.9%2B%20stdlib-2563EB)
-![CI: GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF)
+[![CI: Dev Factory](https://github.com/lucashsouza7/dev-factory/actions/workflows/ci.yml/badge.svg)](https://github.com/lucashsouza7/dev-factory/actions/workflows/ci.yml)
 ![SO: macOS | Linux | Windows](https://img.shields.io/badge/OS-macOS%20%7C%20Linux%20%7C%20Windows-475569)
 
 O Dev Factory é um plugin zero-dependência para o Antigravity que organiza o desenvolvimento de software assistido por IA em 8 etapas com portões de qualidade (`00` a `07`). Ele substitui prompts soltos por contratos compartilhados, verificações automatizadas, baixo consumo de tokens e controle humano sobre priorização, aceite funcional e merge de Pull Requests.
@@ -24,10 +24,10 @@ Agentes de código geram alterações rápido, mas sem travas claras eles escapa
 | **01 Intake e Backlog** | Preflight automático de Git/PR, checagem de governança, comitê de 5 áreas (Produto, Eng, Seg, UX/UI, Legal) e análise de conflitos | `01_SCOPE.md`, `BACKLOG.md` atualizado | **Checkpoint #1** |
 | **02 Contratos e Design** | Auditoria de camadas/CI/Ollama, matriz de decisão arquitetural, impacto de regressão, `DESIGN.md` multiplataforma, protótipos interativos (`ui-prototyper`), fronteiras de confiança AppSec/Legal | `02_CONTRACT_AND_SECURITY.md`, `DESIGN.md`, `02_PROTOTYPE_REVIEW.md` | **Checkpoint #1.5 (Protótipo)** |
 | **03 Build Multiagente** | Confirma protótipo aprovado, branch via preflight, Infra/Backend/Frontend no contrato e protótipo, regressão cumulativa completa e QA de i18n | `03_HANDOFF_*.md`, seção QA do `04_REPORT` | Automático |
-| **04 Quality Gates** | AppSec em 4 fases (Coverage Ledger + Refutação + auditoria Public-Repo) + Legal + Spec Diff (`4.1`), `humanizer_lint.py` + locale/i18n (`4.2`), conformidade visual UX/UI (`4.3`) | `04_QA_AND_SECURITY_REPORT.md` (100% PASS) | Automático |
+| **04 Quality Gates** | AppSec em 4 fases (Coverage Ledger + Refutação + auditoria Public-Repo) + Legal + Spec Diff (`4.1`), `humanizer_lint.py` + locale/i18n (`4.2`), revisão UX/UI em 9 passagens + Visual Eyes em SVG (`4.3`) | `04_QA_AND_SECURITY_REPORT.md` (100% PASS) | Automático |
 | **05 HITL Guiado e Retro** | Início e logs em 1 comando, smoke check de fluxos antigos, troca de idioma ao vivo, correção Red-Green e lições aprendidas | `05_HITL_TEST_GUIDE.md`, `LESSONS_LEARNED.md` | **Checkpoint #2** |
-| **06 Engenharia de Contexto** | Auditoria do diff final pós-HITL, arquivamento do protótipo vencedor em `docs/ai-context/prototypes/`, paridade 1:1 `DELIVERIES.md`/`REGRESSION_MATRIX.md`, READMEs bilíngues | `docs/ai-context/*` e `README*.md` sincronizados | Automático |
-| **07 Release, PR e CI** | `release-manager` (SemVer + `CHANGELOG*.md` espelhados + últimos 3 releases nos READMEs), commits em inglês, abertura automática do PR e espera por CI 100% verde | PR aberto + `release.yml` pós-merge | **Checkpoint #3 (Merge)** |
+| **06 Engenharia de Contexto** | Auditoria do diff final pós-HITL, invariantes `Reflect`, arquivamento do protótipo vencedor em `docs/ai-context/prototypes/`, paridade 1:1 `DELIVERIES.md`/`REGRESSION_MATRIX.md`, READMEs bilíngues | `docs/ai-context/*` e `README*.md` sincronizados | Automático |
+| **07 Release, PR e CI** | `release-manager` (SemVer + `CHANGELOG*.md` espelhados + últimos 3 releases nos READMEs), commits em inglês, abertura automática do PR e espera por CI 3-OS 100% verde | PR aberto + `release.yml` pós-merge | **Checkpoint #3 (Merge)** |
 
 Duas trilhas auxiliares complementam o fluxo principal:
 - **Fast-Track Hotfix (`skills/fast-track-hotfix`):** Trilha rápida para bugs urgentes com branch `fix/` criada via preflight, teste de regressão Red-Green antes da correção, trava de 3 tentativas na causa raiz, HITL enxuto, atualização `PATCH` de release (se ativo) e abertura automática de PR.
@@ -41,11 +41,12 @@ Duas trilhas auxiliares complementam o fluxo principal:
 | :--- | :--- |
 | `rules/AGENTS.md` | Leis globais: código e docs técnicos em inglês, política zero-custo/open-source, endurecimento para repositórios públicos, preflight automático de Git/PR, merge exclusivo do humano, Scope Guard, evidência real antes de concluir, trava de 3 tentativas e correção Red-Green. |
 | `agents/` (8 subagentes) | `ui-prototyper` (protótipos HTML clicáveis antes de codar), `release-manager` (SemVer e changelogs bilíngues na Etapa 07), `backend-engineer`, `frontend-engineer`, `ux-ui-designer` (`DESIGN.md` multiplataforma), `qa-integrator` (`REGRESSION_MATRIX.md` cumulativa e paridade i18n), `security-auditor` (4 fases com Coverage Ledger e Refutação) e `legal-compliance` sob demanda. |
-| `hooks.json` + `scripts/secret_and_merge_guard.py` | Trava local (`PreToolUse`) que bloqueia `gh pr merge`, `gh pr review --approve`, `git push` direto na `main`/`master`, `git push --force`/`-f`/`--mirror`, `.env`/chaves privadas no stage e 9 padrões de segredos. |
+| `hooks.json` + `scripts/secret_and_merge_guard.py` | Trava local multi-SO (`PreToolUse` em macOS, Linux e Windows) que bloqueia merge/aprovação via `gh`/`gh.exe` e `gh api`, `git push` direto na `main`/`master`, `--force`/`-f`/`--mirror`/`--all` e `.env`/chaves/9 padrões de segredos no stage, `git add` encadeado e `git commit -a`. |
 | `scripts/github_pr_helper.py` | CLI em Python stdlib para `preflight` (fetch, checagem de PRs abertos, fast-forward seguro e criação de branch), `create-pr` e `wait-checks` via `GH_TOKEN`, `GITHUB_TOKEN` ou credenciais Git locais. |
-| `scripts/git_privacy_hygiene.py` | CLI em Python stdlib para `audit` (varredura de caminhos locais, e-mails pessoais e IPs internos no código e histórico), `prune-remotes` (limpeza de branches remotas já mergeadas) e `rewrite-history` com backup `.bundle` prévio. |
+| `scripts/git_privacy_hygiene.py` | CLI em Python stdlib para `audit` (varredura de caminhos locais POSIX/Windows, e-mails pessoais, IPs internos e autor/committer no código e histórico), `prune-remotes` (limpeza de branches remotas já mergeadas) e `rewrite-history` com backup `.bundle` prévio. |
 | `scripts/release_notes_helper.py` | CLI em Python stdlib que valida paridade SemVer entre manifesto, `CHANGELOG.md`, `CHANGELOG.pt-BR.md` e os últimos 3 releases nos READMEs, além de extrair notas bilíngues para o `.github/workflows/release.yml`. |
 | `scripts/humanizer_lint.py` | Linter determinístico zero-dependência (EN e PT-BR) que bloqueia clichês de IA, contrastes artificiais, excesso de travessões, listas mecânicas em negrito e excesso de emojis em READMEs, changelogs, backlog e PRs. |
+| `scripts/svg_layout_lint.py` | Linter determinístico zero-dependência para SVGs que valida XML seguro (zero scripts) e detecta textos vazando de cards ou da área do canvas. |
 | `scripts/ollama_model_advisor.py` | Analisa hardware e folga de memória para SO e Docker para recomendar modelos locais balanceados no Ollama (`general`, `coding`, `reasoning`). |
 
 ## Pré-requisitos
@@ -57,12 +58,12 @@ Duas trilhas auxiliares complementam o fluxo principal:
 
 ## Instalação (macOS, Linux e Windows)
 
-Clone o repositório em uma pasta da sua máquina e vincule (ou copie) para a pasta global de plugins do Antigravity. Substitua `<repo-url>` pela URL deste repositório (ou do seu fork).
+Clone o repositório em uma pasta da sua máquina e vincule (ou copie) para a pasta global de plugins do Antigravity.
 
 ### macOS e Linux
 
 ```bash
-git clone <repo-url> ~/dev-factory
+git clone https://github.com/lucashsouza7/dev-factory.git ~/dev-factory
 mkdir -p ~/.gemini/config/plugins
 ln -s ~/dev-factory ~/.gemini/config/plugins/dev-factory
 ```
@@ -78,7 +79,7 @@ git -C ~/.gemini/config/plugins/dev-factory pull
 Opção A: Criar uma junção de diretório (não exige permissão de Administrador no Windows 10/11):
 
 ```powershell
-git clone <repo-url> "$HOME\dev-factory"
+git clone https://github.com/lucashsouza7/dev-factory.git "$HOME\dev-factory"
 New-Item -ItemType Directory -Force -Path "$HOME\.gemini\config\plugins" | Out-Null
 New-Item -ItemType Junction -Path "$HOME\.gemini\config\plugins\dev-factory" -Target "$HOME\dev-factory"
 ```
@@ -87,7 +88,7 @@ Opção B: Se o ambiente bloquear junções ou symlinks, clone diretamente na pa
 
 ```powershell
 New-Item -ItemType Directory -Force -Path "$HOME\.gemini\config\plugins" | Out-Null
-git clone <repo-url> "$HOME\.gemini\config\plugins\dev-factory"
+git clone https://github.com/lucashsouza7/dev-factory.git "$HOME\.gemini\config\plugins\dev-factory"
 ```
 
 Para atualizar depois no Windows:
@@ -127,8 +128,9 @@ Todos os scripts rodam localmente, sem bibliotecas externas e sem telemetria:
 | `scripts/git_privacy_hygiene.py` | `audit [--include-history]`, `prune-remotes [--apply]`, `rewrite-history --replace ANTIGO=NOVO [--apply]` | Audita caminhos locais/e-mails pessoais/IPs internos, remove branches remotas já mergeadas e higieniza histórico Git após gerar backup `.bundle`. |
 | `scripts/release_notes_helper.py` | `verify [--top-n 3]`, `extract [--version <X.Y.Z>]`, `current-version` | Valida paridade SemVer entre manifesto, `CHANGELOG.md`, `CHANGELOG.pt-BR.md` e os últimos 3 releases nos READMEs, e extrai notas bilíngues para o GitHub Releases. |
 | `scripts/humanizer_lint.py` | `<arquivos...> [--max-bold-list-run 3] [--max-em-dashes 3] [--json]` | Portão determinístico (EN e PT-BR) que bloqueia clichês de IA em READMEs, changelogs, backlog e descrições de PR. |
+| `scripts/svg_layout_lint.py` | `<arquivos...> [--min-padding 4.0] [--json]` | Valida segurança XML de SVGs (zero scripts) e detecta textos vazando de containers ou do canvas. |
 | `scripts/ollama_model_advisor.py` | `[--use-case general\|coding\|reasoning\|all] [--no-docker] [--offline] [--json]` | Recomenda modelos locais no Ollama respeitando RAM/VRAM e folga de SO + Docker. |
-| `scripts/secret_and_merge_guard.py` | Configurado automaticamente no `hooks.json` (`PreToolUse`) | Bloqueia merges/aprovações de PR, pushes diretos na `main`/`master`, `--force`/`-f` e segredos no stage. |
+| `scripts/secret_and_merge_guard.py` | Configurado automaticamente no `hooks.json` (`PreToolUse`, macOS/Linux/Windows) | Bloqueia merges/aprovações de PR (`gh` e `gh api`), pushes diretos na `main`/`master`, `--force`/`-f`/`--all` e segredos no stage, `git add` encadeado ou `git commit -a`. |
 
 ## Estrutura do Projeto
 
@@ -143,8 +145,9 @@ dev-factory/
 ├── tests/                       # Suíte cumulativa de testes unitários (unittest)
 ├── templates/                   # Templates reutilizáveis de contexto, sprint, README/CHANGELOG bilíngues e workflows
 ├── docs/
-│   ├── ai-context/              # Memória viva do próprio Dev Factory (PRODUCT, ARCHITECTURE, SECURITY, REGRESSION_MATRIX, BACKLOG, DELIVERIES, LESSONS_LEARNED)
-│   └── assets/                  # Diagramas vetoriais SVG prontos para GitHub e LinkedIn
+│   ├── ai-context/              # Memória viva do Dev Factory (PRODUCT, ARCHITECTURE, SECURITY, REGRESSION_MATRIX, BACKLOG, DELIVERIES, LESSONS_LEARNED, AI_PROPOSALS)
+│   ├── assets/                  # Diagramas vetoriais SVG prontos para GitHub e LinkedIn
+│   └── sprints/                 # Escopos, contratos, relatórios QA/AppSec e roteiros HITL por sprint
 ├── .github/workflows/           # CI gratuito (ci.yml) e publicador pós-merge de GitHub Releases bilíngues (release.yml)
 ├── CHANGELOG.pt-BR.md           # Histórico de versões em Português (espelhado com CHANGELOG.md)
 ├── LICENSE                      # Licença MIT oficial (Copyright (c) 2026 Lucas Souza)
@@ -165,13 +168,16 @@ python3 -m unittest discover -s tests -v
 # 2. Auditoria anti-leak de caminhos locais e dados pessoais
 python3 scripts/git_privacy_hygiene.py audit
 
-# 3. Verificação de paridade dos changelogs bilíngues e últimos 3 releases nos READMEs
+# 3. Linter de segurança e layout de diagramas SVG
+python3 scripts/svg_layout_lint.py docs/assets/*.svg
+
+# 4. Verificação de paridade dos changelogs bilíngues e últimos 3 releases nos READMEs
 python3 scripts/release_notes_helper.py verify --top-n 3
 
-# 4. Linter automatizado do Humanizer nos textos voltados a humanos
+# 5. Linter automatizado do Humanizer nos textos voltados a humanos
 python3 scripts/humanizer_lint.py README.md README.pt-BR.md CHANGELOG.md CHANGELOG.pt-BR.md docs/ai-context/BACKLOG.md templates/README.md templates/README.pt-BR.md templates/CHANGELOG.md templates/CHANGELOG.pt-BR.md
 
-# 5. Validação de sintaxe Python
+# 6. Validação de sintaxe Python
 python3 -m py_compile scripts/*.py tests/*.py
 ```
 
@@ -181,9 +187,9 @@ No Windows PowerShell, use `python` (ou `py -3`) no lugar de `python3` se necess
 
 | Versão | Data | Destaques |
 | :--- | :--- | :--- |
+| `v1.1.0` | `2026-12-31` | Sprint 01 (`DF-001a`..`DF-001h`): endurecidos `secret_and_merge_guard.py` e `hooks.json` para macOS/Linux/Windows, adicionada matriz gratuita de testes em 3 SOs no CI (`ubuntu`, `macos`, `windows`), expandido `git_privacy_hygiene.py` para `.tsx`/`.sql`/histórico de autor e committer, atualizado `SECURITY.md` para `1.x`, auditados READMEs bilíngues e SVGs Archify, e adotada governança por sprints em `docs/ai-context/` e `templates/`. |
 | `v1.0.1` | `2026-12-29` | Corrigido o corte de texto no card `FAST-TRACK` em `docs/assets/workflow-pipeline.svg`, adicionado o linter zero-dependência `scripts/svg_layout_lint.py` (+ testes) no CI e instituída a verificação visual obrigatória ("Visual Eyes") na Etapa 4.3, `archify-diagrams` e `ux-ui-designer`. |
 | `v1.0.0` | `2026-12-29` | Primeira versão pública estável: adicionados `knowledge-discovery` (`skills.sh`, `awesome-*`, `public-apis`), Priority Drivers + matrizes de decisão na Etapa 02, TDD opcional em domínios críticos e Session Handoffs (`DF-017`); busca opcional no Context7, disciplina de saída MIT e passo `Reflect` na Etapa 06 (`DF-018`); revisão UX/UI em 9 passagens (CC BY 4.0) + `Name the Default -> Anchor -> Pivot` + `agent-browser` opcional (`DF-019`); e nota opcional de `fastsh` no Windows com SHA-256 e aviso de hooks (`DF-020`). |
-| `v0.8.0` | `2026-12-29` | Adicionadas governança obrigatória `PUBLIC`/`PRIVATE` + `scripts/git_privacy_hygiene.py` (`DF-014`), `security-auditor` em 4 fases com Coverage Ledger e Refutação (`DF-015`) e `release-manager` na Etapa 07 com `CHANGELOG*.md` espelhados, últimos 3 releases nos READMEs e `release.yml` pós-merge (`DF-016`). |
 
 Consulte o histórico completo em [CHANGELOG.pt-BR.md](./CHANGELOG.pt-BR.md).
 

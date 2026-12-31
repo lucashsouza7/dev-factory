@@ -68,7 +68,7 @@
   <rect class="badge-amber" x="584" y="104" width="66" height="19"/>
   <text class="badge-text" x="592" y="117">STAGE 02</text>
   <text class="card-h" x="658" y="118">Contracts &amp; Proto</text>
-  <text class="card-p" x="584" y="140">• Readiness, CI, Ollama &amp; impact</text>
+  <text class="card-p" x="584" y="140">• Readiness, Matrix &amp; Ollama</text>
   <text class="card-p" x="584" y="158">• Multi-platform DESIGN + Proto</text>
   <text class="card-p" x="584" y="176">• Trust boundaries, AppSec &amp; Legal</text>
   <text class="pill-text" x="584" y="198">CHECKPOINT #1.5: APPROVE PROTOTYPE</text>
@@ -94,7 +94,7 @@
   <text class="card-h" x="122" y="280">Quality Gates</text>
   <text class="card-p" x="48" y="302">• 4.1 4-Phase Sec, Privacy &amp; Legal</text>
   <text class="card-p" x="48" y="320">• 4.2 humanizer_lint + i18n/TZ</text>
-  <text class="card-p" x="48" y="338">• 4.3 DESIGN + Prototype audit</text>
+  <text class="card-p" x="48" y="338">• 4.3 DESIGN + Visual Eyes / SVG</text>
   <text class="card-p" x="48" y="356">• Coverage ledger + disprove pass</text>
 
   <line class="edge" x1="270" y1="315" x2="296" y2="315" marker-end="url(#arrow)"/>
@@ -114,7 +114,7 @@
   <rect class="badge-dark" x="584" y="266" width="66" height="19"/>
   <text class="badge-text" x="592" y="279">STAGE 06</text>
   <text class="card-h" x="658" y="280">Context Sync</text>
-  <text class="card-p" x="584" y="302">• Full diff &amp; fix-history audit</text>
+  <text class="card-p" x="584" y="302">• Reflect invariants &amp; diff audit</text>
   <text class="card-p" x="584" y="320">• Archive winning prototype HTML</text>
   <text class="card-p" x="584" y="338">• 1:1 DELIVERIES / REGRESSION</text>
   <text class="card-p" x="584" y="356">• Sync EN/PT-BR README + lint 0</text>
@@ -126,7 +126,7 @@
   <text class="badge-text" x="864" y="279">STAGE 07</text>
   <text class="card-h" x="930" y="280">Release, PR &amp; CI</text>
   <text class="card-p" x="856" y="302">• release-manager: SemVer &amp; notes</text>
-  <text class="card-p" x="856" y="320">• Auto PR creation + green CI wait</text>
+  <text class="card-p" x="856" y="320">• Auto PR + 3-OS green CI wait</text>
   <text class="card-p" x="856" y="338">• Post-merge release.yml publish</text>
   <text class="pill-text" x="856" y="360">HARD STOP: CHECKPOINT #3 (MERGE)</text>
 

@@ -4,6 +4,20 @@
 
 Todas as mudanças relevantes do `Dev Factory` são documentadas neste arquivo. O formato segue o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/spec/v2.0.0.html).
 
+## [v1.1.0] - 2026-12-31
+### Segurança
+- Endurecido o `scripts/secret_and_merge_guard.py` para macOS, Linux e Windows (`DF-001a`, `DF-001b`): inspeciona arquivos citados em `git add && git commit` encadeados e alterações rastreadas em `git commit -a`, normaliza barras invertidas no Windows (`config\.env`), reconhece `git.exe` e `gh.exe`, resolve `cd` (POSIX), `cd /d` (Windows) e `Set-Location` (PowerShell), bloqueia `git push --all` e chamadas `gh api` de merge/aprovação de PR, e evita fail-open em comandos `git`/`gh` com aspas malformadas.
+- Tornada a execução Python do `hooks.json` resiliente em macOS, Linux e Windows (`python3` -> `python` -> `py -3`) para que a ausência de `python3` ou o stub da Microsoft Store nunca desative a trava local silenciosamente (`DF-001c`).
+- Expandido o `scripts/git_privacy_hygiene.py` (`DF-001d`, `DF-001e`) para auditar arquivos `.tsx`, `.jsx`, `.mjs`, `.cjs`, `.sql`, `.go`, `.rs`, `.java`, `.kt`, `.rb`, `.php`, `.vue`, `.svelte`, `.xml`, `.csv`, `.tf`, `.example`, `.sample` e `.conf`, detectar caminhos `C:/Users/...` e `C:\\Users\\...` escapados em JSON, e auditar/higienizar metadados `author` e `committer` em `audit --include-history` e `rewrite-history`.
+- Atualizada a tabela `Supported Versions` em `SECURITY.md` de `2.x` para a linha pública ativa `1.x` (`v1.0.x`) (`DF-001f`).
+
+### Adicionado
+- Adicionada matriz gratuita de testes unitários em 3 sistemas operacionais (`ubuntu-latest`, `macos-latest`, `windows-latest`) no `.github/workflows/ci.yml` e orientação de comandos multi-SO em `rules/AGENTS.md` (`DF-001c`).
+- Adotada a governança por sprints em `docs/ai-context/*`, `.github/PULL_REQUEST_TEMPLATE.md` e nos templates reutilizáveis `templates/ai-context/*` e `templates/sprint/01_SCOPE.md` (`DF-001h`): `BACKLOG.md` agrupado por sprints (IDs `DF-<sprint><letra>`, status em MAIÚSCULAS, histórico reverso com data de merge), coluna `Sprint / Release` em `DELIVERIES.md`, `LESSONS_LEARNED.md` mais recente no topo e regras de manutenção em `REGRESSION_MATRIX.md`.
+
+### Alterado
+- Auditados `README.md`, `README.pt-BR.md` e os dois diagramas SVG (`docs/assets/workflow-pipeline.svg` e `docs/assets/multi-agent-architecture.svg`) (`DF-001g`): documentado o `scripts/svg_layout_lint.py` nas seções de arquitetura, CLIs e testes, substituído o placeholder `<repo-url>` pela URL pública real e badge do CI, sincronizadas as tabelas EN/PT-BR e validados ambos os SVGs com `svg_layout_lint.py` e inspeção Visual Eyes em PNG.
+
 ## [v1.0.1] - 2026-12-29
 ### Corrigido
 - Corrigido o corte/transbordamento de texto no card `FAST-TRACK` em `docs/assets/workflow-pipeline.svg`, ajustando largura e espaçamento para que `FAST-TRACK` e `ON-DEMAND` fiquem sem colisão de bordas.

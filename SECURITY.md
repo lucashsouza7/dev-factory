@@ -4,8 +4,8 @@
 
 | Version | Supported |
 | :--- | :---: |
-| `2.x` | Yes |
-| `1.x` | Security fixes via upgrade to `2.x` |
+| `1.x` (`v1.0.x`) | Yes |
+| `< 1.0` | Upgrade to latest `1.x` |
 
 ## Reporting a Vulnerability
 If you find a security issue in `Dev Factory` (for example, a bypass in `scripts/secret_and_merge_guard.py`, unsafe credential handling in `scripts/github_pr_helper.py`, or a command injection flaw), please report it privately through **GitHub Security Advisories** ("Security" tab -> "Report a vulnerability") rather than opening a public Issue.
