@@ -6,7 +6,23 @@
 
 ## Approved Roadmap (Sprint Packages)
 
-*(No pending sprints — ready for next Stage 01 intake.)*
+### Sprint 04: Privacy Hygiene, Monorepo Releases & Cross-OS Repo Parity
+| Sprint | ID | Title & User Value (Humanized) | Depends On | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Sprint 04 | DF-004a | **Add `.gitattributes` to Dev Factory and Validate in CI:** Add LF cross-OS `.gitattributes` to the repository root and enforce its presence in `.github/workflows/ci.yml` (`PROP-017`). | DF-001c | READY |
+| Sprint 04 | DF-004b | **Expand Non-Root Docker User Allowlist (`git_privacy_hygiene.py`):** Allow standard non-root container users (`appuser`, `node`, `nextjs`, `python`, `app`) under `/home/` to eliminate false positives in Dockerfiles and docs, with unit tests (`PROP-018`). | DF-014 | READY |
+| Sprint 04 | DF-004c | **Detect Local mDNS/LAN Hostnames in Commit Emails (`git_privacy_hygiene.py`):** Flag `.local`, `.lan`, `.home`, `.home.arpa`, and `.internal` hostnames in commit author/committer metadata during `--include-history` audits, with unit tests (`PROP-019`). | DF-001e | READY |
+| Sprint 04 | DF-004d | **Upgrade Release Workflow Template (`templates/github/workflows/release.yml`):** Bump `actions/checkout` to `@v7` and emit `outputs.created` (`true`/`false`) so downstream jobs like GHCR Docker builds only run when a new release is actually created (`PROP-020`). | DF-003c | READY |
+| Sprint 04 | DF-004e | **Add Monorepo Multi-Manifest Version Parity (`release_notes_helper.py`):** Support optional `--sync-manifests` validation for versioned manifests in subfolders (`VERSION`, `pyproject.toml`, `package.json`, `Cargo.toml`, `manifest.json`, `plugin.json`) with unit tests (`PROP-021`). | DF-003c | READY |
+
+### Sprint 05: Local-First AppSec, Multi-Arch Docker & Docs/Templates Parity
+| Sprint | ID | Title & User Value (Humanized) | Depends On | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Sprint 05 | DF-005a | **Add Local-First, Docker, and `uv` CI AppSec Checks:** Update `skills/stage-04-quality-gates/SKILL.md` and `agents/security-auditor.md` to enforce loopback-only Docker ports (`${BIND_HOST:-127.0.0.1}`), localhost CSRF simple-request `Origin` validation, and `uv run --with pip-audit pip-audit` instead of isolated `uvx pip-audit` (`PROP-022`). | DF-015 | READY |
+| Sprint 05 | DF-005b | **Document Multi-Arch Docker `$BUILDPLATFORM` Pattern for Next.js/SWC:** Add `FROM --platform=$BUILDPLATFORM` guidance for `deps`/`builder` stages (keeping `runner` on the target architecture) in Stage 02/03 infra docs to prevent QEMU ARM64 `SIGILL` crashes (`PROP-023`). | DF-000 | READY |
+| Sprint 05 | DF-005c | **Refresh Public `SECURITY.md` and Internal Security/Regression Docs:** Update `SECURITY.md` (`1.x` latest on `main`, Security Boundaries table, 72h initial response SLA), sync `gitleaks/gitleaks-action@v3` in `docs/ai-context/{SECURITY,ARCHITECTURE}.md`, and refresh `Last Verified` dates in `docs/ai-context/REGRESSION_MATRIX.md` (`PROP-025`). | DF-001f | READY |
+| Sprint 05 | DF-005d | **Standardize Sprint Report Feature ID Placeholder:** Replace legacy `<BL-XXX>` with generic `<ID>` in `templates/sprint/04_QA_AND_SECURITY_REPORT.md` (`PROP-026`). | DF-001h | READY |
+| Sprint 05 | DF-005e | **Add Optional Community and Staging Blocks to README Templates:** Add opt-in sections in `templates/README.md` and `templates/README.pt-BR.md` for an isolated fork Staging guide, Feedback/Issues link, and optional `contrib.rocks` contributors widget (`PROP-027`). | DF-011 | READY |
 
 ## Completed (Moved to DELIVERIES.md)
 > Ordered from most recent to oldest delivery, with the PR merge date recorded for each item. Pre-sprint foundation items (`v0.1.0` to `v1.0.1`) keep their original unlettered `DF-000`..`DF-021` identifiers.
