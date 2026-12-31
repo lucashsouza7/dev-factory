@@ -4,10 +4,12 @@
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 SCRIPT_DIR = pathlib.Path(__file__).resolve().parents[1] / "scripts"
 if str(SCRIPT_DIR) not in sys.path:
@@ -105,6 +107,68 @@ class ReleaseNotesHelperTests(unittest.TestCase):
         self.assertIn("Added automated bilingual release validation.", notes)
         self.assertIn("## Português - PT-BR (`v1.2.0` - 2026-12-29)", notes)
         self.assertIn("Validação automatizada de releases bilíngues.", notes)
+
+    def test_verify_enforces_dedicated_recent_releases_section_and_top_n_cap(self) -> None:
+        # Version mentioned outside ## Recent Releases must not satisfy the check
+        (self.repo / "README.md").write_text(
+            "[English](./README.md) | [Português](./README.pt-BR.md)\n\n"
+            "# Demo v1.2.0 v1.1.0 v1.0.0\n\n"
+            "See [CHANGELOG.md](./CHANGELOG.md).\n",
+            encoding="utf-8",
+        )
+        errors_missing_sec = rel.verify_release_docs(self.repo, top_n=3)
+        self.assertTrue(any("missing a dedicated" in e for e in errors_missing_sec))
+
+        # Listing 4 releases when top_n=3 must fail the exact cap check
+        (self.repo / "README.md").write_text(
+            "[English](./README.md) | [Português](./README.pt-BR.md)\n\n"
+            "# Demo\n\n"
+            "## Recent Releases\n"
+            "| Version | Date | Highlights |\n"
+            "| :--- | :--- | :--- |\n"
+            "| `v1.2.0` | `2026-12-29` | Latest |\n"
+            "| `v1.1.0` | `2026-12-20` | Prev |\n"
+            "| `v1.0.0` | `2026-12-15` | Init |\n"
+            "| `v0.9.0` | `2026-12-10` | Extra old release |\n\n"
+            "Full history in [CHANGELOG.md](./CHANGELOG.md).\n",
+            encoding="utf-8",
+        )
+        errors_cap = rel.verify_release_docs(self.repo, top_n=3)
+        self.assertTrue(any("lists 4 releases (maximum allowed: 3)" in e for e in errors_cap))
+
+    def test_default_release_notes_path_honors_runner_temp_and_tempfile_fallback(self) -> None:
+        custom_tmp = str(self.repo / "runner_tmp")
+        with mock.patch.dict(os.environ, {"RUNNER_TEMP": custom_tmp}, clear=False):
+            p = rel.default_release_notes_path()
+            self.assertEqual(p, pathlib.Path(custom_tmp) / "release_notes.md")
+
+        with mock.patch.dict(os.environ, {"RUNNER_TEMP": ""}, clear=False):
+            p = rel.default_release_notes_path()
+            self.assertEqual(p, pathlib.Path(tempfile.gettempdir()) / "release_notes.md")
+
+    def test_toml_parsing_reads_project_and_package_sections_cleanly(self) -> None:
+        (self.repo / "plugin.json").unlink()
+        (self.repo / "pyproject.toml").write_text(
+            '[build-system]\nrequires = ["setuptools"]\nversion = "9.9.9"\n\n'
+            '[tool.ruff]\nversion = "8.8.8"\n\n'
+            '[project]\nname = "demo"\nversion = "2.4.1"\n',
+            encoding="utf-8",
+        )
+        self.assertEqual(rel.detect_project_version(self.repo), "2.4.1")
+        # Also verify Python 3.9/3.10 fallback path without tomllib
+        with mock.patch.object(rel, "tomllib", None):
+            self.assertEqual(rel.detect_project_version(self.repo), "2.4.1")
+
+        (self.repo / "pyproject.toml").unlink()
+        (self.repo / "Cargo.toml").write_text(
+            '[workspace.package]\nversion = "9.0.0"\n\n'
+            '[dependencies]\nserde = { version = "1.0.0" }\n\n'
+            '[package]\nname = "demo"\nversion = "0.7.3"\n',
+            encoding="utf-8",
+        )
+        self.assertEqual(rel.detect_project_version(self.repo), "0.7.3")
+        with mock.patch.object(rel, "tomllib", None):
+            self.assertEqual(rel.detect_project_version(self.repo), "0.7.3")
 
 
 if __name__ == "__main__":

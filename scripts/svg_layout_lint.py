@@ -24,6 +24,10 @@ CSS_RULE_RE = re.compile(r"\.([A-Za-z0-9_-]+)\s*\{([^}]*)\}")
 FONT_SIZE_RE = re.compile(r"font-size\s*:\s*([0-9.]+)")
 FONT_WEIGHT_RE = re.compile(r"font-weight\s*:\s*([0-9]+|bold)", re.IGNORECASE)
 FONT_FAMILY_RE = re.compile(r"font-family\s*:\s*([^;]+)", re.IGNORECASE)
+TRANSLATE_RE = re.compile(
+    r"translate\(\s*([+-]?(?:\d+\.?\d*|\.\d+))(?:\s*[\s,]\s*([+-]?(?:\d+\.?\d*|\.\d+)))?\s*\)"
+)
+EVENT_ATTR_RE = re.compile(r"^on[a-z]+$", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -68,6 +72,86 @@ def _parse_float(value: Optional[str]) -> Optional[float]:
         return float(cleaned)
     except ValueError:
         return None
+
+
+def _parse_translate(transform: Optional[str]) -> Tuple[float, float]:
+    if not transform:
+        return 0.0, 0.0
+    dx_total = 0.0
+    dy_total = 0.0
+    for match in TRANSLATE_RE.finditer(transform):
+        dx_total += float(match.group(1))
+        if match.group(2) is not None:
+            dy_total += float(match.group(2))
+    return dx_total, dy_total
+
+
+def _collect_geometry_and_xss(
+    elem: ET.Element,
+    label: str,
+    offset_x: float,
+    offset_y: float,
+    canvas_w: Optional[float],
+    canvas_h: Optional[float],
+    rects: List[RectBox],
+    texts: List[Tuple[ET.Element, float, float]],
+    findings: List[Finding],
+    seen_xss: set[str],
+) -> None:
+    tag = _local_tag(elem.tag)
+    for attr_name, attr_val in elem.attrib.items():
+        local_attr = _local_tag(attr_name)
+        if EVENT_ATTR_RE.match(local_attr):
+            key = f"event:{tag}:{local_attr.lower()}"
+            if key not in seen_xss:
+                seen_xss.add(key)
+                findings.append(
+                    Finding(
+                        file=label,
+                        code="SVG_UNSAFE_XSS",
+                        message=f"Inline SVG event handler '{local_attr}=' found on <{tag}>.",
+                    )
+                )
+        if "data:text/html" in attr_val.lower() and "data:text/html" not in seen_xss:
+            seen_xss.add("data:text/html")
+            findings.append(
+                Finding(
+                    file=label,
+                    code="SVG_UNSAFE_XSS",
+                    message=f"Unsafe 'data:text/html' URI found in '{local_attr}' on <{tag}>.",
+                )
+            )
+
+    dx, dy = _parse_translate(elem.attrib.get("transform"))
+    cur_x = offset_x + dx
+    cur_y = offset_y + dy
+
+    if tag == "rect":
+        rx = (_parse_float(elem.attrib.get("x")) or 0.0) + cur_x
+        ry = (_parse_float(elem.attrib.get("y")) or 0.0) + cur_y
+        rw = _parse_float(elem.attrib.get("width"))
+        rh = _parse_float(elem.attrib.get("height"))
+        if rw is not None and rh is not None and rw > 0 and rh > 0:
+            if not (canvas_w and canvas_h and rw >= canvas_w * 0.90 and rh >= canvas_h * 0.90):
+                rects.append(
+                    RectBox(x=rx, y=ry, width=rw, height=rh, css_class=elem.attrib.get("class", ""))
+                )
+    elif tag == "text":
+        texts.append((elem, cur_x, cur_y))
+
+    for child in elem:
+        _collect_geometry_and_xss(
+            child,
+            label,
+            cur_x,
+            cur_y,
+            canvas_w,
+            canvas_h,
+            rects,
+            texts,
+            findings,
+            seen_xss,
+        )
 
 
 def _parse_css_classes(root: ET.Element) -> Dict[str, Dict[str, object]]:
@@ -133,6 +217,7 @@ def _canvas_size(root: ET.Element) -> Tuple[Optional[float], Optional[float]]:
 
 def audit_svg_content(content: str, label: str, min_padding: float = 4.0) -> List[Finding]:
     findings: List[Finding] = []
+    seen_xss: set[str] = set()
     lowered = content.lower()
     if "<script" in lowered or "javascript:" in lowered:
         findings.append(
@@ -140,6 +225,15 @@ def audit_svg_content(content: str, label: str, min_padding: float = 4.0) -> Lis
                 file=label,
                 code="SVG_UNSAFE_SCRIPT",
                 message="Embedded <script> or javascript: handler found in SVG.",
+            )
+        )
+    if "data:text/html" in lowered:
+        seen_xss.add("data:text/html")
+        findings.append(
+            Finding(
+                file=label,
+                code="SVG_UNSAFE_XSS",
+                message="Unsafe 'data:text/html' payload found in SVG.",
             )
         )
 
@@ -153,30 +247,19 @@ def audit_svg_content(content: str, label: str, min_padding: float = 4.0) -> Lis
     css_classes = _parse_css_classes(root)
 
     rects: List[RectBox] = []
-    for elem in root.iter():
-        if _local_tag(elem.tag) != "rect":
-            continue
-        x = _parse_float(elem.attrib.get("x")) or 0.0
-        y = _parse_float(elem.attrib.get("y")) or 0.0
-        w = _parse_float(elem.attrib.get("width"))
-        h = _parse_float(elem.attrib.get("height"))
-        if w is None or h is None or w <= 0 or h <= 0:
-            continue
-        # Ignore full-canvas background or outer frame rects when matching inner cards
-        if canvas_w and canvas_h and w >= canvas_w * 0.90 and h >= canvas_h * 0.90:
-            continue
-        rects.append(RectBox(x=x, y=y, width=w, height=h, css_class=elem.attrib.get("class", "")))
+    texts: List[Tuple[ET.Element, float, float]] = []
+    _collect_geometry_and_xss(root, label, 0.0, 0.0, canvas_w, canvas_h, rects, texts, findings, seen_xss)
 
-    for elem in root.iter():
-        if _local_tag(elem.tag) != "text":
-            continue
+    for elem, off_x, off_y in texts:
         text = " ".join("".join(elem.itertext()).split())
         if not text:
             continue
-        tx = _parse_float(elem.attrib.get("x"))
-        ty = _parse_float(elem.attrib.get("y"))
-        if tx is None or ty is None:
+        raw_x = _parse_float(elem.attrib.get("x"))
+        raw_y = _parse_float(elem.attrib.get("y"))
+        if raw_x is None or raw_y is None:
             continue
+        tx = raw_x + off_x
+        ty = raw_y + off_y
 
         cls = elem.attrib.get("class", "").strip()
         cls_style = css_classes.get(cls, {})
@@ -200,6 +283,20 @@ def audit_svg_content(content: str, label: str, min_padding: float = 4.0) -> Lis
             start_x = tx
             end_x = tx + est_w
 
+        dominant = elem.attrib.get("dominant-baseline", "").strip().lower()
+        if dominant in ("middle", "central"):
+            text_top = ty - font_size * 0.50
+            text_bottom = ty + font_size * 0.50
+            probe_y = ty
+        elif dominant in ("hanging", "text-before-edge"):
+            text_top = ty
+            text_bottom = ty + font_size
+            probe_y = ty + font_size * 0.50
+        else:
+            text_top = ty - font_size * 0.85
+            text_bottom = ty + font_size * 0.25
+            probe_y = ty - font_size * 0.35
+
         if canvas_w and (end_x > canvas_w - min_padding or start_x < 0):
             findings.append(
                 Finding(
@@ -211,9 +308,19 @@ def audit_svg_content(content: str, label: str, min_padding: float = 4.0) -> Lis
                     ),
                 )
             )
+        if canvas_h and (text_top < 0 or text_bottom > canvas_h):
+            findings.append(
+                Finding(
+                    file=label,
+                    code="SVG_CANVAS_OVERFLOW",
+                    message=(
+                        f"Text '{text[:45]}' (est. y={text_top:.1f}..{text_bottom:.1f}) overflows "
+                        f"SVG canvas height {canvas_h:.0f}."
+                    ),
+                )
+            )
 
         # Find smallest enclosing container rect around the text anchor point
-        probe_y = ty - font_size * 0.35
         enclosing = [
             r for r in rects
             if r.x <= tx <= r.right and r.y <= probe_y <= r.bottom
@@ -231,6 +338,29 @@ def audit_svg_content(content: str, label: str, min_padding: float = 4.0) -> Lis
                             f"Text '{text[:50]}' (est. end x={end_x:.1f}) overflows container "
                             f"rect(x={container.x:.0f}, w={container.width:.0f}, right={container.right:.0f}) "
                             f"by ~{overflow_px:.1f}px."
+                        ),
+                    )
+                )
+            if start_x < container.x + effective_padding:
+                overflow_px = (container.x + effective_padding) - start_x
+                findings.append(
+                    Finding(
+                        file=label,
+                        code="SVG_CONTAINER_LEFT_OVERFLOW",
+                        message=(
+                            f"Text '{text[:50]}' (est. start x={start_x:.1f}) overflows left edge of container "
+                            f"rect(x={container.x:.0f}, w={container.width:.0f}) by ~{overflow_px:.1f}px."
+                        ),
+                    )
+                )
+            if text_top < container.y - 1.0 or text_bottom > container.bottom + 1.0:
+                findings.append(
+                    Finding(
+                        file=label,
+                        code="SVG_CONTAINER_VERTICAL_OVERFLOW",
+                        message=(
+                            f"Text '{text[:50]}' (est. y={text_top:.1f}..{text_bottom:.1f}) overflows vertical bounds "
+                            f"of container rect(y={container.y:.0f}, h={container.height:.0f}, bottom={container.bottom:.0f})."
                         ),
                     )
                 )

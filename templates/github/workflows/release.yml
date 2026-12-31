@@ -24,9 +24,42 @@ jobs:
           import os
           import pathlib
           import re
+          import tempfile
+
+          try:
+              import tomllib
+          except ModuleNotFoundError:
+              tomllib = None
 
           root = pathlib.Path(".")
           heading_re = re.compile(r"^##\s+\[v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\]\s*-\s*(\d{4}-\d{2}-\d{2})\s*$")
+          toml_section_re = re.compile(r"^\s*\[([^\[\]]+)\]\s*(?:#.*)?$")
+          toml_version_re = re.compile(r'^\s*version\s*=\s*["\']([^"\']+)["\']\s*(?:#.*)?$')
+
+          def read_toml_version(text: str, target_sections: tuple[str, ...]) -> str:
+              if tomllib is not None:
+                  try:
+                      parsed = tomllib.loads(text)
+                  except Exception:
+                      parsed = None
+                  if isinstance(parsed, dict):
+                      for sec in target_sections:
+                          node = parsed
+                          for part in sec.split("."):
+                              node = node.get(part) if isinstance(node, dict) else None
+                          if isinstance(node, dict) and isinstance(node.get("version"), str):
+                              return node["version"].strip().lstrip("v")
+              current = None
+              for line in text.splitlines():
+                  sm = toml_section_re.match(line)
+                  if sm:
+                      current = sm.group(1).strip()
+                      continue
+                  if current in target_sections:
+                      vm = toml_version_re.match(line)
+                      if vm:
+                          return vm.group(1).strip().lstrip("v")
+              return ""
 
           def parse_sections(text: str) -> dict[str, tuple[str, str]]:
               lines = text.splitlines()
@@ -51,12 +84,12 @@ jobs:
                       version = v
                       break
           if not version:
-              for tf in ("pyproject.toml", "Cargo.toml"):
+              for tf, sections in (("pyproject.toml", ("project", "tool.poetry")), ("Cargo.toml", ("package",))):
                   p = root / tf
                   if p.is_file():
-                      m = re.search(r'^\s*version\s*=\s*["\']([^"\']+)["\']', p.read_text(encoding="utf-8"), re.M)
-                      if m:
-                          version = m.group(1).strip().lstrip("v")
+                      v = read_toml_version(p.read_text(encoding="utf-8"), sections)
+                      if v:
+                          version = v
                           break
           if not version and (root / "VERSION").is_file():
               version = (root / "VERSION").read_text(encoding="utf-8").splitlines()[0].strip().lstrip("v")
@@ -81,7 +114,8 @@ jobs:
           else:
               notes = f"## Release `v{version}` ({dt})\n\n{en_body}\n"
 
-          notes_file = pathlib.Path("/tmp/release_notes.md")
+          temp_dir = pathlib.Path(os.environ.get("RUNNER_TEMP") or tempfile.gettempdir())
+          notes_file = temp_dir / "release_notes.md"
           notes_file.write_text(notes, encoding="utf-8")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"tag=v{version}\n")

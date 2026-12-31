@@ -18,16 +18,113 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
 import re
 import sys
+import tempfile
+
+try:
+    import tomllib  # Python 3.11+ stdlib
+except ModuleNotFoundError:  # pragma: no cover
+    tomllib = None
 
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
 RELEASE_HEADING_RE = re.compile(
     r"^##\s+\[v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\]\s*-\s*(\d{4}-\d{2}-\d{2})\s*$"
 )
+RECENT_RELEASES_HEADING_RE = re.compile(
+    r"^##\s+(?:Recent Releases|Versões Recentes)\s*$", re.IGNORECASE
+)
+ANY_H2_RE = re.compile(r"^##\s+")
+VERSION_TOKEN_RE = re.compile(r"`?v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)`?")
+TOML_SECTION_RE = re.compile(r"^\s*\[([^\[\]]+)\]\s*(?:#.*)?$")
+TOML_VERSION_RE = re.compile(r'^\s*version\s*=\s*["\']([^"\']+)["\']\s*(?:#.*)?$')
 BILINGUAL_CROSSLINK_EN = "[English](./CHANGELOG.md)"
 BILINGUAL_CROSSLINK_PT = "[Português](./CHANGELOG.pt-BR.md)"
+
+
+def default_release_notes_path(filename: str = "release_notes.md") -> pathlib.Path:
+    """Return a cross-OS temporary file path honoring RUNNER_TEMP on CI runners."""
+    runner_temp = os.environ.get("RUNNER_TEMP", "").strip()
+    base = pathlib.Path(runner_temp) if runner_temp else pathlib.Path(tempfile.gettempdir())
+    return base / filename
+
+
+def _extract_toml_section_version(content: str, target_sections: tuple[str, ...]) -> str | None:
+    """Read a string `version` strictly from one of the target TOML sections."""
+    if tomllib is not None:
+        try:
+            parsed = tomllib.loads(content)
+        except Exception:
+            parsed = None
+        if isinstance(parsed, dict):
+            for section_path in target_sections:
+                node: object = parsed
+                for part in section_path.split("."):
+                    if isinstance(node, dict) and part in node:
+                        node = node[part]
+                    else:
+                        node = None
+                        break
+                if isinstance(node, dict) and isinstance(node.get("version"), str):
+                    return node["version"]
+
+    current_section: str | None = None
+    for line in content.splitlines():
+        sec_match = TOML_SECTION_RE.match(line)
+        if sec_match:
+            current_section = sec_match.group(1).strip()
+            continue
+        if current_section in target_sections:
+            ver_match = TOML_VERSION_RE.match(line)
+            if ver_match:
+                return ver_match.group(1)
+    return None
+
+
+def extract_recent_releases_section(readme_text: str) -> str | None:
+    """Return the markdown body of the dedicated Recent Releases / Versões Recentes section."""
+    lines = readme_text.splitlines()
+    start_idx: int | None = None
+    for idx, line in enumerate(lines):
+        if RECENT_RELEASES_HEADING_RE.match(line.strip()):
+            start_idx = idx + 1
+            break
+    if start_idx is None:
+        return None
+    end_idx = len(lines)
+    for idx in range(start_idx, len(lines)):
+        if ANY_H2_RE.match(lines[idx].strip()):
+            end_idx = idx
+            break
+    return "\n".join(lines[start_idx:end_idx])
+
+
+def parse_readme_release_versions(section_text: str) -> list[str]:
+    """Extract ordered SemVer entries from markdown table rows or bullet items in Recent Releases."""
+    versions: list[str] = []
+    for raw_line in section_text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        candidate = ""
+        if line.startswith("|"):
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            if not cells or set(cells[0].replace(":", "").replace("-", "").strip()) == set() and "-" in cells[0]:
+                continue
+            candidate = cells[0]
+        elif re.match(r"^[-*]\s+", line):
+            candidate = re.sub(r"^[-*]\s+", "", line, count=1).strip()
+        else:
+            continue
+
+        m = VERSION_TOKEN_RE.match(candidate)
+        if m:
+            ver = m.group(1)
+            if ver not in versions:
+                versions.append(ver)
+    return versions
 
 
 def normalize_version(raw: str) -> str:
@@ -53,16 +150,15 @@ def detect_project_version(repo_dir: pathlib.Path) -> str:
         if data.get("version"):
             return normalize_version(str(data["version"]))
 
-    for toml_name in ("pyproject.toml", "Cargo.toml"):
+    for toml_name, sections in (
+        ("pyproject.toml", ("project", "tool.poetry")),
+        ("Cargo.toml", ("package",)),
+    ):
         toml_path = repo_dir / toml_name
         if toml_path.is_file():
-            m = re.search(
-                r'^\s*version\s*=\s*["\']([^"\']+)["\']',
-                toml_path.read_text(encoding="utf-8"),
-                re.MULTILINE,
-            )
-            if m:
-                return normalize_version(m.group(1))
+            ver = _extract_toml_section_version(toml_path.read_text(encoding="utf-8"), sections)
+            if ver:
+                return normalize_version(ver)
 
     version_file = repo_dir / "VERSION"
     if version_file.is_file():
@@ -155,7 +251,8 @@ def verify_release_docs(
                 if not body:
                     errors.append(f"CHANGELOG.pt-BR.md section for v{ver} is empty.")
 
-    latest_versions = [ver for ver, _, _ in en_sections[: max(1, top_n)]]
+    cap = max(1, top_n)
+    latest_versions = [ver for ver, _, _ in en_sections[:cap]]
     readme_checks = [("README.md", "./CHANGELOG.md")]
     if require_bilingual:
         readme_checks.append(("README.pt-BR.md", "./CHANGELOG.pt-BR.md"))
@@ -168,8 +265,19 @@ def verify_release_docs(
         r_text = readme_path.read_text(encoding="utf-8")
         if changelog_link not in r_text:
             errors.append(f"{readme_name} does not link to {changelog_link}.")
+        section_text = extract_recent_releases_section(r_text)
+        if section_text is None:
+            errors.append(
+                f"{readme_name} is missing a dedicated '## Recent Releases' / '## Versões Recentes' section."
+            )
+            continue
+        listed_versions = parse_readme_release_versions(section_text)
+        if len(listed_versions) > cap:
+            errors.append(
+                f"{readme_name} Recent Releases section lists {len(listed_versions)} releases (maximum allowed: {cap})."
+            )
         for ver in latest_versions:
-            if f"v{ver}" not in r_text and ver not in r_text:
+            if ver not in listed_versions:
                 errors.append(
                     f"{readme_name} Recent Releases section is missing latest version v{ver}."
                 )
@@ -222,6 +330,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_extract.add_argument("--repo", default=".", help="Repository directory (default: .).")
     p_extract.add_argument("--version", default=None, help="Version to extract (defaults to detected project version).")
     p_extract.add_argument("--output", default=None, help="Write extracted notes to file instead of stdout.")
+    p_extract.add_argument(
+        "--output-temp",
+        action="store_true",
+        help="Write extracted notes to a cross-OS temp file (RUNNER_TEMP or tempfile.gettempdir()) and print its path.",
+    )
 
     p_ver = sub.add_parser("current-version", help="Print the detected project SemVer version.")
     p_ver.add_argument("--repo", default=".", help="Repository directory (default: .).")
@@ -268,7 +381,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "extract":
             ver = normalize_version(args.version) if args.version else detect_project_version(repo_dir)
             notes = extract_bilingual_release_notes(repo_dir, ver)
-            if args.output:
+            if args.output_temp:
+                out_path = default_release_notes_path()
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(notes, encoding="utf-8")
+                print(str(out_path))
+            elif args.output:
                 out_path = pathlib.Path(args.output)
                 out_path.parent.mkdir(parents=True, exist_ok=True)
                 out_path.write_text(notes, encoding="utf-8")

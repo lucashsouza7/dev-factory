@@ -188,6 +188,120 @@ class GitHubPrHelperTests(unittest.TestCase):
             self.assertEqual(bad_code, 2)
             self.assertEqual(bad_payload["status"], "invalid_branch")
 
+    def test_evaluate_combined_checks_merges_legacy_commit_statuses(self) -> None:
+        runs = [{"name": "validate-plugin", "status": "completed", "conclusion": "success"}]
+        state, summary = helper.evaluate_combined_checks(
+            runs,
+            [{"context": "ci/legacy-lint", "state": "pending", "target_url": "https://example.com/1"}],
+        )
+        self.assertEqual(state, "pending")
+        self.assertEqual(len(summary), 2)
+
+        state, _ = helper.evaluate_combined_checks(
+            runs,
+            [{"context": "ci/legacy-lint", "state": "error", "target_url": "https://example.com/2"}],
+        )
+        self.assertEqual(state, "fail")
+
+        state, _ = helper.evaluate_combined_checks(
+            runs,
+            [{"context": "ci/legacy-lint", "state": "success", "target_url": "https://example.com/3"}],
+        )
+        self.assertEqual(state, "pass")
+
+    def test_wait_for_checks_paginates_and_stabilizes_workflow_registration(self) -> None:
+        calls: list[str] = []
+        poll_idx = {"count": 0}
+        now = {"t": 0.0}
+
+        def fake_request(method: str, path: str, token: str) -> tuple[int, dict]:
+            calls.append(path)
+            if "/check-runs?" in path:
+                assert "per_page=100" in path
+                if "page=1" in path:
+                    poll_idx["count"] += 1
+                    p = poll_idx["count"]
+                    if p == 1:
+                        # 100 passing runs on page 1, total_count=101 -> triggers page 2
+                        batch = [
+                            {"name": f"job-{i}", "status": "completed", "conclusion": "success"}
+                            for i in range(100)
+                        ]
+                        return 200, {"total_count": 101, "check_runs": batch}
+                    if p == 2:
+                        # Second workflow registers late as in_progress -> resets stabilization
+                        return 200, {
+                            "total_count": 2,
+                            "check_runs": [
+                                {"name": "validate-plugin", "status": "completed", "conclusion": "success"},
+                                {"name": "secret-scan", "status": "in_progress", "conclusion": None},
+                            ],
+                        }
+                    return 200, {
+                        "total_count": 2,
+                        "check_runs": [
+                            {"name": "validate-plugin", "status": "completed", "conclusion": "success"},
+                            {"name": "secret-scan", "status": "completed", "conclusion": "success"},
+                        ],
+                    }
+                if "page=2" in path:
+                    return 200, {
+                        "total_count": 101,
+                        "check_runs": [{"name": "job-100", "status": "completed", "conclusion": "success"}],
+                    }
+            if "/status?" in path:
+                assert "per_page=100" in path
+                return 200, {
+                    "statuses": [
+                        {"context": "legacy/security", "state": "success", "target_url": "https://example.com"}
+                    ]
+                }
+            raise AssertionError(f"Unexpected path: {path}")
+
+        def fake_sleep(seconds: float) -> None:
+            now["t"] += seconds
+
+        state, summary = helper.wait_for_checks(
+            "example-org",
+            "example-repo",
+            "tok",
+            "deadbeef",
+            interval=5,
+            timeout=120,
+            stabilization_polls=2,
+            request_fn=fake_request,
+            sleep_fn=fake_sleep,
+            monotonic_fn=lambda: now["t"],
+        )
+        self.assertEqual(state, "pass")
+        self.assertEqual(poll_idx["count"], 4)
+        self.assertTrue(any("page=2" in c for c in calls))
+        self.assertTrue(any(item.get("source") == "commit_status" for item in summary))
+
+    def test_wait_for_checks_fails_fast_on_legacy_commit_status_failure(self) -> None:
+        def fake_request(method: str, path: str, token: str) -> tuple[int, dict]:
+            if "/check-runs?" in path:
+                return 200, {
+                    "total_count": 1,
+                    "check_runs": [{"name": "validate-plugin", "status": "completed", "conclusion": "success"}],
+                }
+            if "/status?" in path:
+                return 200, {"statuses": [{"context": "legacy/gate", "state": "failure"}]}
+            raise AssertionError(f"Unexpected path: {path}")
+
+        state, summary = helper.wait_for_checks(
+            "example-org",
+            "example-repo",
+            "tok",
+            "deadbeef",
+            stabilization_polls=2,
+            request_fn=fake_request,
+            sleep_fn=lambda _: None,
+            monotonic_fn=lambda: 0.0,
+        )
+        self.assertEqual(state, "fail")
+        self.assertEqual(len(summary), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
