@@ -4,6 +4,19 @@
 
 All notable changes to `Dev Factory` are documented in this file. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.3.0] - 2026-12-31
+### Security
+- Upgraded `scripts/svg_layout_lint.py` to flag inline SVG XSS event handlers (`onload=`, `onerror=`, `onclick=`, and any `on*=` attribute) and `data:text/html` URIs alongside `<script>` and `javascript:` checks, backed by unit tests (`DF-003b`).
+- Replaced hardcoded `/tmp/release_notes.md` paths in `scripts/release_notes_helper.py`, `.github/workflows/release.yml`, and `templates/github/workflows/release.yml` with cross-OS `RUNNER_TEMP` and `tempfile.gettempdir()` handling (`DF-003c`).
+
+### Added
+- Hardened `wait_for_checks()` in `scripts/github_pr_helper.py` with `per_page=100` check-run pagination, legacy Commit Status (`/commits/{sha}/status`) support via `evaluate_combined_checks()`, and workflow-registration stabilization (`--stabilization-polls`, default `2`), with deterministic unit tests (`DF-003a`).
+- Added standard public Antigravity manifest fields (`author`, `homepage`, `repository`) to `plugin.json` (`DF-003d`).
+
+### Changed
+- Upgraded `scripts/svg_layout_lint.py` geometry checks to detect left-edge and vertical container overflows and accumulate nested `<g transform="translate(x, y)">` offsets (`DF-003b`).
+- Tightened `scripts/release_notes_helper.py` and `templates/github/workflows/release.yml` to parse only the dedicated `## Recent Releases` and `## Versões Recentes` sections in both READMEs (enforcing the exact top-3 cap) and read `[project]` or `[package]` versions cleanly in `pyproject.toml` and `Cargo.toml` using `tomllib` with a Python 3.9/3.10 section-aware fallback (`DF-003c`).
+
 ## [v1.2.0] - 2026-12-31
 ### Added
 - Added a concrete zero-cost Public-Repository GitHub Settings Checklist to `skills/stage-00-bootstrap/SKILL.md`, `templates/ai-context/SECURITY.md`, and `docs/ai-context/SECURITY.md` covering `Protect main` rulesets, external fork approval, read-only default tokens, release immutability, Private Vulnerability Reporting, Dependency Graph, Dependabot/Malware alerts, Secret Protection, and Push Protection (`DF-002d`).

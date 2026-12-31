@@ -4,6 +4,19 @@
 
 Todas as mudanças relevantes do `Dev Factory` são documentadas neste arquivo. O formato segue o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/spec/v2.0.0.html).
 
+## [v1.3.0] - 2026-12-31
+### Segurança
+- Evoluído o `scripts/svg_layout_lint.py` para sinalizar handlers XSS inline em SVGs (`onload=`, `onerror=`, `onclick=` e qualquer atributo `on*=`) e URIs `data:text/html` junto das checagens de `<script>` e `javascript:`, com testes unitários (`DF-003b`).
+- Substituído o caminho fixo `/tmp/release_notes.md` em `scripts/release_notes_helper.py`, `.github/workflows/release.yml` e `templates/github/workflows/release.yml` por resolução multi-SO usando `RUNNER_TEMP` e `tempfile.gettempdir()` (`DF-003c`).
+
+### Adicionado
+- Endurecido o `wait_for_checks()` em `scripts/github_pr_helper.py` com paginação `per_page=100` em check-runs, suporte a Commit Status legado (`/commits/{sha}/status`) via `evaluate_combined_checks()` e estabilização de registro de workflows (`--stabilization-polls`, padrão `2`), com testes unitários determinísticos (`DF-003a`).
+- Adicionados os campos públicos padrão do manifesto Antigravity (`author`, `homepage`, `repository`) em `plugin.json` (`DF-003d`).
+
+### Alterado
+- Evoluídas as checagens geométricas do `scripts/svg_layout_lint.py` para detectar transbordamento na borda esquerda e vertical de containers e acumular deslocamentos de grupos `<g transform="translate(x, y)">` aninhados (`DF-003b`).
+- Endurecidos `scripts/release_notes_helper.py` e `templates/github/workflows/release.yml` para validar exclusivamente a seção dedicada `## Recent Releases` e `## Versões Recentes` nos dois READMEs (aplicando o limite exato de 3 versões) e ler versões em `[project]` ou `[package]` de `pyproject.toml` e `Cargo.toml` usando `tomllib` com fallback consciente de seção para Python 3.9/3.10 (`DF-003c`).
+
 ## [v1.2.0] - 2026-12-31
 ### Adicionado
 - Adicionado um checklist gratuito de segurança do GitHub para repositórios públicos em `skills/stage-00-bootstrap/SKILL.md`, `templates/ai-context/SECURITY.md` e `docs/ai-context/SECURITY.md`, cobrindo ruleset `Protect main`, aprovação para forks externos, token padrão somente leitura, imutabilidade de releases, Private Vulnerability Reporting, Dependency Graph, alertas Dependabot/Malware, Secret Protection e Push Protection (`DF-002d`).

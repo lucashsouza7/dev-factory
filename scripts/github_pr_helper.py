@@ -156,6 +156,7 @@ def evaluate_check_runs(check_runs: list[dict]) -> tuple[str, list[dict]]:
             "status": str(run.get("status", "unknown")),
             "conclusion": run.get("conclusion"),
             "html_url": str(run.get("html_url", "")),
+            "source": "check_run",
         }
         for run in check_runs
     ]
@@ -169,6 +170,85 @@ def evaluate_check_runs(check_runs: list[dict]) -> tuple[str, list[dict]]:
         return "pass", summaries
 
     return "fail", summaries
+
+
+def evaluate_combined_checks(
+    check_runs: list[dict],
+    commit_statuses: list[dict] | None = None,
+) -> tuple[str, list[dict]]:
+    """Combine GitHub check-runs and legacy commit statuses into ('pending'|'pass'|'fail', summary)."""
+    _, run_summaries = evaluate_check_runs(check_runs)
+    status_summaries: list[dict] = []
+    for st in commit_statuses or []:
+        raw_state = str(st.get("state", "pending")).lower()
+        if raw_state == "success":
+            norm_status = "completed"
+            conclusion: str | None = "success"
+        elif raw_state in ("failure", "error"):
+            norm_status = "completed"
+            conclusion = "failure"
+        else:
+            norm_status = "in_progress"
+            conclusion = None
+        status_summaries.append(
+            {
+                "name": str(st.get("context", "unknown")),
+                "status": norm_status,
+                "conclusion": conclusion,
+                "html_url": str(st.get("target_url") or ""),
+                "source": "commit_status",
+            }
+        )
+
+    combined = run_summaries + status_summaries
+    if not combined:
+        return "pending", combined
+    if any(item["status"] != "completed" for item in combined):
+        return "pending", combined
+    if all(item["conclusion"] in PASSING_CONCLUSIONS for item in combined):
+        return "pass", combined
+    return "fail", combined
+
+
+def _fetch_all_check_runs(
+    owner: str,
+    repo: str,
+    token: str,
+    sha: str,
+    request_fn: Callable[[str, str, str], tuple[int, dict | list]],
+    max_pages: int = 10,
+) -> list[dict]:
+    """Fetch paginated GitHub check-runs using per_page=100."""
+    all_runs: list[dict] = []
+    for page in range(1, max_pages + 1):
+        query = urllib.parse.urlencode({"per_page": 100, "page": page})
+        _, data = request_fn("GET", f"/repos/{owner}/{repo}/commits/{sha}/check-runs?{query}", token)
+        if not isinstance(data, dict):
+            break
+        batch = data.get("check_runs", [])
+        if not isinstance(batch, list):
+            break
+        all_runs.extend(batch)
+        total_count = int(data.get("total_count", len(all_runs)) or 0)
+        if len(batch) < 100 or len(all_runs) >= total_count:
+            break
+    return all_runs
+
+
+def _fetch_commit_statuses(
+    owner: str,
+    repo: str,
+    token: str,
+    sha: str,
+    request_fn: Callable[[str, str, str], tuple[int, dict | list]],
+) -> list[dict]:
+    """Fetch legacy GitHub commit statuses (/commits/{sha}/status)."""
+    query = urllib.parse.urlencode({"per_page": 100})
+    _, data = request_fn("GET", f"/repos/{owner}/{repo}/commits/{sha}/status?{query}", token)
+    if not isinstance(data, dict):
+        return []
+    statuses = data.get("statuses", [])
+    return statuses if isinstance(statuses, list) else []
 
 
 def create_or_get_pr(
@@ -217,25 +297,51 @@ def wait_for_checks(
     interval: int = 10,
     timeout: int = 300,
     no_checks_grace: int = 45,
+    stabilization_polls: int = 2,
+    *,
+    request_fn: Callable[[str, str, str], tuple[int, dict | list]] | None = None,
+    sleep_fn: Callable[[float], None] | None = None,
+    monotonic_fn: Callable[[], float] | None = None,
 ) -> tuple[str, list[dict]]:
-    """Poll GitHub check-runs until all complete and pass/fail or timeout expires."""
-    start = time.monotonic()
+    """Poll GitHub check-runs and legacy commit statuses until stable pass, fail, or timeout."""
+    req = request_fn or github_request
+    sleeper = sleep_fn or time.sleep
+    clock = monotonic_fn or time.monotonic
+
+    start = clock()
     last_summary: list[dict] = []
+    required_stable = max(1, stabilization_polls)
+    consecutive_pass = 0
+    last_pass_signature: list[tuple[str, str]] | None = None
 
     while True:
-        _, data = github_request("GET", f"/repos/{owner}/{repo}/commits/{sha}/check-runs", token)
-        runs = data.get("check_runs", []) if isinstance(data, dict) else []
-        state, last_summary = evaluate_check_runs(runs)
-        elapsed = time.monotonic() - start
+        runs = _fetch_all_check_runs(owner, repo, token, sha, req)
+        statuses = _fetch_commit_statuses(owner, repo, token, sha, req)
+        state, last_summary = evaluate_combined_checks(runs, statuses)
+        elapsed = clock() - start
 
-        if state in ("pass", "fail"):
+        if state == "fail":
             return state, last_summary
-        if not runs and elapsed >= no_checks_grace:
-            return "no_checks", last_summary
+
+        if state == "pass":
+            sig = sorted((item["name"], str(item.get("source", "check_run"))) for item in last_summary)
+            if sig == last_pass_signature:
+                consecutive_pass += 1
+            else:
+                last_pass_signature = sig
+                consecutive_pass = 1
+            if consecutive_pass >= required_stable:
+                return "pass", last_summary
+        else:
+            consecutive_pass = 0
+            last_pass_signature = None
+            if not last_summary and elapsed >= no_checks_grace:
+                return "no_checks", last_summary
+
         if elapsed >= timeout:
             return "timeout", last_summary
 
-        time.sleep(max(1, interval))
+        sleeper(max(1, interval))
 
 
 def run_preflight(
@@ -414,6 +520,7 @@ def cmd_wait_checks(args: argparse.Namespace) -> int:
         interval=args.interval,
         timeout=args.timeout,
         no_checks_grace=args.no_checks_grace,
+        stabilization_polls=args.stabilization_polls,
     )
     payload = {"state": state, "sha": sha, "checks": summary}
     if args.json:
@@ -465,6 +572,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_wait.add_argument("--interval", type=int, default=10, help="Poll interval in seconds.")
     p_wait.add_argument("--timeout", type=int, default=300, help="Max wait time in seconds.")
     p_wait.add_argument("--no-checks-grace", type=int, default=45, help="Grace period for checks to register.")
+    p_wait.add_argument(
+        "--stabilization-polls",
+        type=int,
+        default=2,
+        help="Consecutive identical passing polls required before declaring pass (default: 2).",
+    )
     p_wait.add_argument("--json", action="store_true", help="Output JSON.")
     p_wait.set_defaults(func=cmd_wait_checks)
 

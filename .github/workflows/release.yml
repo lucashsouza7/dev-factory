@@ -22,8 +22,9 @@ jobs:
           VERSION="$(python3 scripts/release_notes_helper.py current-version)"
           python3 scripts/release_notes_helper.py verify --version "$VERSION" --top-n 3
           python3 scripts/humanizer_lint.py CHANGELOG.md CHANGELOG.pt-BR.md README.md README.pt-BR.md
-          python3 scripts/release_notes_helper.py extract --version "$VERSION" --output /tmp/release_notes.md
+          NOTES_FILE="$(python3 scripts/release_notes_helper.py extract --version "$VERSION" --output-temp)"
           echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "notes_file=${NOTES_FILE}" >> "$GITHUB_OUTPUT"
 
       - name: Publish GitHub Release if not already published
         env:
@@ -37,4 +38,4 @@ jobs:
           gh release create "$TAG" \
             --target "${{ github.sha }}" \
             --title "Dev Factory $TAG" \
-            --notes-file /tmp/release_notes.md
+            --notes-file "${{ steps.meta.outputs.notes_file }}"

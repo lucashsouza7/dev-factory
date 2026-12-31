@@ -17,9 +17,9 @@
 | :--- | :--- | :--- |
 | GitHub API / Ollama library HTTP calls | Credential leakage or SSRF | Hardcoded official base URLs (`api.github.com`, `ollama.com/library`), stdlib `urllib`, zero token logging. |
 | Shell command execution in hooks/scripts | Command injection | List-based `subprocess.run([...])` with `shell=False` everywhere; `shlex` tokenization in hook parser. |
-| Static SVG assets in `docs/assets/` | Stored XSS via embedded scripts | CI XML check verifies zero `<script>` tags or `javascript:` handlers in every SVG. |
+| Static SVG assets in `docs/assets/` | Stored XSS via embedded scripts or inline handlers | CI XML check + `scripts/svg_layout_lint.py` verify zero `<script>` tags, `javascript:` URIs, `data:text/html` payloads, or `on*=` event handlers (`onload`, `onerror`, `onclick`) in every SVG. |
 | Public repository leak | Personal local paths, personal emails, or secrets | `scripts/git_privacy_hygiene.py audit` in CI + Gitleaks full-history scan. |
-| Automated post-merge release workflow | Unauthorized tag/release creation | `.github/workflows/release.yml` runs strictly `on: push: branches: [main]` (after human PR merge) with idempotent tag check and scoped `GITHUB_TOKEN`. |
+| Automated post-merge release workflow | Unauthorized tag/release creation or predictable `/tmp` paths | `.github/workflows/release.yml` runs strictly `on: push: branches: [main]` (after human PR merge) with idempotent tag check, scoped `GITHUB_TOKEN`, and cross-OS `RUNNER_TEMP`/`tempfile` paths. |
 
 ## Legal & Compliance Baseline (`DF-007`)
 - **Project License:** Official verbatim MIT License (`LICENSE`, `Copyright (c) 2026 Lucas Souza`).

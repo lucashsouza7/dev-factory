@@ -1,7 +1,10 @@
 {
   "name": "dev-factory",
   "displayName": "Dev Factory",
-  "version": "1.2.0",
+  "version": "1.3.0",
+  "author": "Lucas Souza",
+  "homepage": "https://github.com/lucashsouza7/dev-factory",
+  "repository": "https://github.com/lucashsouza7/dev-factory",
   "description": "Zero-dependency Antigravity plugin for disciplined AI-first software delivery: 8 gated stages (00-07), 8 contract-synced subagents (including interactive UI prototyping and bilingual release management), Public/Private repository hardening, 4-phase adversarial security audits, automatic Git/PR preflight, living cumulative regression, multi-platform DESIGN.md, deterministic humanizer linter, Archify/Mermaid diagrams, Legal & Compliance reviews, i18n parity QA, and strict human-only PR merges.",
   "suggestedPrompts": [
     "Run Stage 00 (Bootstrap) for this project using the attached specification",
