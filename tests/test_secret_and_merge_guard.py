@@ -127,6 +127,94 @@ class SecretAndMergeGuardTests(unittest.TestCase):
             )
             self.assertEqual(result["decision"], "allow")
 
+    def test_blocks_chained_git_add_and_commit_with_secret_or_env(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(["git", "-C", tmp, "init", "-q", "-b", "feat/x"], check=True)
+            (pathlib.Path(tmp) / "config").mkdir()
+            (pathlib.Path(tmp) / "config" / ".env").write_text("SECRET=1\n", encoding="utf-8")
+            fake_key = "AKIA" + "IOSFODNN7EXAMPLE"
+            (pathlib.Path(tmp) / "leak.py").write_text(f'K = "{fake_key}"\n', encoding="utf-8")
+
+            for cmd in (
+                "git add config/.env && git commit -m 'add env'",
+                r"git add config\.env && git commit -m 'add env win'",
+                "git add leak.py && git commit -m 'add leak'",
+                "git add . && git commit -m 'add all'",
+            ):
+                with self.subTest(cmd=cmd):
+                    result = guard.evaluate_payload(
+                        {"cwd": tmp, "toolCall": {"args": {"CommandLine": cmd}}}
+                    )
+                    self.assertEqual(result["decision"], "deny")
+
+    def test_blocks_git_commit_dash_a_with_unstaged_secret_in_tracked_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(["git", "-C", tmp, "init", "-q", "-b", "feat/x"], check=True)
+            subprocess.run(["git", "-C", tmp, "config", "user.email", "dev@example.com"], check=True)
+            subprocess.run(["git", "-C", tmp, "config", "user.name", "Dev"], check=True)
+            app_file = pathlib.Path(tmp) / "app.py"
+            app_file.write_text("print('ok')\n", encoding="utf-8")
+            subprocess.run(["git", "-C", tmp, "add", "app.py"], check=True)
+            subprocess.run(["git", "-C", tmp, "commit", "-q", "-m", "init"], check=True)
+
+            fake_key = "sk_live_" + "1234567890abcdef12345678"
+            app_file.write_text(f'STRIPE = "{fake_key}"\n', encoding="utf-8")
+
+            denied = guard.evaluate_payload(
+                {"cwd": tmp, "toolCall": {"args": {"CommandLine": "git commit -am 'update'"}}}
+            )
+            self.assertEqual(denied["decision"], "deny")
+            self.assertIn("Stripe Live Key", denied["reason"])
+
+            app_file.write_text("print('clean')\n", encoding="utf-8")
+            allowed = guard.evaluate_payload(
+                {"cwd": tmp, "toolCall": {"args": {"CommandLine": "git commit -am 'clean'"}}}
+            )
+            self.assertEqual(allowed["decision"], "allow")
+
+    def test_blocks_push_via_cd_and_windows_executables(self) -> None:
+        with tempfile.TemporaryDirectory() as outer, tempfile.TemporaryDirectory() as repo:
+            subprocess.run(["git", "-C", repo, "init", "-q", "-b", "main"], check=True)
+            for cmd in (
+                f'cd "{repo}" && git push',
+                f'cd /d "{repo}" && git.exe push',
+                f'Set-Location "{repo}"; git.exe push',
+                "git.exe push origin main",
+                r'"C:\Program Files\Git\bin\git.exe" push origin main',
+                "git push origin --all",
+            ):
+                with self.subTest(cmd=cmd):
+                    result = guard.evaluate_payload(
+                        {"cwd": outer, "toolCall": {"args": {"CommandLine": cmd}}}
+                    )
+                    self.assertEqual(result["decision"], "deny")
+
+    def test_blocks_gh_exe_and_gh_api_merge_or_approve_but_allows_read_only(self) -> None:
+        for cmd in (
+            "gh.exe pr merge 42 --squash",
+            "gh.exe pr review 42 --approve",
+            "gh api repos/owner/repo/pulls/42/merge -X PUT",
+            "gh.exe api /repos/owner/repo/pulls/42/reviews -f event=APPROVE",
+        ):
+            with self.subTest(cmd=cmd):
+                result = guard.evaluate_payload(
+                    {"toolCall": {"args": {"CommandLine": cmd}}}
+                )
+                self.assertEqual(result["decision"], "deny")
+
+        allowed = guard.evaluate_payload(
+            {"toolCall": {"args": {"CommandLine": "gh api repos/owner/repo/pulls"}}}
+        )
+        self.assertEqual(allowed["decision"], "allow")
+
+    def test_blocks_malformed_quotes_on_risky_git_or_gh_commands(self) -> None:
+        for cmd in ('git push origin "main', 'gh pr merge "12'):
+            with self.subTest(cmd=cmd):
+                result = guard.evaluate_payload(
+                    {"toolCall": {"args": {"CommandLine": cmd}}}
+                )
+                self.assertEqual(result["decision"], "deny")
+
 
 if __name__ == "__main__":
     unittest.main()

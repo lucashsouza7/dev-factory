@@ -34,12 +34,32 @@ TEXT_EXTENSIONS = {
     ".toml",
     ".ini",
     ".cfg",
+    ".conf",
+    ".properties",
     ".sh",
     ".ps1",
     ".html",
     ".css",
     ".js",
     ".ts",
+    ".tsx",
+    ".jsx",
+    ".mjs",
+    ".cjs",
+    ".sql",
+    ".go",
+    ".rs",
+    ".java",
+    ".kt",
+    ".rb",
+    ".php",
+    ".vue",
+    ".svelte",
+    ".xml",
+    ".csv",
+    ".tf",
+    ".example",
+    ".sample",
     "",
 }
 
@@ -56,7 +76,10 @@ DEFAULT_PRIVACY_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ),
     (
         "local_windows_path",
-        re.compile(r"[A-Za-z]:\\Users\\(?!\.\.\.|<|Public\b|Default\b)[A-Za-z0-9._-]+", re.IGNORECASE),
+        re.compile(
+            r"[A-Za-z]:(?:\\\\|\\|/)Users(?:\\\\|\\|/)(?!\.\.\.|<|Public\b|Default\b)[A-Za-z0-9._-]+",
+            re.IGNORECASE,
+        ),
     ),
     (
         "personal_email",
@@ -157,18 +180,21 @@ def audit_repository(
     if include_history:
         log_text = _git_text(
             repo_dir,
-            ["log", "--all", "--format=COMMIT_HEADER:%h|%s|%b", "-p", "--no-color"],
+            ["log", "--all", "--format=COMMIT_HEADER:%h|%an|%ae|%cn|%ce|%s|%b", "-p", "--no-color"],
             timeout=120,
         )
         cur_commit = "unknown"
         cur_file = "<commit-message>"
         for raw_line in log_text.splitlines():
             if raw_line.startswith("COMMIT_HEADER:"):
-                parts = raw_line[len("COMMIT_HEADER:") :].split("|", 2)
+                parts = raw_line[len("COMMIT_HEADER:") :].split("|", 6)
                 cur_commit = parts[0]
                 cur_file = "<commit-message>"
-                msg_text = " ".join(parts[1:])
+                meta_text = " ".join(parts[1:5]) if len(parts) >= 5 else ""
+                msg_text = " ".join(parts[5:]) if len(parts) >= 6 else ""
                 for rule, pat in patterns:
+                    for m in pat.finditer(meta_text):
+                        _record("history", f"commit:{cur_commit}:<author/committer>", rule, m.group(0))
                     for m in pat.finditer(msg_text):
                         _record("history", f"commit:{cur_commit}:{cur_file}", rule, m.group(0))
             elif raw_line.startswith("+++ b/"):
@@ -251,6 +277,17 @@ def transform_fast_export_stream(
 
         m = FAST_EXPORT_DATA_HEADER_RE.match(line)
         if not m:
+            if line.startswith((b"author ", b"committer ")):
+                try:
+                    decoded_hdr = line.decode("utf-8")
+                    updated_hdr = decoded_hdr
+                    for pattern, replacement in compiled:
+                        updated_hdr, count = pattern.subn(replacement, updated_hdr)
+                        total_replacements += count
+                    out.extend(updated_hdr.encode("utf-8"))
+                    continue
+                except UnicodeDecodeError:
+                    pass
             out.extend(line)
             continue
 
