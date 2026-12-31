@@ -34,4 +34,10 @@
 - [x] SVG zero-script XML check + Markdown link integrity check (`.github/workflows/ci.yml`)
 - [x] Bilingual changelog & README release parity check (`scripts/release_notes_helper.py verify` + `tests/test_release_notes_helper.py`)
 - [x] Deterministic Humanizer lint gate (`scripts/humanizer_lint.py` in CI & Stages 04/06/07)
-- [x] Human-only merge enforced via GitHub Branch Protection + local hook
+- [x] Grouped Dependabot updates for `github-actions` (`.github/dependabot.yml`)
+
+## GitHub Repository Settings Checklist (`DF-002d` — Verified on `PUBLIC` Repo)
+- [x] **Branch Ruleset (`Protect main`):** Require PR, require passing CI checks (`validate-plugin`, `secret-scan`), block force pushes/deletions, human-only merge
+- [x] **Actions Permissions:** External fork PR workflow approval required + read-only default `GITHUB_TOKEN`
+- [x] **General Settings:** Release immutability enabled, suggest updating PR branches, auto-delete head branches
+- [x] **Code Security:** Private Vulnerability Reporting, Dependency Graph, Dependabot alerts, Dependabot grouped security updates, Malware alerts, Secret Protection, and Push Protection enabled

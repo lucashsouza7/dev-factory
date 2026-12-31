@@ -1,21 +1,10 @@
 # Dev Factory — Product Roadmap & Backlog
 > Governance: Only items explicitly approved and prioritized by the Product Owner belong here.  
 > Writing Rule: Descriptions must pass the `humanizer` skill and `scripts/humanizer_lint.py`.  
-> Numbering Standard: Starting from Sprint 01, every item ID follows `DF-<sprint><letter>` so the numeric code matches its Sprint (for example, Sprint 01 uses `DF-001a`..`DF-001h`, Sprint 02 uses `DF-002a`..`DF-002e`). Pre-sprint foundation deliveries (`v0.1.0` to `v1.0.1`) keep their original unlettered IDs (`DF-000`..`DF-021`) in the Completed history below.  
+> Numbering Standard: Starting from Sprint 01, every item ID follows `DF-<sprint><letter>` so the numeric code matches its Sprint (for example, Sprint 01 uses `DF-001a`..`DF-001h`, Sprint 02 uses `DF-002a`..`DF-002g`). Pre-sprint foundation deliveries (`v0.1.0` to `v1.0.1`) keep their original unlettered IDs (`DF-000`..`DF-021`) in the Completed history below.  
 > Status Standard (UPPERCASE): `PENDING APPROVAL` | `READY` | `IN PROGRESS` | `DONE`
 
 ## Approved Roadmap (Sprint Packages)
-
-### Sprint 02: Continuous Learning Loop & Public-Repo Governance
-| Sprint | ID | Title & User Value (Humanized) | Depends On | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| Sprint 02 | DF-002a | **Read `LESSONS_LEARNED.md` Before Patching in `fast-track-hotfix`:** Update Step 1 of `skills/fast-track-hotfix/SKILL.md` so urgent fixes check prior lessons, architectural invariants, and repository visibility before editing code. | DF-001h | READY |
-| Sprint 02 | DF-002b | **Read `LESSONS_LEARNED.md` in Stage 04.1 and `security-auditor`:** Add `LESSONS_LEARNED.md` to Phase 1 Reconnaissance in `skills/stage-04-quality-gates/SKILL.md` and `agents/security-auditor.md` so security and CI pitfalls never repeat. | DF-001h | READY |
-| Sprint 02 | DF-002c | **Read `LESSONS_LEARNED.md` in `ux-ui-designer`:** Require `agents/ux-ui-designer.md` and Stage 4.3 to consult `LESSONS_LEARNED.md` before designing interfaces or running the 9-pass visual review. | DF-001h | READY |
-| Sprint 02 | DF-002d | **Public-Repository GitHub Settings Checklist in Bootstrap:** Add the concrete zero-cost GitHub security checklist (Branch Ruleset `Protect main`, Actions fork approval and read-only default token, release immutability, Private Vulnerability Reporting, Secret/Push Protection, Dependabot, and Malware alerts) to `stage-00-bootstrap` and `templates/ai-context/SECURITY.md`. | DF-014 | READY |
-| Sprint 02 | DF-002e | **Grouped `.github/dependabot.yml` and Bootstrap Template:** Add `.github/dependabot.yml` for grouped `github-actions` updates in `dev-factory` and provide a reusable `templates/github/dependabot.yml` template for new public repositories. | DF-002d | READY |
-| Sprint 02 | DF-002f | **GitHub Repository Settings Drift and Sync Gate (`PUBLIC` and `PRIVATE`):** Embed a mandatory repository-settings sync check across Stage 02.1, Stage 04.1 (`security-auditor`), and Stage 07 (before Checkpoint #3) that automatically notifies the PO whenever workflow jobs, visibility, GHCR packages, or permissions require updating GitHub rulesets or repository settings. | DF-002d | READY |
-| Sprint 02 | DF-002g | **Unused Dependency and Manifest Bloat Audit Gate:** Add a free, open-source unused-dependency check (`deptry` or import audit for Python, `knip`/`depcheck` for Node/TS, `go mod tidy` for Go, `cargo-machete` for Rust) to Stage 04.1 (`security-auditor` and `qa-integrator`) so removed features never leave unused packages in `requirements*.txt`, `pyproject.toml`, `package.json`, `go.mod`, or `Cargo.toml`. | DF-002b | READY |
 
 ### Sprint 03: Helper Hardening, SVG/Release Verification & Plugin Metadata
 | Sprint | ID | Title & User Value (Humanized) | Depends On | Status |
@@ -30,6 +19,13 @@
 
 | Sprint / Release | ID | Merged | Summary | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| Sprint 02 (`v1.2.0`) | DF-002g | 2026-12-31 | Added a free, open-source unused-dependency and manifest bloat audit gate (`deptry`/import audit, `knip`/`depcheck`, `go mod tidy -diff`, `cargo-machete`) to Stage 04.1 (`security-auditor`), `qa-integrator`, and `templates/sprint/04_QA_AND_SECURITY_REPORT.md`. | DONE |
+| Sprint 02 (`v1.2.0`) | DF-002f | 2026-12-31 | Embedded a mandatory GitHub Repository Settings Drift and Sync Gate (`PUBLIC` and `PRIVATE`) across Stage 02.1, Stage 04.1 (`security-auditor`), Stage 07 (before Checkpoint #3), and sprint templates so workflow job, visibility, GHCR, or permission changes notify the PO clearly. | DONE |
+| Sprint 02 (`v1.2.0`) | DF-002e | 2026-12-31 | Added grouped weekly `.github/dependabot.yml` for `github-actions` updates, created reusable `templates/github/dependabot.yml` wired into `stage-00-bootstrap`, and validated both files in `.github/workflows/ci.yml`. | DONE |
+| Sprint 02 (`v1.2.0`) | DF-002d | 2026-12-31 | Added the concrete zero-cost Public-Repository GitHub Settings Checklist (`Protect main` ruleset, Actions fork approval and read-only token, release immutability, Private Vulnerability Reporting, Dependency Graph, Dependabot/Malware alerts, Secret Protection, and Push Protection) to `stage-00-bootstrap`, `templates/ai-context/SECURITY.md`, and `docs/ai-context/SECURITY.md`. | DONE |
+| Sprint 02 (`v1.2.0`) | DF-002c | 2026-12-31 | Required `agents/ux-ui-designer.md` and Stage 4.3 to consult `docs/ai-context/LESSONS_LEARNED.md` before designing interfaces or running the ordered 9-pass visual review. | DONE |
+| Sprint 02 (`v1.2.0`) | DF-002b | 2026-12-31 | Added `docs/ai-context/LESSONS_LEARNED.md` and architectural invariants to Phase 1 Reconnaissance in `skills/stage-04-quality-gates/SKILL.md` and `agents/security-auditor.md`. | DONE |
+| Sprint 02 (`v1.2.0`) | DF-002a | 2026-12-31 | Updated Step 1 of `skills/fast-track-hotfix/SKILL.md` so urgent fixes read `docs/ai-context/LESSONS_LEARNED.md`, `ARCHITECTURE.md` invariants, and `SECURITY.md` visibility before editing code. | DONE |
 | Sprint 01 (`v1.1.0`) | DF-001h | 2026-12-31 | Adopted CareerGraph-grade Sprint governance across `docs/ai-context/*`, `.github/PULL_REQUEST_TEMPLATE.md`, and reusable `templates/ai-context/*` and `templates/sprint/01_SCOPE.md` (Sprint-aligned IDs, newest-first `LESSONS_LEARNED.md`, and `REGRESSION_MATRIX.md` Maintenance Rules). | DONE |
 | Sprint 01 (`v1.1.0`) | DF-001g | 2026-12-31 | Audited both `README.md` and `README.pt-BR.md` (added `scripts/svg_layout_lint.py`, live public repo URL and CI badge, synced workflow table parity) and updated `docs/assets/*.svg` via `archify-diagrams` + Visual Eyes verification. | DONE |
 | Sprint 01 (`v1.1.0`) | DF-001f | 2026-12-31 | Updated `SECURITY.md` `Supported Versions` from stale `2.x` to the active `1.x` (`v1.0.x`) public release line. | DONE |
