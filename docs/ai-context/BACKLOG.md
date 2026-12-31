@@ -6,19 +6,17 @@
 
 ## Approved Roadmap (Sprint Packages)
 
-### Sprint 03: Helper Hardening, SVG/Release Verification & Plugin Metadata
-| Sprint | ID | Title & User Value (Humanized) | Depends On | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| Sprint 03 | DF-003a | **Harden GitHub Check Polling (`github_pr_helper.py`):** Add `per_page=100`, legacy Commit Status (`/commits/{sha}/status`) support, and workflow-registration stabilization in `wait_for_checks()` with unit tests. | DF-010 | READY |
-| Sprint 03 | DF-003b | **Upgrade SVG Layout Geometry and XSS Checks (`svg_layout_lint.py`):** Detect left-edge and vertical container overflows, accumulate `<g transform="translate(x, y)">` group offsets, and flag inline SVG XSS event handlers (`onload=`, `onerror=`, `onclick=`, `data:text/html`) with unit tests. | DF-021 | READY |
-| Sprint 03 | DF-003c | **Tighten Release Verification, Cross-OS Temp Paths, and TOML Parsing (`release_notes_helper.py`):** Parse the dedicated Recent Releases section in both READMEs (enforcing the exact top-3 cap), replace hardcoded `/tmp/release_notes.md` with cross-OS `RUNNER_TEMP`/`tempfile` handling across macOS/Linux/Windows, and read `[project]` or `[package]` versions cleanly in `pyproject.toml` and `Cargo.toml` across script and workflow template. | DF-016 | READY |
-| Sprint 03 | DF-003d | **Add Standard Public Metadata to `plugin.json`:** Populate optional Antigravity manifest fields (`author`, `homepage`, `repository`) in `plugin.json`. | DF-001g | READY |
+*(No pending sprints — ready for next Stage 01 intake.)*
 
 ## Completed (Moved to DELIVERIES.md)
 > Ordered from most recent to oldest delivery, with the PR merge date recorded for each item. Pre-sprint foundation items (`v0.1.0` to `v1.0.1`) keep their original unlettered `DF-000`..`DF-021` identifiers.
 
 | Sprint / Release | ID | Merged | Summary | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| Sprint 03 (`v1.3.0`) | DF-003d | 2026-12-31 | Added standard public Antigravity manifest metadata (`author`, `homepage`, `repository`) to `plugin.json`. | DONE |
+| Sprint 03 (`v1.3.0`) | DF-003c | 2026-12-31 | Tightened `release_notes_helper.py` and release workflows to validate only the dedicated Recent Releases / Versões Recentes section (enforcing the exact top-3 cap), use cross-OS `RUNNER_TEMP`/`tempfile` paths instead of hardcoded `/tmp/release_notes.md`, and parse `[project]`/`[package]` versions cleanly in `pyproject.toml` and `Cargo.toml` with unit tests. | DONE |
+| Sprint 03 (`v1.3.0`) | DF-003b | 2026-12-31 | Upgraded `svg_layout_lint.py` to detect left-edge and vertical container overflows, accumulate nested `<g transform="translate(x, y)">` group offsets, and flag inline SVG XSS event handlers (`onload=`, `onerror=`, `onclick=`, `data:text/html`) with unit tests. | DONE |
+| Sprint 03 (`v1.3.0`) | DF-003a | 2026-12-31 | Hardened `github_pr_helper.py` check polling with `per_page=100` pagination, legacy Commit Status (`/commits/{sha}/status`) support, and workflow-registration stabilization in `wait_for_checks()` with unit tests. | DONE |
 | Sprint 02 (`v1.2.0`) | DF-002g | 2026-12-31 | Added a free, open-source unused-dependency and manifest bloat audit gate (`deptry`/import audit, `knip`/`depcheck`, `go mod tidy -diff`, `cargo-machete`) to Stage 04.1 (`security-auditor`), `qa-integrator`, and `templates/sprint/04_QA_AND_SECURITY_REPORT.md`. | DONE |
 | Sprint 02 (`v1.2.0`) | DF-002f | 2026-12-31 | Embedded a mandatory GitHub Repository Settings Drift and Sync Gate (`PUBLIC` and `PRIVATE`) across Stage 02.1, Stage 04.1 (`security-auditor`), Stage 07 (before Checkpoint #3), and sprint templates so workflow job, visibility, GHCR, or permission changes notify the PO clearly. | DONE |
 | Sprint 02 (`v1.2.0`) | DF-002e | 2026-12-31 | Added grouped weekly `.github/dependabot.yml` for `github-actions` updates, created reusable `templates/github/dependabot.yml` wired into `stage-00-bootstrap`, and validated both files in `.github/workflows/ci.yml`. | DONE |

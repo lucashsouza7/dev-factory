@@ -2,7 +2,7 @@
 
 # Dev Factory
 
-![Version](https://img.shields.io/badge/version-1.2.0-0F172A)
+![Version](https://img.shields.io/badge/version-1.3.0-0F172A)
 ![License: MIT](https://img.shields.io/badge/License-MIT-15803D)
 ![Python: 3.9+ stdlib](https://img.shields.io/badge/Python-3.9%2B%20stdlib-2563EB)
 [![CI: Dev Factory](https://github.com/lucashsouza7/dev-factory/actions/workflows/ci.yml/badge.svg)](https://github.com/lucashsouza7/dev-factory/actions/workflows/ci.yml)
@@ -187,9 +187,9 @@ On Windows PowerShell, replace `python3` with `python` (or `py -3`) if needed.
 
 | Version | Date | Highlights |
 | :--- | :--- | :--- |
+| `v1.3.0` | `2026-12-31` | Sprint 03 (`DF-003a`..`DF-003d`): hardened `github_pr_helper.py` check polling (`per_page=100`, legacy Commit Status `/commits/{sha}/status`, and workflow-registration stabilization); upgraded `svg_layout_lint.py` with left-edge/vertical overflow detection, nested `<g transform="translate(x, y)">` offset accumulation, and inline SVG XSS checks (`on*=`, `data:text/html`); tightened `release_notes_helper.py` and release workflows with dedicated Recent Releases top-3 cap enforcement, cross-OS `RUNNER_TEMP`/`tempfile` handling, and clean `[project]`/`[package]` TOML parsing; and added `author`, `homepage`, and `repository` metadata to `plugin.json`. |
 | `v1.2.0` | `2026-12-31` | Sprint 02 (`DF-002a`..`DF-002g`): closed the continuous learning loop by requiring `LESSONS_LEARNED.md` consultation in `fast-track-hotfix`, Stage 04.1/`security-auditor`, and `ux-ui-designer`/Stage 4.3; added the zero-cost Public-Repo GitHub Settings Checklist to bootstrap and `SECURITY.md`; added grouped `.github/dependabot.yml` + `templates/github/dependabot.yml`; embedded the GitHub Repository Settings Drift & Sync Gate across Stages 02.1, 04.1, and 07; and added a free unused-dependency audit gate (`deptry`, `knip`/`depcheck`, `go mod tidy`, `cargo-machete`). |
 | `v1.1.0` | `2026-12-31` | Sprint 01 (`DF-001a`..`DF-001h`): hardened `secret_and_merge_guard.py` and `hooks.json` across macOS/Linux/Windows, added a free 3-OS GitHub Actions test matrix (`ubuntu`, `macos`, `windows`), expanded `git_privacy_hygiene.py` to `.tsx`/`.sql`/author-committer history, updated `SECURITY.md` to `1.x`, audited bilingual READMEs and Archify SVGs, and adopted Sprint-aligned `docs/ai-context/` governance and templates. |
-| `v1.0.1` | `2026-12-29` | Fixed `FAST-TRACK` text overflow in `docs/assets/workflow-pipeline.svg`, added zero-dependency `scripts/svg_layout_lint.py` (+ unit tests) to CI, and enforced mandatory rendered "Visual Eyes" verification across Stage 4.3, `archify-diagrams`, and `ux-ui-designer`. |
 
 Read the complete release history in [CHANGELOG.md](./CHANGELOG.md).
 

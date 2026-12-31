@@ -6,18 +6,22 @@
 
 | Prop ID | Source Sprint | Category | Proposal | Rationale & Risk | Suggested Timing |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| — | — | — | *(No pending proposals — `PROP-010`..`PROP-012`, `PROP-016` are scheduled in Sprint 03 of `BACKLOG.md`)* | — | — |
+| — | — | — | *(No pending proposals)* | — | — |
 
 ## Done / Resolved Proposals
 > Ordered from most recent to oldest, linking each resolved proposal to its `BACKLOG.md` item, merge status, and PR merge date.
 
 | Prop ID | Backlog ID | Sprint | Summary | Merged | Merged Date |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| `PROP-015` | `DF-002e` | Sprint 02 | Added grouped `.github/dependabot.yml` for `github-actions` updates, created reusable `templates/github/dependabot.yml` wired into `stage-00-bootstrap`, and validated both in CI. | PENDING (Sprint 02 PR) | — |
-| `PROP-004` | `DF-002d` | Sprint 02 | Added the zero-cost Public-Repository GitHub Settings Checklist to `stage-00-bootstrap`, `templates/ai-context/SECURITY.md`, and `docs/ai-context/SECURITY.md`. | PENDING (Sprint 02 PR) | — |
-| `PROP-003` | `DF-002c` | Sprint 02 | Required `agents/ux-ui-designer.md` and Stage 4.3 to consult `LESSONS_LEARNED.md` before designing interfaces or running the 9-pass visual review. | PENDING (Sprint 02 PR) | — |
-| `PROP-002` | `DF-002b` | Sprint 02 | Added `LESSONS_LEARNED.md` and architectural invariants to Phase 1 Reconnaissance in Stage 04.1 and `agents/security-auditor.md`. | PENDING (Sprint 02 PR) | — |
-| `PROP-001` | `DF-002a` | Sprint 02 | Updated Step 1 of `skills/fast-track-hotfix/SKILL.md` to read `LESSONS_LEARNED.md`, invariants, and repository visibility before editing code. | PENDING (Sprint 02 PR) | — |
+| `PROP-016` | `DF-003d` | Sprint 03 | Populated optional public Antigravity manifest metadata (`author`, `homepage`, `repository`) in `plugin.json`. | PENDING (Sprint 03 PR) | — |
+| `PROP-012` | `DF-003c` | Sprint 03 | Tightened `release_notes_helper.py` and release workflows with dedicated Recent Releases top-3 cap, cross-OS `RUNNER_TEMP`/`tempfile` handling, and section-aware `[project]`/`[package]` TOML parsing. | PENDING (Sprint 03 PR) | — |
+| `PROP-011` | `DF-003b` | Sprint 03 | Upgraded `svg_layout_lint.py` to detect left-edge and vertical overflows, accumulate `<g transform="translate(x, y)">` offsets, and flag inline SVG XSS (`on*=`, `data:text/html`). | PENDING (Sprint 03 PR) | — |
+| `PROP-010` | `DF-003a` | Sprint 03 | Hardened `github_pr_helper.py` `wait_for_checks()` with `per_page=100` pagination, legacy Commit Status (`/commits/{sha}/status`) support, and workflow-registration stabilization. | PENDING (Sprint 03 PR) | — |
+| `PROP-015` | `DF-002e` | Sprint 02 | Added grouped `.github/dependabot.yml` for `github-actions` updates, created reusable `templates/github/dependabot.yml` wired into `stage-00-bootstrap`, and validated both in CI. | YES | 2026-12-31 |
+| `PROP-004` | `DF-002d` | Sprint 02 | Added the zero-cost Public-Repository GitHub Settings Checklist to `stage-00-bootstrap`, `templates/ai-context/SECURITY.md`, and `docs/ai-context/SECURITY.md`. | YES | 2026-12-31 |
+| `PROP-003` | `DF-002c` | Sprint 02 | Required `agents/ux-ui-designer.md` and Stage 4.3 to consult `LESSONS_LEARNED.md` before designing interfaces or running the 9-pass visual review. | YES | 2026-12-31 |
+| `PROP-002` | `DF-002b` | Sprint 02 | Added `LESSONS_LEARNED.md` and architectural invariants to Phase 1 Reconnaissance in Stage 04.1 and `agents/security-auditor.md`. | YES | 2026-12-31 |
+| `PROP-001` | `DF-002a` | Sprint 02 | Updated Step 1 of `skills/fast-track-hotfix/SKILL.md` to read `LESSONS_LEARNED.md`, invariants, and repository visibility before editing code. | YES | 2026-12-31 |
 | `PROP-014` | `DF-001g`, `DF-001h` | Sprint 01 | Reconciled `DF-021` (`v1.0.1`) and `scripts/svg_layout_lint.py` across `BACKLOG.md`, `REGRESSION_MATRIX.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `README.md`, `README.pt-BR.md`, and `docs/assets/*.svg`, and upgraded Sprint governance templates. | YES | 2026-12-31 |
 | `PROP-013` | `DF-001f` | Sprint 01 | Updated `SECURITY.md` `Supported Versions` from stale `2.x` to the active `1.x` (`v1.0.x`) public release line. | YES | 2026-12-31 |
 | `PROP-009` | `DF-001e` | Sprint 01 | Extended `scripts/git_privacy_hygiene.py` to scan `%an/%ae/%cn/%ce` commit author/committer metadata in `audit --include-history` and scrub matching headers in `rewrite-history`. | YES | 2026-12-31 |

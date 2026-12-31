@@ -2,7 +2,7 @@
 
 # Dev Factory
 
-![Versão](https://img.shields.io/badge/version-1.2.0-0F172A)
+![Versão](https://img.shields.io/badge/version-1.3.0-0F172A)
 ![Licença: MIT](https://img.shields.io/badge/License-MIT-15803D)
 ![Python: 3.9+ stdlib](https://img.shields.io/badge/Python-3.9%2B%20stdlib-2563EB)
 [![CI: Dev Factory](https://github.com/lucashsouza7/dev-factory/actions/workflows/ci.yml/badge.svg)](https://github.com/lucashsouza7/dev-factory/actions/workflows/ci.yml)
@@ -187,9 +187,9 @@ No Windows PowerShell, use `python` (ou `py -3`) no lugar de `python3` se necess
 
 | Versão | Data | Destaques |
 | :--- | :--- | :--- |
+| `v1.3.0` | `2026-12-31` | Sprint 03 (`DF-003a`..`DF-003d`): endurecido o polling de checks em `github_pr_helper.py` (`per_page=100`, Commit Status legado `/commits/{sha}/status` e estabilização de registro de workflows); evoluído o `svg_layout_lint.py` com detecção de overflow esquerdo/vertical, acúmulo de `<g transform="translate(x, y)">` e checagens de XSS inline em SVGs (`on*=`, `data:text/html`); apertado o `release_notes_helper.py` e workflows de release com limite exato top-3 na seção dedicada de versões recentes, caminhos temporários multi-SO (`RUNNER_TEMP`/`tempfile`) e leitura limpa de `[project]`/`[package]` em TOML; e adicionados `author`, `homepage` e `repository` em `plugin.json`. |
 | `v1.2.0` | `2026-12-31` | Sprint 02 (`DF-002a`..`DF-002g`): fechado o ciclo de aprendizado contínuo exigindo leitura de `LESSONS_LEARNED.md` no `fast-track-hotfix`, Etapa 04.1/`security-auditor` e `ux-ui-designer`/Etapa 4.3; adicionado checklist gratuito de segurança do GitHub para repositórios públicos no bootstrap e `SECURITY.md`; criados `.github/dependabot.yml` agrupado e `templates/github/dependabot.yml`; incluído o portão de sincronização de configurações do GitHub nas Etapas 02.1, 04.1 e 07; e adicionada auditoria gratuita de dependências não utilizadas (`deptry`, `knip`/`depcheck`, `go mod tidy`, `cargo-machete`). |
 | `v1.1.0` | `2026-12-31` | Sprint 01 (`DF-001a`..`DF-001h`): endurecidos `secret_and_merge_guard.py` e `hooks.json` para macOS/Linux/Windows, adicionada matriz gratuita de testes em 3 SOs no CI (`ubuntu`, `macos`, `windows`), expandido `git_privacy_hygiene.py` para `.tsx`/`.sql`/histórico de autor e committer, atualizado `SECURITY.md` para `1.x`, auditados READMEs bilíngues e SVGs Archify, e adotada governança por sprints em `docs/ai-context/` e `templates/`. |
-| `v1.0.1` | `2026-12-29` | Corrigido o corte de texto no card `FAST-TRACK` em `docs/assets/workflow-pipeline.svg`, adicionado o linter zero-dependência `scripts/svg_layout_lint.py` (+ testes) no CI e instituída a verificação visual obrigatória ("Visual Eyes") na Etapa 4.3, `archify-diagrams` e `ux-ui-designer`. |
 
 Consulte o histórico completo em [CHANGELOG.pt-BR.md](./CHANGELOG.pt-BR.md).
 
