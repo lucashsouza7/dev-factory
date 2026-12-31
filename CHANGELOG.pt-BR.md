@@ -4,6 +4,17 @@
 
 Todas as mudanças relevantes do `Dev Factory` são documentadas neste arquivo. O formato segue o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/spec/v2.0.0.html).
 
+## [v1.2.0] - 2026-12-31
+### Adicionado
+- Adicionado um checklist gratuito de segurança do GitHub para repositórios públicos em `skills/stage-00-bootstrap/SKILL.md`, `templates/ai-context/SECURITY.md` e `docs/ai-context/SECURITY.md`, cobrindo ruleset `Protect main`, aprovação para forks externos, token padrão somente leitura, imutabilidade de releases, Private Vulnerability Reporting, Dependency Graph, alertas Dependabot/Malware, Secret Protection e Push Protection (`DF-002d`).
+- Adicionado `.github/dependabot.yml` semanal agrupado para atualizações de `github-actions` e o template reutilizável `templates/github/dependabot.yml`, integrado ao `stage-00-bootstrap` e validado em `.github/workflows/ci.yml` (`DF-002e`).
+- Incorporado o portão obrigatório de verificação de desvio e sincronização de configurações do repositório GitHub (`PUBLIC` e `PRIVATE`) nas Etapas 02.1, 04.1 (`security-auditor`), 07 (antes do Checkpoint #3) e nos templates de sprint para avisar o PO quando jobs de CI, visibilidade, pacotes GHCR ou permissões exigirem ajuste (`DF-002f`).
+- Adicionada auditoria gratuita/open-source de dependências não utilizadas (`deptry` ou auditoria de imports em Python, `knip`/`depcheck` em Node/TS, `go mod tidy -diff` em Go e `cargo-machete` em Rust) na Etapa 04.1 (`security-auditor`), no `qa-integrator` e em `templates/sprint/04_QA_AND_SECURITY_REPORT.md` (`DF-002g`).
+
+### Alterado
+- Atualizados `skills/fast-track-hotfix/SKILL.md` (Passo 1), `skills/stage-04-quality-gates/SKILL.md` (Etapas 4.1 e 4.3), `agents/security-auditor.md` (Fase 1) e `agents/ux-ui-designer.md` para exigir a leitura de `docs/ai-context/LESSONS_LEARNED.md` antes de corrigir bugs, auditar segurança, projetar interfaces ou executar a revisão visual em 9 passagens (`DF-002a`, `DF-002b`, `DF-002c`).
+- Evoluídos `docs/ai-context/AI_PROPOSALS.md` e `templates/ai-context/AI_PROPOSALS.md` para um livro-razão de rastreabilidade com duas seções (Propostas Abertas e Propostas Concluídas/Resolvidas com status e data de merge).
+
 ## [v1.1.0] - 2026-12-31
 ### Segurança
 - Endurecido o `scripts/secret_and_merge_guard.py` para macOS, Linux e Windows (`DF-001a`, `DF-001b`): inspeciona arquivos citados em `git add && git commit` encadeados e alterações rastreadas em `git commit -a`, normaliza barras invertidas no Windows (`config\.env`), reconhece `git.exe` e `gh.exe`, resolve `cd` (POSIX), `cd /d` (Windows) e `Set-Location` (PowerShell), bloqueia `git push --all` e chamadas `gh api` de merge/aprovação de PR, e evita fail-open em comandos `git`/`gh` com aspas malformadas.

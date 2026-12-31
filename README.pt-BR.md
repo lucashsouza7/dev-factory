@@ -2,7 +2,7 @@
 
 # Dev Factory
 
-![Versão](https://img.shields.io/badge/version-1.1.0-0F172A)
+![Versão](https://img.shields.io/badge/version-1.2.0-0F172A)
 ![Licença: MIT](https://img.shields.io/badge/License-MIT-15803D)
 ![Python: 3.9+ stdlib](https://img.shields.io/badge/Python-3.9%2B%20stdlib-2563EB)
 [![CI: Dev Factory](https://github.com/lucashsouza7/dev-factory/actions/workflows/ci.yml/badge.svg)](https://github.com/lucashsouza7/dev-factory/actions/workflows/ci.yml)
@@ -187,9 +187,9 @@ No Windows PowerShell, use `python` (ou `py -3`) no lugar de `python3` se necess
 
 | Versão | Data | Destaques |
 | :--- | :--- | :--- |
+| `v1.2.0` | `2026-12-31` | Sprint 02 (`DF-002a`..`DF-002g`): fechado o ciclo de aprendizado contínuo exigindo leitura de `LESSONS_LEARNED.md` no `fast-track-hotfix`, Etapa 04.1/`security-auditor` e `ux-ui-designer`/Etapa 4.3; adicionado checklist gratuito de segurança do GitHub para repositórios públicos no bootstrap e `SECURITY.md`; criados `.github/dependabot.yml` agrupado e `templates/github/dependabot.yml`; incluído o portão de sincronização de configurações do GitHub nas Etapas 02.1, 04.1 e 07; e adicionada auditoria gratuita de dependências não utilizadas (`deptry`, `knip`/`depcheck`, `go mod tidy`, `cargo-machete`). |
 | `v1.1.0` | `2026-12-31` | Sprint 01 (`DF-001a`..`DF-001h`): endurecidos `secret_and_merge_guard.py` e `hooks.json` para macOS/Linux/Windows, adicionada matriz gratuita de testes em 3 SOs no CI (`ubuntu`, `macos`, `windows`), expandido `git_privacy_hygiene.py` para `.tsx`/`.sql`/histórico de autor e committer, atualizado `SECURITY.md` para `1.x`, auditados READMEs bilíngues e SVGs Archify, e adotada governança por sprints em `docs/ai-context/` e `templates/`. |
 | `v1.0.1` | `2026-12-29` | Corrigido o corte de texto no card `FAST-TRACK` em `docs/assets/workflow-pipeline.svg`, adicionado o linter zero-dependência `scripts/svg_layout_lint.py` (+ testes) no CI e instituída a verificação visual obrigatória ("Visual Eyes") na Etapa 4.3, `archify-diagrams` e `ux-ui-designer`. |
-| `v1.0.0` | `2026-12-29` | Primeira versão pública estável: adicionados `knowledge-discovery` (`skills.sh`, `awesome-*`, `public-apis`), Priority Drivers + matrizes de decisão na Etapa 02, TDD opcional em domínios críticos e Session Handoffs (`DF-017`); busca opcional no Context7, disciplina de saída MIT e passo `Reflect` na Etapa 06 (`DF-018`); revisão UX/UI em 9 passagens (CC BY 4.0) + `Name the Default -> Anchor -> Pivot` + `agent-browser` opcional (`DF-019`); e nota opcional de `fastsh` no Windows com SHA-256 e aviso de hooks (`DF-020`). |
 
 Consulte o histórico completo em [CHANGELOG.pt-BR.md](./CHANGELOG.pt-BR.md).
 

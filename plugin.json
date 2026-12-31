@@ -1,7 +1,7 @@
 {
   "name": "dev-factory",
   "displayName": "Dev Factory",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Zero-dependency Antigravity plugin for disciplined AI-first software delivery: 8 gated stages (00-07), 8 contract-synced subagents (including interactive UI prototyping and bilingual release management), Public/Private repository hardening, 4-phase adversarial security audits, automatic Git/PR preflight, living cumulative regression, multi-platform DESIGN.md, deterministic humanizer linter, Archify/Mermaid diagrams, Legal & Compliance reviews, i18n parity QA, and strict human-only PR merges.",
   "suggestedPrompts": [
     "Run Stage 00 (Bootstrap) for this project using the attached specification",

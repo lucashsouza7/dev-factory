@@ -4,6 +4,17 @@
 
 All notable changes to `Dev Factory` are documented in this file. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.2.0] - 2026-12-31
+### Added
+- Added a concrete zero-cost Public-Repository GitHub Settings Checklist to `skills/stage-00-bootstrap/SKILL.md`, `templates/ai-context/SECURITY.md`, and `docs/ai-context/SECURITY.md` covering `Protect main` rulesets, external fork approval, read-only default tokens, release immutability, Private Vulnerability Reporting, Dependency Graph, Dependabot/Malware alerts, Secret Protection, and Push Protection (`DF-002d`).
+- Added grouped weekly `.github/dependabot.yml` for `github-actions` updates and a reusable `templates/github/dependabot.yml` template wired into `stage-00-bootstrap` and validated in `.github/workflows/ci.yml` (`DF-002e`).
+- Embedded a mandatory GitHub Repository Settings Drift and Sync Gate (`PUBLIC` and `PRIVATE`) across Stage 02.1, Stage 04.1 (`security-auditor`), Stage 07 (before Checkpoint #3), and sprint templates so workflow job, visibility, GHCR package, or permission changes surface clear PO update notices (`DF-002f`).
+- Added a free, open-source Unused Dependency and Manifest Bloat Audit Gate (`deptry` or stdlib import audit for Python, `knip`/`depcheck` for Node/TS, `go mod tidy -diff` for Go, `cargo-machete` for Rust) to Stage 04.1 (`security-auditor`), `qa-integrator`, and `templates/sprint/04_QA_AND_SECURITY_REPORT.md` (`DF-002g`).
+
+### Changed
+- Updated `skills/fast-track-hotfix/SKILL.md` (Step 1), `skills/stage-04-quality-gates/SKILL.md` (Stages 4.1 and 4.3), `agents/security-auditor.md` (Phase 1), and `agents/ux-ui-designer.md` to require reading `docs/ai-context/LESSONS_LEARNED.md` before patching, auditing, designing, or running the 9-pass visual review (`DF-002a`, `DF-002b`, `DF-002c`).
+- Upgraded `docs/ai-context/AI_PROPOSALS.md` and `templates/ai-context/AI_PROPOSALS.md` to a two-section Traceability Ledger tracking both Open Proposals and Done / Resolved Proposals with merge status and merge dates.
+
 ## [v1.1.0] - 2026-12-31
 ### Security
 - Hardened `scripts/secret_and_merge_guard.py` across macOS, Linux, and Windows (`DF-001a`, `DF-001b`): inspects files referenced by chained `git add && git commit` and tracked edits on `git commit -a`, normalizes Windows backslashes (`config\.env`), recognizes `git.exe` and `gh.exe`, resolves POSIX `cd`, Windows `cd /d`, and PowerShell `Set-Location`, blocks `git push --all` and `gh api` pull-request merge/approval calls, and blocks malformed-quote `git`/`gh` mutations instead of failing open.
