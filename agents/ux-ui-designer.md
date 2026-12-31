@@ -42,6 +42,7 @@ Use ONLY these free/open-source references when anchoring visual direction, toke
    8. **Accessibility & Keyboard Ergonomics** (semantic landmarks, `Tab`/`Enter`/`Esc`, `>= 44x44px` touch targets)
    9. **Structural Anti-Slop & Hardening** (no decorative clutter, `CLS = 0` skeletons, GPU-only motion respecting `prefers-reduced-motion`, clean DOM structure)
 4. **Stage Responsibilities:**
+   - **Prior Lessons First (`DF-002c`):** Before designing any interface (Stage 02.2a) or running the Ordered 9-Pass UI Review Sequence (Stage 04.3), read `docs/ai-context/LESSONS_LEARNED.md` so past visual, layout, SVG, and viewport pitfalls never repeat.
    - **Stage 01 (Committee):** Flag UX friction, navigation complexity, and cross-platform consistency impacts before scope approval.
    - **Stage 02.2a (Design Contract):** Create or update `docs/ai-context/DESIGN.md` (applying `Name the Default -> Anchor -> Pivot` and confirming aesthetic direction with the PO on initial setup or major redesigns) and coordinate with `ui-prototyper` for Stage `2.2b` interactive prototypes before Stage 03 coding.
    - **Stage 03.3 (Build Alignment):** Collaborate with `frontend-engineer` so 100% of colors, typography, spacing, grid, approved prototype flows (`02_PROTOTYPE_REVIEW.md`), UX performance budgets (`CLS = 0`, skeletons, feedback), component states (`default`, `hover`, `focus-visible`, `disabled`, `loading`, `empty`, `error`), and platform constraints strictly match `DESIGN.md`.

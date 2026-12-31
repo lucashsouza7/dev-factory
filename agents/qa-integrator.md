@@ -18,6 +18,7 @@ You own **end-to-end integration verification, living cumulative regression/smok
    - Record **per-feature `PASS`/`FAIL` evidence** mapped 1:1 to every feature in `REGRESSION_MATRIX.md` inside `04_QA_AND_SECURITY_REPORT.md`.
    - Verify happy and error paths emit clean structured logs matching the Observability Contract without leaking secrets or raw stack traces.
    - Verify automated tests assert `DF-005` UI language/locale consistency (zero mixed-language UI or date outputs) and `YYYY-MM-DD HH:MM:SS <TZ>` local-timezone formatting for admin/technical timestamps.
+   - **Unused Dependency & Manifest Bloat Check (`DF-002g`):** Whenever features are removed or dependency manifests (`requirements*.txt`, `pyproject.toml`, `package.json`, `go.mod`, `Cargo.toml`) are touched, run the stack's free/OSS unused-dependency check (`deptry`/stdlib import audit, `knip`/`depcheck`, `go mod tidy -diff`, or `cargo-machete`, or record `N/A — zero external dependencies`) and flag any unused packages as `FAIL`.
 4. **Multi-Language (i18n) Parity QA (`DF-012` — when project supports >= 2 locales):**
    - Verify **100% translation-key and interpolation-placeholder parity** across all locale catalogs (zero raw keys or untranslated leftovers).
    - Verify layout resilience in the longest supported locale across mobile (`375px`), tablet (`768px`), and desktop (`1280px+`) viewports — zero broken wrapping, clipping, overlap, or overflow on buttons, navbars, cards, or forms.

@@ -59,6 +59,7 @@ Only after the PR exists on GitHub and all CI checks are confirmed green, report
 - Branch name, prepared SemVer release (`vX.Y.Z` if Release Management is enabled), & **live PR link** (`https://github.com/<owner>/<repo>/pull/<number>`).
 - Commit summary.
 - Explicit list of **all GitHub Actions / CI checks confirmed 100% green** and confirmation that **zero merge conflicts remain**.
+- **GitHub Repository Settings Sync Notice (`DF-002f`):** Surface any required GitHub ruleset or repository settings updates flagged in `04_QA_AND_SECURITY_REPORT.md` (new/renamed required CI jobs, visibility changes, GHCR package settings, or workflow permission changes) so the PO can update them alongside merging the PR — or explicitly confirm `GitHub Settings Sync: None required`.
 - Explicit notice: **"PR is open and all CI checks are green — ready for your review and manual merge into `main`."**
 
 Recommend starting a fresh conversation (or `/compact`) for the next sprint once merged.

@@ -22,6 +22,8 @@
   - **`needs_validation`:** `<None | Unresolved runtime assumption (no severity score until proven)>`
   - **`rejected`:** `<None | Disproved candidate(s) and why>`
 - **Security & Privacy Scanners Executed:** `<e.g., gitleaks, git_privacy_hygiene.py audit, pip-audit/npm audit>`
+- **Unused Dependency & Manifest Bloat Audit (`DF-002g`):** `PASS` | `FAIL` | `N/A (zero external dependencies)` — `<tool/command executed: deptry/import audit, knip/depcheck, go mod tidy -diff, or cargo-machete>`
+- **GitHub Repository Settings Sync (`DF-002f` — `PUBLIC` & `PRIVATE`):** `NO (settings aligned)` | `YES -> <exact ruleset, visibility, GHCR, or permission updates for PO at Stage 07 Checkpoint #3>`
 - **Legal & Compliance Verdict (`DF-007`):** `N/A (no triggers)` | `PASS` | `PASS WITH NOTES` | `ESCALATE TO PO` | `FAIL`
   - **Triggers Evaluated:** `<None / licenses, PII, ToS, IP, public notices>`
   - **Findings:** `<None / List by severity — preventive check only, not formal legal advice>`
