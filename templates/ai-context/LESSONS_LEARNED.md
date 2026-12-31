@@ -1,5 +1,5 @@
 # Lessons Learned (Process & Engineering Guardrails)
-> Populated from Stage 05 (HITL) root-cause analyses so past mistakes never repeat.
+> Populated from Stage 05 (HITL) root-cause analyses so past mistakes never repeat. Ordered from most recent to oldest.
 
 | Date | Sprint | What Escaped / Failed | Root Cause | Permanent Rule / Checklist Update |
 | :--- | :--- | :--- | :--- | :--- |

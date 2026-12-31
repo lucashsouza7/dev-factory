@@ -4,6 +4,7 @@
 ## Verification
 - `python3 -m unittest discover -s tests -v`: PASS
 - `python3 scripts/git_privacy_hygiene.py audit`: PASS
+- `python3 scripts/svg_layout_lint.py docs/assets/*.svg`: PASS
 - `python3 scripts/release_notes_helper.py verify --top-n 3`: PASS
 - `python3 scripts/humanizer_lint.py README.md README.pt-BR.md CHANGELOG.md CHANGELOG.pt-BR.md docs/ai-context/BACKLOG.md`: PASS
 
