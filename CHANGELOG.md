@@ -4,6 +4,20 @@
 
 All notable changes to `Dev Factory` are documented in this file. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.1.0] - 2026-12-31
+### Security
+- Hardened `scripts/secret_and_merge_guard.py` across macOS, Linux, and Windows (`DF-001a`, `DF-001b`): inspects files referenced by chained `git add && git commit` and tracked edits on `git commit -a`, normalizes Windows backslashes (`config\.env`), recognizes `git.exe` and `gh.exe`, resolves POSIX `cd`, Windows `cd /d`, and PowerShell `Set-Location`, blocks `git push --all` and `gh api` pull-request merge/approval calls, and blocks malformed-quote `git`/`gh` mutations instead of failing open.
+- Made `hooks.json` Python execution resilient across macOS, Linux, and Windows (`python3` -> `python` -> `py -3`) so missing `python3` or the Windows Store alias stub never silently disables the local guard (`DF-001c`).
+- Expanded `scripts/git_privacy_hygiene.py` (`DF-001d`, `DF-001e`) to audit `.tsx`, `.jsx`, `.mjs`, `.cjs`, `.sql`, `.go`, `.rs`, `.java`, `.kt`, `.rb`, `.php`, `.vue`, `.svelte`, `.xml`, `.csv`, `.tf`, `.example`, `.sample`, and `.conf` files, detect `C:/Users/...` and JSON-escaped `C:\\Users\\...` paths, and scan/scrub Git commit `author` and `committer` metadata in `audit --include-history` and `rewrite-history`.
+- Updated `SECURITY.md` `Supported Versions` from stale `2.x` to the active `1.x` (`v1.0.x`) public release line (`DF-001f`).
+
+### Added
+- Added a free 3-OS GitHub Actions unit-test matrix (`ubuntu-latest`, `macos-latest`, `windows-latest`) in `.github/workflows/ci.yml` plus cross-OS CLI guidance in `rules/AGENTS.md` (`DF-001c`).
+- Adopted Sprint-aligned governance across `docs/ai-context/*`, `.github/PULL_REQUEST_TEMPLATE.md`, and reusable `templates/ai-context/*` and `templates/sprint/01_SCOPE.md` (`DF-001h`): Sprint-grouped `BACKLOG.md` (`DF-<sprint><letter>` IDs, UPPERCASE status standard, reverse-chronological Completed table with merge dates), `Sprint / Release` column in `DELIVERIES.md`, newest-first `LESSONS_LEARNED.md`, and `REGRESSION_MATRIX.md` Maintenance Rules.
+
+### Changed
+- Audited `README.md`, `README.pt-BR.md`, and both SVG diagrams (`docs/assets/workflow-pipeline.svg`, `docs/assets/multi-agent-architecture.svg`) (`DF-001g`): documented `scripts/svg_layout_lint.py` across architecture, CLI, and testing sections, replaced `<repo-url>` placeholders with the live public repository URL and CI badge, synced EN/PT-BR workflow tables, and verified both SVGs with `svg_layout_lint.py` and full-width rendered Visual Eyes inspection.
+
 ## [v1.0.1] - 2026-12-29
 ### Fixed
 - Fixed text overflow in the `FAST-TRACK` lane of `docs/assets/workflow-pipeline.svg` so both bottom cards (`FAST-TRACK` and `ON-DEMAND`) fit with generous right-edge padding and zero border collision.
