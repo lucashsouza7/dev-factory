@@ -5,6 +5,7 @@
 - **Skills / Docs / Free API Discovery (`DF-017` + `DF-018`):** <All present / `upstash/context7` or web docs checked / external `skills.sh` or `public-apis` audited for SPDX license, ToS, and prompt-injection safety>
 - **Optional Critical-Domain TDD (`DF-017`):** `N/A` | `ENABLED -> <list high-risk modules: auth, billing, parsers, state machines, migrations>`
 - **GitHub Actions / Release / `.gitignore` Updates Needed:** <None / Exact updates (confirm cumulative regression suite runs in CI; check release.yml if Release Management is ENABLED)>
+- **GitHub Repository Settings Sync Impact (`DF-002f` — `PUBLIC` & `PRIVATE`):** `NONE` | `REQUIRED -> <new/renamed CI jobs for ruleset, visibility change, GHCR package visibility, or workflow permission change>`
 - **Regression Impact Check (`REGRESSION_MATRIX.md`):**
   - **Existing Feature IDs Sharing Code/Schema/UI:** `<None / List IDs from REGRESSION_MATRIX.md>`
   - **Shared Core Paths Changed (triggers Stage 05 HITL Smoke Check)?** `YES` | `NO`

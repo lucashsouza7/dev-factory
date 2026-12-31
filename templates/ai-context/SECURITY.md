@@ -31,6 +31,13 @@
 ## Active Free Security & Compliance Checks (CI / Local)
 - [ ] Secret scan (`gitleaks` with `fetch-depth: 0` / local PreToolUse hook)
 - [ ] Public privacy & path anti-leak scan (`scripts/git_privacy_hygiene.py audit` when `PUBLIC`)
-- [ ] Dependency audit (`pip-audit` / `npm audit` / `trivy`)
+- [ ] Dependency audit (`pip-audit` / `npm audit` / `trivy`) & unused-dependency audit (`deptry` / `knip` / `go mod tidy` / `cargo-machete`)
+- [ ] Grouped Dependabot updates (`.github/dependabot.yml`)
 - [ ] License check (`pip-licenses` / `license-checker` / manifest audit)
-- [ ] Branch protection on `main` (human-only merge)
+
+## GitHub Repository Settings Checklist (`DF-002d` — Zero-Cost Hardening)
+> Verify these settings on GitHub (mandatory when `Repository Visibility: PUBLIC`; apply applicable Branch/Actions rules when `PRIVATE`).
+- [ ] **Branch Ruleset (`Protect main`):** Require Pull Request before merging, require passing CI status checks, block force pushes and branch deletions, human-only merge
+- [ ] **Actions Permissions:** Require approval for external fork PR workflows + set default `GITHUB_TOKEN` to **read-only**
+- [ ] **General Settings:** Enable **Release immutability** (if Release Management is `ENABLED`), suggest updating PR branches, and auto-delete head branches
+- [ ] **Code Security (Free on `PUBLIC` repos):** Enable **Private Vulnerability Reporting**, **Dependency Graph**, **Dependabot alerts**, **Dependabot grouped security updates**, **Malware alerts**, **Secret Protection**, and **Push Protection**

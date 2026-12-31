@@ -13,7 +13,8 @@ description: >-
 Use ONLY for urgent bugs, broken flows, or tiny copy/style fixes where full Stage 01–02 sprint ceremonies would be overkill.
 
 ## Mandatory Procedure
-1. **Confirm Scope & Automatic Preflight Branch (`DF-010`):**
+1. **Confirm Scope, Prior Lessons & Automatic Preflight Branch (`DF-010` + `DF-002a`):**
+   - Before editing any code, read `docs/ai-context/LESSONS_LEARNED.md`, `docs/ai-context/ARCHITECTURE.md` (Architectural Invariants), `docs/ai-context/SECURITY.md` (`Repository Visibility`), and `docs/ai-context/PRODUCT.md` so prior pitfalls, invariants, and Public-Repo Hardening rules are never violated.
    - State the bug/fix in 3 lines and verify no conflict with `docs/ai-context/PRODUCT.md`.
    - Run automatic preflight to verify zero open PRs, fast-forward `main`, and create an isolated branch from `origin/main` (NEVER edit on `main`):
      ```bash

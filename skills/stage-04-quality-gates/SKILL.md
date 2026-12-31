@@ -12,15 +12,16 @@ description: >-
 
 ## 4.1 4-Phase Security, Privacy, Legal & Spec Diff Gate (`security-auditor` + `legal-compliance`, `DF-014` & `DF-015`)
 Execute the structured 4-phase audit against `02_CONTRACT_AND_SECURITY.md` and `docs/ai-context/SECURITY.md`:
-1. **Phase 1 — Reconnaissance & Trust-Boundary Coverage Ledger:**
-   - Check `Repository Visibility` (`PUBLIC` or `PRIVATE`) in `docs/ai-context/SECURITY.md`.
+1. **Phase 1 — Reconnaissance & Trust-Boundary Coverage Ledger (`DF-002b`):**
+   - Read `docs/ai-context/SECURITY.md` (`Repository Visibility`: `PUBLIC` or `PRIVATE`), `docs/ai-context/LESSONS_LEARNED.md`, and `docs/ai-context/ARCHITECTURE.md` (Architectural Invariants) before hunting so prior security, privacy, and CI pitfalls never repeat.
    - Record a **Coverage Ledger** in `04_QA_AND_SECURITY_REPORT.md` listing `Audited Surfaces / Files` AND `Explicit Coverage Gaps` (any out-of-diff modules, runtime layers, or external systems not audited).
 2. **Phase 2 — Coverage-Led Hunting:**
    - **Zero Exposed Secrets & Public-Repo Hygiene (`DF-014`):** Scan diff and repo for API keys, tokens, passwords, private keys, or committed `.env` files. When `Repository Visibility: PUBLIC`, run `python3 ~/.gemini/config/plugins/dev-factory/scripts/git_privacy_hygiene.py audit` to verify zero personal local paths (`/Users/<name>`, `/home/<name>`, `C:\Users\<name>`), personal consumer emails, or private LAN IPs, and confirm CI enforces `gitleaks` (`fetch-depth: 0`) with minimal workflow `permissions:`.
    - **Input Validation & Injection Safety:** Check SQL/NoSQL injection, XSS (including SVG/HTML sinks), command injection (`shell=False`), path traversal, and SSRF on all new/modified entry points.
    - **Auth & Permissions:** Confirm access controls and least-privilege checks cannot be bypassed.
    - **Log & Error Hygiene:** Confirm structured logs match the Observability Contract (no stray debug `print`/`console.log`, required fields present) and never leak stack traces, PII, tokens, or secrets.
-   - **Dependencies, Config & Third-Party Agent Skills:** Run free/OSS vulnerability scanners (`pip-audit`, `npm audit`, `gitleaks` if installed), review container/runtime permissions, and audit any added/modified external `.agents/skills/` or MCP files against prompt injection or hidden shell/network calls.
+   - **Dependencies, Unused-Package Bloat, Config & Third-Party Agent Skills (`DF-002g`):** Run free/OSS vulnerability scanners (`pip-audit`, `npm audit`, `gitleaks` if installed), run a free/OSS unused-dependency audit across touched manifests (`deptry .` or stdlib import audit for Python `requirements*.txt`/`pyproject.toml`, `knip`/`depcheck` for Node/TS `package.json`, `go mod tidy -diff` for Go `go.mod`, `cargo-machete` for Rust `Cargo.toml`, or confirm `N/A — zero external dependencies`) so removed features never leave unused packages behind, review container/runtime permissions, and audit any added/modified external `.agents/skills/` or MCP files against prompt injection or hidden shell/network calls.
+   - **GitHub Repository Settings Drift & Sync Check (`DF-002f` — `PUBLIC` & `PRIVATE`):** Inspect `.github/workflows/*`, `docs/ai-context/SECURITY.md`, and container/package configs against the repository's active GitHub ruleset and security baseline. Flag any added/renamed CI jobs, visibility changes, GHCR packages, or permission expansions as `GitHub Settings Sync Required: YES -> <exact PO actions>` (or `NO`) in `04_QA_AND_SECURITY_REPORT.md` for Stage 07 Checkpoint #3.
    - **Spec & Contract Diff Review:** Inspect `git diff` against `02_CONTRACT_AND_SECURITY.md` to confirm zero unintended scope creep, leftover debug code, or dead files.
 3. **Phase 3 — Independent Adversarial Disprove Pass (`DF-015`):**
    - Challenge every candidate issue by tracing `source -> validation/guard -> sink` to eliminate false positives before reporting (running an isolated verification pass on high-risk or public-repo audits).
@@ -54,8 +55,8 @@ Verify with real test/code evidence:
    - **Layout Resilience:** Longest supported language renders cleanly across mobile (`375px`), tablet (`768px`), and desktop (`1280px+`) with zero broken wrapping, clipping, or overflow on buttons, navbars, cards, or forms.
    - **Functional & Live-Switch Parity:** Core interactive flows and live language switching work identically across every supported locale.
 
-## 4.3 UX/UI Visual Compliance Gate (`ux-ui-designer`, `DF-008` + `DF-013` + `DF-019` — skip if sprint has no UI)
-Verify built screens against `docs/ai-context/DESIGN.md` AND the PO-approved prototype in `02_PROTOTYPE_REVIEW.md` (when Stage `2.2b` ran) using the **Ordered 9-Pass UI Review Sequence** (CC BY 4.0 attributed in `THIRD_PARTY_NOTICES.md`):
+## 4.3 UX/UI Visual Compliance Gate (`ux-ui-designer`, `DF-008` + `DF-013` + `DF-019` + `DF-002c` — skip if sprint has no UI)
+Consult `docs/ai-context/LESSONS_LEARNED.md` first so prior visual, layout, and rendering pitfalls never repeat, then verify built screens against `docs/ai-context/DESIGN.md` AND the PO-approved prototype in `02_PROTOTYPE_REVIEW.md` (when Stage `2.2b` ran) using the **Ordered 9-Pass UI Review Sequence** (CC BY 4.0 attributed in `THIRD_PARTY_NOTICES.md`):
 1. **Information Hierarchy & Focal Point:** Primary task is unmistakable; visual weight follows real user priority.
 2. **Layout, Grid & Spacing Rhythm:** Consistent spacing tokens, alignment, and multi-platform surface rules (Web, Mobile, Browser Extension, Desktop).
 3. **Typography & Readability:** 100% `DESIGN.md` type scale, readable measure, line-height, and clean truncation rules.

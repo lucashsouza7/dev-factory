@@ -1,0 +1,72 @@
+# Grouped Dependabot configuration (zero-cost GitHub supply-chain updates).
+# Active by default for GitHub Actions; uncomment only the ecosystems used by this repository.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "chore(ci)"
+
+  # --- Uncomment the package ecosystems present in your project ---
+  # - package-ecosystem: "pip"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #   open-pull-requests-limit: 5
+  #   groups:
+  #     python-dependencies:
+  #       patterns:
+  #         - "*"
+  #   commit-message:
+  #     prefix: "chore(deps)"
+
+  # - package-ecosystem: "npm"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #   open-pull-requests-limit: 5
+  #   groups:
+  #     node-dependencies:
+  #       patterns:
+  #         - "*"
+  #   commit-message:
+  #     prefix: "chore(deps)"
+
+  # - package-ecosystem: "gomod"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #   open-pull-requests-limit: 5
+  #   groups:
+  #     go-dependencies:
+  #       patterns:
+  #         - "*"
+  #   commit-message:
+  #     prefix: "chore(deps)"
+
+  # - package-ecosystem: "cargo"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #   open-pull-requests-limit: 5
+  #   groups:
+  #     rust-dependencies:
+  #       patterns:
+  #         - "*"
+  #   commit-message:
+  #     prefix: "chore(deps)"
+
+  # - package-ecosystem: "docker"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #   open-pull-requests-limit: 5
+  #   commit-message:
+  #     prefix: "chore(docker)"
